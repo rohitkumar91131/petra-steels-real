@@ -40,3 +40,14 @@ test("duplicate or invalid slugs fail loudly", () => {
   assert.throws(() => getSitemapEntries({ ...catalog, products: [catalog.products[0], catalog.products[0]] }));
   assert.throws(() => getSitemapEntries({ ...catalog, blogs: [{ slug: "../admin", title: "Invalid" }] }));
 });
+
+test("production domain is detected without a custom SITE_URL", async () => {
+  const { resolveSiteOrigin } = await import("../lib/site-origin.mjs");
+  assert.equal(resolveSiteOrigin({ NODE_ENV: "production", VERCEL_PROJECT_PRODUCTION_URL: "PetraSteelDoors.com" }), "https://petrasteeldoors.com");
+  assert.equal(resolveSiteOrigin({ NODE_ENV: "production", VERCEL_PROJECT_PRODUCTION_URL: "example.vercel.app" }), "https://example.vercel.app");
+  assert.equal(resolveSiteOrigin({ NODE_ENV: "production" }), "https://petrasteeldoors.com");
+  for (const invalid of ["evil.example/path", "user@evil.example", "https://evil.example", "evil.example?x=1"]) {
+    assert.equal(resolveSiteOrigin({ NODE_ENV: "production", VERCEL_PROJECT_PRODUCTION_URL: invalid }), "https://petrasteeldoors.com");
+  }
+  assert.equal(resolveSiteOrigin({ NODE_ENV: "development", PORT: "3001" }), "http://localhost:3001");
+});

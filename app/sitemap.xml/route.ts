@@ -9,12 +9,6 @@ function escapeXml(value: string) {
 
 export function GET() {
   const origin = getSiteOrigin();
-  if (!origin) {
-    return new Response("Set SITE_URL to the canonical HTTPS origin to generate the sitemap.", {
-      status: 503,
-      headers: { "Content-Type": "text/plain; charset=utf-8", "Cache-Control": "no-store" },
-    });
-  }
   const urls = sitemapEntries.map(({ path }) =>
     `  <url><loc>${escapeXml(new URL(path, origin).href)}</loc></url>`,
   ).join("\n");

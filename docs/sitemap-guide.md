@@ -4,17 +4,17 @@
 
 The site serves an XML sitemap at `/sitemap.xml`. It lists the public HTML pages in [the full inventory](sitemap-inventory.md), using the same product, collection and blog data as the app. New catalog entries are included when the updated app is deployed. The sitemap is generated from an explicit allowlist of routes.
 
-The `/robots.txt` response references the sitemap when `SITE_URL` is configured. The sitemap uses absolute URLs on that origin. Each listed page also declares its canonical URL when the origin is configured.
+The `/robots.txt` response references the sitemap. Each listed page declares its canonical URL.
 
-## Configure the production domain
+## Domain detection
 
-1. Find the exact public HTTPS origin used by the website, including `www` if that is the preferred host.
-2. Set `SITE_URL` in the hosting environment to that origin, for example `https://www.example.com`. Replace the example with the real domain. Do not add a path, query or fragment.
-3. Set the variable during both the Next.js build and runtime. Static page metadata can be generated during the build.
-4. Deploy the app. The sitemap returns HTTP 503 if the origin is missing or invalid. This prevents accidentally submitting URLs for the wrong host.
-5. Confirm the alternate HTTP or non-preferred hostname redirects permanently to the preferred HTTPS hostname at the hosting layer.
+Vercel supplies `VERCEL_PROJECT_PRODUCTION_URL` at build and runtime. The app uses it automatically for sitemap and canonical URLs. No custom `SITE_URL` is needed. Preview deployments also point to the production domain.
 
-For local testing, `SITE_URL=http://localhost:3000 npm run dev` is accepted in development. Use HTTPS in production.
+If the Vercel variable is unavailable or invalid, production uses `https://petrasteeldoors.com`. Local development uses `http://localhost:3000` or the configured `PORT`.
+
+In Vercel, ensure **Enable access to System Environment Variables** is checked under Environment Variables and the preferred domain is attached to the project. Redeploy after changing domain settings. Vercel chooses the shortest production custom domain, or a `vercel.app` domain if none is attached. Configure the preferred hostname and redirects in Vercel Domains.
+
+See [Vercel system environment variables](https://vercel.com/docs/environment-variables/system-environment-variables).
 
 ## Verify before submitting
 

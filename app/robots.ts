@@ -7,6 +7,6 @@ export default function robots(): MetadataRoute.Robots {
   const origin = getSiteOrigin();
   return {
     rules: { userAgent: "*", allow: "/", disallow: ["/admin", "/api/"] },
-    ...(origin ? { sitemap: `${origin}/sitemap.xml` } : {}),
+    sitemap: `${origin}/sitemap.xml`,
   };
 }
