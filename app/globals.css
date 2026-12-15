@@ -659,3 +659,18 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
 .whatsapp-float:hover { background: #08783c; color: white; }
 .whatsapp-float:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
 .whatsapp-float svg { width: 34px; height: 34px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
+
+.site-footer__legal { display: grid; gap: 10px; justify-items: end; }
+.site-footer__legal nav { display: flex; flex-wrap: wrap; gap: 8px 20px; }
+.site-footer__legal a { color: var(--color-surface); font: 500 14px/1.5 'DM Sans', sans-serif; text-underline-offset: 3px; }
+.site-footer__legal a:hover { color: color-mix(in srgb, var(--color-surface) 78%, var(--color-footer)); }
+.policy-page { min-height: 65vh; padding: clamp(28px, 4vw, 56px) clamp(20px, 5vw, 76px) clamp(64px, 8vw, 110px); color: var(--color-text); background: var(--color-background); }
+.policy-page__inner { width: min(100%, 900px); margin-inline: auto; }
+.policy-page__header { margin-bottom: 32px; padding-bottom: 24px; border-bottom: 1px solid var(--color-border); }
+.policy-page__header h1 { margin: 0; font: 500 clamp(38px, 5vw, 64px)/1.15 Manrope, sans-serif; letter-spacing: -.04em; }
+.policy-page__header p { margin: 12px 0 0; color: var(--color-text-muted); font: 500 15px/1.5 'DM Sans', sans-serif; }
+.policy-page__content { font: 400 17px/1.75 'DM Sans', sans-serif; }
+.policy-page__content h2 { margin: 32px 0 10px; font: 600 clamp(23px, 3vw, 30px)/1.3 Manrope, sans-serif; letter-spacing: -.025em; }
+.policy-page__content p { margin: 0 0 14px; }
+.policy-page__content a { color: var(--color-accent-strong); text-underline-offset: 3px; overflow-wrap: anywhere; }
+@media (max-width: 760px) { .site-footer__legal { justify-items: start; } .policy-page__content { font-size: 16px; } }
