@@ -135,7 +135,7 @@ export function AdminEnquiries({ enquiries, onUpdate }: { enquiries: AdminEnquir
           return (
             <button key={value} type="button" aria-label={`${label} enquiries (${count})`} title={label}
               aria-pressed={filter === value} onClick={() => setFilter(value)}>
-              <Image className="admin-filter-icon" src={`/status-icons/${value.replace("_", "-")}.svg`}
+              <Image className="admin-filter-icon" src={`/status-icons/${value === "archived" ? "archive" : value.replace("_", "-")}.svg`}
                 alt="" width={24} height={24} unoptimized />
               <span className="admin-filter-label">{label}</span>
               <span className="admin-filter-count">{count}</span>

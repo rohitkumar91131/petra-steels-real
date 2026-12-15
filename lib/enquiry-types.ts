@@ -1,4 +1,4 @@
-export const enquiryStatuses = ["pending", "in_progress", "contacted", "completed", "closed"] as const;
+export const enquiryStatuses = ["pending", "in_progress", "contacted", "completed", "closed", "archived"] as const;
 export type EnquiryStatus = (typeof enquiryStatuses)[number];
 
 export const statusLabels: Record<EnquiryStatus, string> = {
@@ -7,6 +7,7 @@ export const statusLabels: Record<EnquiryStatus, string> = {
   contacted: "Contacted",
   completed: "Completed",
   closed: "Closed",
+  archived: "Archived",
 };
 
 export function isEnquiryStatus(value: unknown): value is EnquiryStatus {
