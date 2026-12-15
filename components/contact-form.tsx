@@ -2,33 +2,10 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import { mapsUrlForLocation } from "../lib/maps-url";
-
-type ContactDetails = {
-  name: string;
-  email: string;
-  phone: string;
-  interest: string;
-  location: string;
-};
-
-const storageKey = "petra-contact-details";
-const emptyDetails: ContactDetails = { name: "", email: "", phone: "", interest: "", location: "" };
-
-function readSavedDetails(value: string): ContactDetails | null {
-  try {
-    const parsed: unknown = JSON.parse(value);
-    if (!parsed || typeof parsed !== "object" || Array.isArray(parsed)) return null;
-    const record = parsed as Record<string, unknown>;
-    const details = { ...emptyDetails };
-    for (const key of Object.keys(details) as (keyof ContactDetails)[]) {
-      if (typeof record[key] === "string") details[key] = record[key].slice(0, key === "location" ? 2048 : 254);
-    }
-    return details;
-  } catch { return null; }
-}
+import { emptyContactDetails, loadContactDetails, removeContactDetails, saveContactDetails, type ContactDetails } from "../lib/contact-storage";
 
 export function ContactForm({ collections }: { collections: string[] }) {
-  const [details, setDetails] = useState<ContactDetails>(emptyDetails);
+  const [details, setDetails] = useState<ContactDetails>(emptyContactDetails);
   const [saved, setSaved] = useState(false);
   const [pendingSave, setPendingSave] = useState<ContactDetails | null>(null);
   const [storageNotice, setStorageNotice] = useState("");
@@ -36,15 +13,12 @@ export function ContactForm({ collections }: { collections: string[] }) {
   const [status, setStatus] = useState<"success" | "error" | null>(null);
 
   useEffect(() => {
-    try {
-      const value = localStorage.getItem(storageKey);
-      const stored = value ? readSavedDetails(value) : null;
-      if (stored) {
-        if (stored.interest && stored.interest !== "General enquiry" && !collections.includes(stored.interest)) stored.interest = "";
-        setDetails(stored);
-        setSaved(true);
-      }
-    } catch { /* Browser storage may be unavailable. */ }
+    const stored = loadContactDetails();
+    if (stored) {
+      if (stored.interest && stored.interest !== "General enquiry" && !collections.includes(stored.interest)) stored.interest = "";
+      setDetails(stored);
+      setSaved(true);
+    }
   }, [collections]);
 
   function change(key: keyof ContactDetails, value: string) {
@@ -52,24 +26,22 @@ export function ContactForm({ collections }: { collections: string[] }) {
   }
 
   function saveDetails(value: ContactDetails) {
-    try {
-      localStorage.setItem(storageKey, JSON.stringify(value));
+    if (saveContactDetails(value)) {
       setSaved(true);
       setPendingSave(null);
       setStorageNotice("Details saved in this browser.");
-    } catch {
+    } else {
       setStorageNotice("Browser storage is unavailable. Your details were not saved.");
     }
   }
 
   function forgetDetails() {
-    try {
-      localStorage.removeItem(storageKey);
+    if (removeContactDetails()) {
       setSaved(false);
       setPendingSave(null);
-      setDetails({ ...emptyDetails });
+      setDetails({ ...emptyContactDetails });
       setStorageNotice("Saved details removed from this browser.");
-    } catch {
+    } else {
       setStorageNotice("Couldn’t remove saved details. Check your browser settings.");
     }
   }
@@ -92,8 +64,8 @@ export function ContactForm({ collections }: { collections: string[] }) {
       const message = form.elements.namedItem("message");
       if (message instanceof HTMLTextAreaElement) message.value = "";
       setStatus("success");
-      if (saved) saveDetails(details);
-      else setPendingSave({ ...details });
+      if (loadContactDetails()) saveDetails(details);
+      else { setSaved(false); setPendingSave({ ...details }); }
     } catch {
       setStatus("error");
     } finally {
