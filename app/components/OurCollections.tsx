@@ -21,27 +21,29 @@ export default function OurCollections() {
           {collectionsData.collections.map((collection: Collection) => {
             return (
               <li key={collection.id}>
-                <Link className="collections__card" href={`/collections/${collection.id}`}>
-                  <span className="collections__image-wrap">
-                    <Image
-                      src={collection.coverImage}
-                      alt={collection.coverAlt}
-                      width={collection.imageWidth}
-                      height={collection.imageHeight}
-                      sizes="(max-width: 640px) 90vw, (max-width: 1000px) 44vw, 22vw"
-                      className="collections__image"
-                    />
-                  </span>
-                  <span className="collections__card-info">
-                    <span>
-                      <span className="collections__name">{collection.name}</span>
-                      <span className="collections__count">{collection.productCount} Designs · Explore Collection</span>
+                <div className="collections__card">
+                  <Link className="collections__card-link" href={`/collections/${collection.id}`}>
+                    <span className="collections__image-wrap">
+                      <Image
+                        src={collection.coverImage}
+                        alt={collection.coverAlt}
+                        width={collection.imageWidth}
+                        height={collection.imageHeight}
+                        sizes="(max-width: 640px) 90vw, (max-width: 1000px) 44vw, 22vw"
+                        className="collections__image"
+                      />
                     </span>
-                  </span>
-                </Link>
-                <div className="collections__enquiry">
-                  <ProductEnquiry variant="card" buttonSvg={buttonSvg}
-                    collection={{ id: collection.id, name: collection.name, image: collection.coverImage }} />
+                    <span className="collections__card-info">
+                      <span>
+                        <span className="collections__name">{collection.name}</span>
+                        <span className="collections__count">{collection.productCount} Designs · Explore Collection</span>
+                      </span>
+                    </span>
+                  </Link>
+                  <div className="collections__enquiry">
+                    <ProductEnquiry variant="card" buttonSvg={buttonSvg}
+                      collection={{ id: collection.id, name: collection.name, image: collection.coverImage }} />
+                  </div>
                 </div>
               </li>
             );
