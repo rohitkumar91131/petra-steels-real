@@ -5,7 +5,7 @@ import Link from "next/link";
 import collectionData from "../../data/collection.json";
 import productData from "../../data/product.json";
 import { ProductEnquiry } from "../../components/product-enquiry";
-import { getInquiryButtonSvg } from "../../lib/inquiry-button-svg";
+import { getEnquiryButtonSvg } from "../../lib/enquiry-button-svg";
 
 export const metadata: Metadata = {
   ...canonicalFor("/products"),
@@ -14,7 +14,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
-  const buttonSvg = getInquiryButtonSvg();
+  const buttonSvg = getEnquiryButtonSvg();
   return (
     <main className="products-page">
       <div className="products-page__inner">

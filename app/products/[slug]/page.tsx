@@ -6,7 +6,7 @@ import { notFound } from "next/navigation";
 import collectionData from "../../../data/collection.json";
 import productData from "../../../data/product.json";
 import { ProductEnquiry } from "../../../components/product-enquiry";
-import { getInquiryButtonSvg } from "../../../lib/inquiry-button-svg";
+import { getEnquiryButtonSvg } from "../../../lib/enquiry-button-svg";
 
 type Product = (typeof productData.products)[number];
 
@@ -84,7 +84,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
             <h1 id="product-title">{product.name}</h1>
             <p className="product-detail__model">Model: {product.model}</p>
             {product.description.trim() && <p className="product-detail__description">{product.description}</p>}
-            <ProductEnquiry product={{ id: product.id, name: product.name, image: product.image }} buttonSvg={getInquiryButtonSvg()} />
+            <ProductEnquiry product={{ id: product.id, name: product.name, image: product.image }} buttonSvg={getEnquiryButtonSvg()} />
 
             {specifications.length > 0 && (
               <section className="product-specifications" aria-labelledby="product-specifications-title">

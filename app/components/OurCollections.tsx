@@ -2,12 +2,12 @@ import Image from "../../components/loading-image";
 import Link from "next/link";
 import collectionsData from "../../data/collection.json";
 import { ProductEnquiry } from "../../components/product-enquiry";
-import { getInquiryButtonSvg } from "../../lib/inquiry-button-svg";
+import { getEnquiryButtonSvg } from "../../lib/enquiry-button-svg";
 
 type Collection = (typeof collectionsData.collections)[number];
 
 export default function OurCollections() {
-  const buttonSvg = getInquiryButtonSvg();
+  const buttonSvg = getEnquiryButtonSvg();
   return (
     <section className="collections" id="products" aria-labelledby="collections-title">
       <div className="collections__inner">

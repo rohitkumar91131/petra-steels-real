@@ -4,7 +4,7 @@ import Image from "../../components/loading-image";
 import Link from "next/link";
 import collectionData from "../../data/collection.json";
 import { ProductEnquiry } from "../../components/product-enquiry";
-import { getInquiryButtonSvg } from "../../lib/inquiry-button-svg";
+import { getEnquiryButtonSvg } from "../../lib/enquiry-button-svg";
 
 export const metadata: Metadata = {
   ...canonicalFor("/collections"),
@@ -13,7 +13,7 @@ export const metadata: Metadata = {
 };
 
 export default function CollectionsPage() {
-  const buttonSvg = getInquiryButtonSvg();
+  const buttonSvg = getEnquiryButtonSvg();
   return (
     <main className="collection-index">
       <div className="collection-index__inner">
