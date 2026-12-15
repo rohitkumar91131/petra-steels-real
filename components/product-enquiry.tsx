@@ -80,7 +80,7 @@ export function ProductEnquiry({ product }: ProductEnquiryProps) {
   return (
     <>
       <button className="product-enquiry__trigger" type="button" onClick={openDialog} aria-haspopup="dialog" aria-label={`Inquire about ${product.name}`}>
-        <Image src="/enquiry%20button%20svg/petro-steel-inquiry-button.svg" alt="" width={230} height={61} unoptimized />
+        <Image src="/enquiry%20button%20svg/steel-inquire-button.svg" alt="" width={230} height={61} unoptimized />
       </button>
       <dialog ref={dialogRef} className="product-enquiry" aria-labelledby="product-enquiry-title" onClose={handleClose} onClick={handleBackdrop}>
         <button className="product-enquiry__close" type="button" aria-label="Close enquiry" onClick={() => dialogRef.current?.close()}>
