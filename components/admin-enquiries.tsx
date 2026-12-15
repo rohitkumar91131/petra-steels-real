@@ -73,13 +73,20 @@ function NewIndicator({ enquiry, onUpdate }: { enquiry: AdminEnquiry; onUpdate: 
   </div>;
 }
 
-function ProductThumbnail({ enquiry, onPreview }: { enquiry: AdminEnquiry; onPreview: () => void }) {
-  if (!enquiry.productImage) return <span className="admin-muted">No product</span>;
+function EnquiryThumbnail({ enquiry, onPreview }: { enquiry: AdminEnquiry; onPreview: () => void }) {
+  const image = enquiry.productImage || enquiry.collectionImage;
+  const name = enquiry.productName || enquiry.collectionName;
+  const id = enquiry.productId || enquiry.collectionId;
+  const kind = enquiry.productId ? "Product" : "Collection";
+  if (!image) return <span className="admin-muted">{name || "General enquiry"}</span>;
   return (
-    <button className="admin-product-thumb" type="button" onClick={onPreview} aria-label={`Preview ${enquiry.productName || "product"}`}>
-      <Image src={enquiry.productImage} alt="" width={48} height={60} />
-      <span>{enquiry.productName}</span>
-    </button>
+    <div className="admin-enquiry-subject">
+      <button className="admin-product-thumb" type="button" onClick={onPreview} aria-label={`Preview ${name || kind}`}>
+        <Image src={image} alt="" width={48} height={60} />
+        <span>{name}</span>
+      </button>
+      {id && <span className="admin-muted">{kind} ID: {id}</span>}
+    </div>
   );
 }
 
@@ -176,13 +183,13 @@ export function AdminEnquiries({ enquiries, onUpdate, filter, onFilter }: {
         <table className="admin-table">
           <caption className="visually-hidden">Website enquiries</caption>
           <thead><tr>
-            <th scope="col">Customer</th><th scope="col">Product</th><th scope="col">Collection</th>
+            <th scope="col">Customer</th><th scope="col">Enquiry for</th><th scope="col">Collection</th>
             <th scope="col">Message</th><th scope="col">Status</th><th scope="col">Notes</th><th scope="col">Received</th>
           </tr></thead>
           <tbody>{visibleEnquiries.map((item) => (
             <tr key={item.id}>
               <td><NewIndicator enquiry={item} onUpdate={onUpdate} /><CustomerDetails enquiry={item} /></td>
-              <td><ProductThumbnail enquiry={item} onPreview={() => setPreviewId(item.id)} /></td>
+              <td><EnquiryThumbnail enquiry={item} onPreview={() => setPreviewId(item.id)} /></td>
               <td>{item.interest}</td>
               <td className="admin-message">{item.message}</td>
               <td><StatusControl enquiry={item} onUpdate={onUpdate} /></td>
@@ -201,7 +208,7 @@ export function AdminEnquiries({ enquiries, onUpdate, filter, onFilter }: {
             <NewIndicator enquiry={item} onUpdate={onUpdate} />
             <CustomerDetails enquiry={item} showName={false} />
             <div className="admin-enquiry-card__section">
-              <span>Product</span><ProductThumbnail enquiry={item} onPreview={() => setPreviewId(item.id)} />
+              <span>Enquiry for</span><EnquiryThumbnail enquiry={item} onPreview={() => setPreviewId(item.id)} />
             </div>
             <div className="admin-enquiry-card__section"><span>Collection</span>{item.interest}</div>
             <div className="admin-enquiry-card__section"><span>Message</span><p className="admin-message">{item.message}</p></div>
@@ -213,14 +220,19 @@ export function AdminEnquiries({ enquiries, onUpdate, filter, onFilter }: {
       </div>
       </>}
       {notesEnquiry && <NotesModal key={notesEnquiry.id} enquiry={notesEnquiry} onUpdate={onUpdate} onClose={() => setNotesId(null)} />}
-      {preview?.productImage && (
-        <AdminModal title={preview.productName || "Product preview"} onClose={() => setPreviewId(null)}>
+      {(preview?.productImage || preview?.collectionImage) && (
+        <AdminModal title={preview.productName || preview.collectionName || "Enquiry preview"} onClose={() => setPreviewId(null)}>
           <div className="admin-product-preview">
-            <Image src={preview.productImage} alt={preview.productName || "Product"} fill sizes="(max-width: 600px) 85vw, 480px" />
+            <Image src={(preview.productImage || preview.collectionImage)!} alt={preview.productName || preview.collectionName || "Enquiry"} fill sizes="(max-width: 600px) 85vw, 480px" />
           </div>
           {preview.productSlug && (
             <Link className="admin-view-product" href={`/products/${encodeURIComponent(preview.productSlug)}`} target="_blank" rel="noreferrer">
               View product <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
+            </Link>
+          )}
+          {preview.collectionId && (
+            <Link className="admin-view-product" href={`/collections/${encodeURIComponent(preview.collectionId)}`} target="_blank" rel="noreferrer">
+              View collection <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 17 17 7M8 7h9v9" /></svg>
             </Link>
           )}
         </AdminModal>

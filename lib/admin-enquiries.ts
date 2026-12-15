@@ -1,5 +1,6 @@
 import type { ObjectId } from "mongodb";
 import productData from "../data/product.json";
+import collectionData from "../data/collection.json";
 import { isEnquiryStatus, type AdminEnquiry, type EnquiryStatus } from "./enquiry-types";
 
 export type EnquiryDocument = {
@@ -16,11 +17,14 @@ export type EnquiryDocument = {
   productId?: string;
   productName?: string;
   productSlug?: string;
+  collectionId?: string;
+  collectionName?: string;
   updatedAt?: Date;
 };
 
 export function serializeEnquiry(document: EnquiryDocument): AdminEnquiry {
   const product = productData.products.find((item) => item.id === document.productId);
+  const collection = collectionData.collections.find((item) => item.id === document.collectionId);
   const isoDate = (value: Date | string) => {
     const date = new Date(value);
     return Number.isNaN(date.getTime()) ? "" : date.toISOString();
@@ -45,5 +49,8 @@ export function serializeEnquiry(document: EnquiryDocument): AdminEnquiry {
       productId: document.productId,
       productName: document.productName,
     } : {}),
+    ...(collection ? {
+      collectionId: collection.id, collectionName: collection.name, collectionImage: collection.coverImage,
+    } : document.collectionId ? { collectionId: document.collectionId, collectionName: document.collectionName } : {}),
   };
 }

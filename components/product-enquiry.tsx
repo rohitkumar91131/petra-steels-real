@@ -3,13 +3,14 @@
 import Image from "next/image";
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
 
-type ProductEnquiryProps = {
-  product: { id: string; name: string; image: string };
+type EnquirySubject = { id: string; name: string; image: string };
+type ProductEnquiryProps = ({ product: EnquirySubject; collection?: never } | { collection: EnquirySubject; product?: never }) & {
   buttonSvg?: string;
   variant?: "detail" | "card";
 };
 
-export function ProductEnquiry({ product, buttonSvg, variant = "detail" }: ProductEnquiryProps) {
+export function ProductEnquiry({ product, collection, buttonSvg, variant = "detail" }: ProductEnquiryProps) {
+  const subject = (product ?? collection)!;
   const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
@@ -78,7 +79,7 @@ export function ProductEnquiry({ product, buttonSvg, variant = "detail" }: Produ
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...fields, productId: product.id }),
+        body: JSON.stringify({ ...fields, ...(product ? { productId: product.id } : { collectionId: subject.id }) }),
         signal: controller.signal,
       });
       if (!response.ok) throw new Error("Submission failed");
@@ -95,7 +96,7 @@ export function ProductEnquiry({ product, buttonSvg, variant = "detail" }: Produ
 
   return (
     <>
-      <button className={variant === "card" ? "product-card-enquiry" : "product-enquiry__trigger"} type="button" onClick={openDialog} aria-haspopup="dialog" aria-label={`Enquire about ${product.name}`}>
+      <button className={variant === "card" ? "product-card-enquiry" : "product-enquiry__trigger"} type="button" onClick={openDialog} aria-haspopup="dialog" aria-label={`Enquire about ${subject.name}`}>
         {variant === "card" ? <><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7" /></svg>Enquire</> :
           <span className="product-enquiry__art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: buttonSvg || "" }} />}
       </button>
@@ -104,14 +105,14 @@ export function ProductEnquiry({ product, buttonSvg, variant = "detail" }: Produ
         <button className="product-enquiry__close" type="button" aria-label="Close enquiry" onClick={() => dialogRef.current?.close()}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
-        <h2 id={titleId}>Product enquiry</h2>
+        <h2 id={titleId}>{collection ? "Collection enquiry" : "Product enquiry"}</h2>
         <div className="product-enquiry__product">
-          <Image src={product.image} alt="" width={64} height={80} />
-          <div><strong>{product.name}</strong></div>
+          <Image src={subject.image} alt="" width={64} height={80} />
+          <div><strong>{subject.name}</strong></div>
         </div>
         {status === "success" ? (
           <div className="product-enquiry__success" role="status">
-            <p>Thank you. Your product enquiry has been sent.</p>
+            <p>Thank you. Your {collection ? "collection" : "product"} enquiry has been sent.</p>
             <button className="product-enquiry__submit" type="button" onClick={() => dialogRef.current?.close()}>Close</button>
           </div>
         ) : (

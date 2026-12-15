@@ -564,6 +564,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
 }
 .product-card-enquiry svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 .product-card-enquiry:hover { background: var(--color-accent-strong); color: var(--color-on-accent); }
+.collection-detail__enquiry { margin-top: 20px; max-width: 230px; }
 .products-card > a:hover { border-color: var(--color-accent); }
 .products-card > a:focus-visible { outline: 3px solid var(--color-primary); outline-offset: 3px; }
 .products-card__image-wrap { position: relative; display: block; aspect-ratio: 4 / 5; overflow: hidden; background: transparent; }

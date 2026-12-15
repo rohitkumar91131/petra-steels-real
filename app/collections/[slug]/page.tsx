@@ -78,6 +78,9 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
                 </li>
               ))}
             </ul>
+            <div className="collection-detail__enquiry">
+              <ProductEnquiry variant="card" collection={{ id: collection.id, name: collection.name, image: collection.coverImage }} />
+            </div>
           </div>
         </section>
 

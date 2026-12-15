@@ -30,4 +30,7 @@ export type AdminEnquiry = {
   productName?: string;
   productSlug?: string;
   productImage?: string;
+  collectionId?: string;
+  collectionName?: string;
+  collectionImage?: string;
 };

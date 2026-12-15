@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import collectionData from "../../data/collection.json";
+import { ProductEnquiry } from "../../components/product-enquiry";
 
 export const metadata: Metadata = {
   title: "Collections | Petra Steel Door",
@@ -47,6 +48,9 @@ export default function CollectionsPage() {
                   </span>
                 </span>
               </Link>
+              <div className="product-card-actions">
+                <ProductEnquiry variant="card" collection={{ id: collection.id, name: collection.name, image: collection.coverImage }} />
+              </div>
             </li>
           ))}
         </ul>
