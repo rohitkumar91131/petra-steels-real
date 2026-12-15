@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
+import Image from "next/image";
 import type adminCopy from "../data/admin.json";
 import { AdminEnquiries, type EnquiryUpdate } from "./admin-enquiries";
 import type { AdminEnquiry, EnquiryStatus } from "../lib/enquiry-types";
@@ -228,7 +229,8 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
       {error && <p className="admin-error" role="alert">{error}</p>}
       <div className="admin-list-tools" id="admin-enquiry-list">
         <button className="admin-refresh" type="button" onClick={() => void refreshList()} disabled={refreshing}>
-          <svg viewBox="0 0 24 24" aria-hidden="true" className={refreshing ? "admin-refresh--spinning" : undefined}>
+          <Image className="admin-refresh-gif" src="/Rotating%20List%20Refresh%20Icon.gif" alt="" width={22} height={22} unoptimized />
+          <svg viewBox="0 0 24 24" aria-hidden="true" className="admin-refresh-fallback">
             <path d="M4 4v13a2 2 0 0 0 2 2h7M8 4h11a2 2 0 0 1 2 2v6M8 8h8M8 12h5M15 17a4 4 0 0 1 7 1m0-3v3h-3m3 3v-3" />
           </svg>
           {refreshing ? "Refreshing…" : "Refresh list"}
