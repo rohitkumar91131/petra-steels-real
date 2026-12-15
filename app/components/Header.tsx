@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
+import LogoImage from "next/image";
 import Image from "../../components/loading-image";
 import content from "../../data/lib.json";
 
@@ -167,7 +168,7 @@ export default function Header() {
         </nav>
 
         <a className="site-header__brand" href={header.brandHref} onClick={closeMenu} aria-label={`${header.brand} home`}>
-          <Image className="site-header__logo" src="/logo/Petra%20Steel%20bottom%20logo%20(1).png" alt={header.brand} width={2172} height={724} priority />
+          <LogoImage className="site-header__logo" src="/logo/Petra%20Steel%20bottom%20logo%20(1).png" alt={header.brand} width={2172} height={724} priority />
         </a>
 
         <nav className="site-header__desktop-nav site-header__desktop-nav--right d-none d-lg-flex align-items-center" aria-label="More navigation">

@@ -1,4 +1,4 @@
-import Image from "../../components/loading-image";
+import Image from "next/image";
 import Link from "next/link";
 import content from "../../data/footer.json";
 import collectionData from "../../data/collection.json";

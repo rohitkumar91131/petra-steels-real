@@ -1,4 +1,4 @@
-import Image from "../../components/loading-image";
+import Image from "next/image";
 import content from "../../data/lib.json";
 
 type ClientLogo = (typeof content.ourClients.logos)[number];
