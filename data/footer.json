@@ -2,10 +2,18 @@
   "heading": "Let's Get in Touch!",
   "description": "Our doors are the unique combination of the warmth of wood and strength of the steel. Petra Steel Door stands out from the rest in terms of its distinctive design and durability.",
   "directContact": {
-    "phoneLabel": "Toll free",
-    "phone": "1800 20 333 20",
+    "phoneLabel": "Contact",
+    "phone": "+91 9180828252",
+    "whatsappLabel": "WhatsApp",
     "emailLabel": "Email",
-    "email": "sales@duroguardsteeldoors.com"
+    "email": "slninfraprojectsblr@gmail.com",
+    "addressLabel": "Address",
+    "address": [
+      "SM Arcade, 2nd Floor, 91/104,",
+      "Above Federal Bank, K. Dommasandra,",
+      "Virgonagar Post, Bidarahalli Hobli,",
+      "Bangalore, Karnataka – 560049, India."
+    ]
   },
   "socialLinks": [
     {
@@ -29,49 +37,6 @@
       "href": "https://in.pinterest.com/duroguardsteeldoors/"
     }
   ],
-  "corporateOffice": {
-    "title": "Corporate Office",
-    "expandLabel": "Expand corporate and regional office contacts",
-    "collapseLabel": "Collapse corporate and regional office contacts",
-    "offices": [
-      {
-        "name": "Corporate Office",
-        "locations": [
-          {
-            "city": "Coimbatore",
-            "phones": ["+91 9791791171"]
-          }
-        ]
-      },
-      {
-        "name": "Regional Office",
-        "locations": [
-          {
-            "city": "Tirupati",
-            "phones": ["+91 8925949107", "+91 8925822007"]
-          },
-          {
-            "city": "Hyderabad",
-            "phones": ["+91 8925850408", "+91 9092692673"]
-          },
-          {
-            "city": "Chennai",
-            "phones": ["+91 9677082671"]
-          },
-          {
-            "city": "Bangalore",
-            "phones": ["+91 895886528", "+91 8925886530"]
-          }
-        ]
-      }
-    ]
-  },
-  "displayCentres": {
-    "title": "Find a Showroom"
-  },
-  "products": {
-    "title": "Our Collections"
-  },
   "brandLogoAlt": "Petra Steel Door",
   "copyright": "© 2026 Petra Steel Door. All rights reserved."
 }

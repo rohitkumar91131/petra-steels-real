@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import content from "../../data/footer.json";
+import ContactDetails from "../components/ContactDetails";
 
 export const metadata: Metadata = {
   title: "Contact Us | Petra Steel Door",
@@ -21,24 +22,8 @@ export default function ContactPage() {
 
         <div className="contact-page__grid">
           <section className="contact-page__offices" aria-labelledby="contact-offices-title">
-            <h2 id="contact-offices-title">Talk to our team</h2>
-            {content.corporateOffice.offices.map((office) => (
-              <section className="contact-page__office" key={office.name}>
-                <h3>{office.name}</h3>
-                <ul>
-                  {office.locations.map((location) => (
-                    <li key={location.city}>
-                      <span>{location.city}</span>
-                      <div>{location.phones.map((phone) => <a key={phone} href={`tel:${phone.replace(/\D/g, "")}`}>{phone}</a>)}</div>
-                    </li>
-                  ))}
-                </ul>
-              </section>
-            ))}
-            <div className="contact-page__direct">
-              <a href={`tel:${content.directContact.phone.replace(/\D/g, "")}`}><span>{content.directContact.phoneLabel}</span><strong>{content.directContact.phone}</strong></a>
-              <a href={`mailto:${content.directContact.email}`}><span>{content.directContact.emailLabel}</span><strong>{content.directContact.email}</strong></a>
-            </div>
+            <h2 id="contact-offices-title">Contact details</h2>
+            <ContactDetails variant="page" />
           </section>
 
           <aside className="contact-page__connect">

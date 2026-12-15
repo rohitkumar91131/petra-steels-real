@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import { formatLocationName, getDealer, getDealers, getShowrooms, getShowroomsForDealer } from "../../../lib/locations";
 import ShowroomCard from "../../components/ShowroomCard";
+import contact from "../../../data/footer.json";
 
 export function generateStaticParams() {
   return getDealers().map((dealer) => ({ slug: dealer.slug }));
@@ -51,7 +52,7 @@ export default async function DealerDetailPage({ params }: { params: Promise<{ s
             <section className="dealer-unlisted" aria-labelledby="dealer-unlisted-heading">
               <h2 id="dealer-unlisted-heading">Contact us for dealer details</h2>
               <p>The dealer directory lists {formatLocationName(dealer.name)}, but no street-level dealer address is included for this city. These other showroom locations are listed for {dealer.state}.</p>
-              <a className="dealer-unlisted__call" href="tel:18002033320">Call toll free: 1800 20 333 20</a>
+              <a className="dealer-unlisted__call" href={`tel:+${contact.directContact.phone.replace(/\D/g, "")}`}>Call us: {contact.directContact.phone}</a>
               <Link href="/dealers">Browse all showrooms and dealers</Link>
             </section>
             {stateShowrooms.length > 0 && (
