@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import content from "../../data/footer.json";
 import ContactDetails from "../components/ContactDetails";
+import { ContactForm } from "../../components/contact-form";
+import collectionData from "../../data/collection.json";
 
 export const metadata: Metadata = {
   title: "Contact Us | Petra Steel Door",
@@ -39,6 +41,10 @@ export default function ContactPage() {
             </nav>
           </aside>
         </div>
+        <section className="contact-page__enquiry" aria-labelledby="enquiry-title">
+          <h2 id="enquiry-title">Send an enquiry</h2>
+          <ContactForm collections={collectionData.collections.map((collection) => collection.name)} />
+        </section>
       </div>
     </main>
   );

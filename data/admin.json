@@ -1,0 +1,19 @@
+{
+  "title": "Enquiry dashboard",
+  "loginHeading": "Admin sign in",
+  "passwordLabel": "Password",
+  "loginButton": "View enquiries",
+  "logoutButton": "Sign out",
+  "loadingLabel": "Checking access…",
+  "dashboardHeading": "Website enquiries",
+  "emptyMessage": "No enquiries yet.",
+  "invalidPasswordMessage": "That password didn’t match. Try again.",
+  "loadErrorMessage": "Could not load enquiries. Please try again.",
+  "configurationErrorMessage": "Admin sign-in is unavailable right now. Please try again.",
+  "databaseErrorMessage": "Could not load enquiries right now. Please try again.",
+  "nameLabel": "Name",
+  "emailLabel": "Email",
+  "phoneLabel": "Phone",
+  "messageLabel": "Message",
+  "interestLabel": "Collection of interest"
+}
