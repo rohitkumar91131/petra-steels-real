@@ -116,16 +116,34 @@ function NotesModal({ enquiry, onUpdate, onClose }: { enquiry: AdminEnquiry; onU
 }
 
 export function AdminEnquiries({ enquiries, onUpdate }: { enquiries: AdminEnquiry[]; onUpdate: UpdateEnquiry }) {
+  const [filter, setFilter] = useState<"all" | EnquiryStatus>("all");
   const [notesId, setNotesId] = useState<string | null>(null);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const notesEnquiry = enquiries.find((item) => item.id === notesId);
   const preview = enquiries.find((item) => item.id === previewId);
+  const visibleEnquiries = filter === "all" ? enquiries : enquiries.filter((item) => item.status === filter);
   const notesButton = (item: AdminEnquiry) => (
     <button className="admin-text-button" type="button" aria-label={`Notes for ${item.name} (${item.notes.length})`} onClick={() => setNotesId(item.id)}>Notes ({item.notes.length})</button>
   );
 
   return (
     <>
+      <div className="admin-filters" role="group" aria-label="Filter enquiries by status">
+        {(["all", ...enquiryStatuses] as const).map((value) => {
+          const count = value === "all" ? enquiries.length : enquiries.filter((item) => item.status === value).length;
+          return (
+            <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>
+              {value === "all" ? "All" : statusLabels[value]} <span>{count}</span>
+            </button>
+          );
+        })}
+      </div>
+      {visibleEnquiries.length === 0 && (
+        <p className="admin-empty" role="status">
+          {enquiries.length === 0 ? "No enquiries yet." : `No ${statusLabels[filter as EnquiryStatus].toLowerCase()} enquiries.`}
+        </p>
+      )}
+      {visibleEnquiries.length > 0 && <>
       <div className="admin-table-wrap">
         <table className="admin-table">
           <caption className="visually-hidden">Website enquiries</caption>
@@ -133,7 +151,7 @@ export function AdminEnquiries({ enquiries, onUpdate }: { enquiries: AdminEnquir
             <th scope="col">Customer</th><th scope="col">Product</th><th scope="col">Collection</th>
             <th scope="col">Message</th><th scope="col">Status</th><th scope="col">Notes</th><th scope="col">Received</th>
           </tr></thead>
-          <tbody>{enquiries.map((item) => (
+          <tbody>{visibleEnquiries.map((item) => (
             <tr key={item.id}>
               <td><CustomerDetails enquiry={item} /></td>
               <td><ProductThumbnail enquiry={item} onPreview={() => setPreviewId(item.id)} /></td>
@@ -147,7 +165,7 @@ export function AdminEnquiries({ enquiries, onUpdate }: { enquiries: AdminEnquir
         </table>
       </div>
       <div className="admin-cards">
-        {enquiries.map((item) => (
+        {visibleEnquiries.map((item) => (
           <article className="admin-enquiry-card" key={item.id}>
             <div className="admin-enquiry-card__head">
               <h2>{item.name}</h2><time dateTime={item.createdAt}>{formatDate(item.createdAt)}</time>
@@ -164,6 +182,7 @@ export function AdminEnquiries({ enquiries, onUpdate }: { enquiries: AdminEnquir
           </article>
         ))}
       </div>
+      </>}
       {notesEnquiry && <NotesModal key={notesEnquiry.id} enquiry={notesEnquiry} onUpdate={onUpdate} onClose={() => setNotesId(null)} />}
       {preview?.productImage && (
         <AdminModal title={preview.productName || "Product preview"} onClose={() => setPreviewId(null)}>

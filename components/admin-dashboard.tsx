@@ -157,11 +157,7 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
         <button className="admin-logout" type="button" onClick={handleLogout}>{copy.logoutButton}</button>
       </div>
       {error && <p className="admin-error" role="alert">{error}</p>}
-      {enquiries.length === 0 ? (
-        <p className="admin-empty">{copy.emptyMessage}</p>
-      ) : (
-        <AdminEnquiries enquiries={enquiries} onUpdate={updateEnquiry} />
-      )}
+      <AdminEnquiries enquiries={enquiries} onUpdate={updateEnquiry} />
     </section>
   );
 }
