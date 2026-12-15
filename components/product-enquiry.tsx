@@ -144,7 +144,7 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
 
   return (
     <>
-      <button className={`product-enquiry__trigger${variant === "card" ? " product-card-enquiry" : ""}`} type="button" onClick={openDialog} aria-haspopup="dialog" aria-label={`Enquire about ${subject.name}`}>
+      <button className={`product-enquiry__trigger${variant === "card" ? " product-card-enquiry" : ""}`} type="button" onClick={openDialog} aria-haspopup="dialog" aria-label={`Enquire now about ${subject.name}`}>
         <span className="product-enquiry__art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: uniqueButtonSvg }} />
       </button>
       <dialog ref={dialogRef} className="product-enquiry" aria-labelledby={titleId} onClose={handleClose} onClick={handleBackdrop}>
