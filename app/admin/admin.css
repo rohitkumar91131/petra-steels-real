@@ -31,7 +31,7 @@
 .admin-dashboard-head, .admin-enquiry-card__head, .admin-modal__heading {
   display: flex; align-items: baseline; justify-content: space-between; gap: 16px;
 }
-.admin-dashboard-head { padding-bottom: 24px; border-bottom: 1px solid var(--color-border); }
+.admin-dashboard-head { align-items: center; padding-bottom: 24px; border-bottom: 1px solid var(--color-border); }
 .admin-kicker, .admin-table th, .admin-enquiry-card__section > span {
   color: var(--color-accent-strong); font: 700 12px/1.4 'DM Sans', sans-serif;
   letter-spacing: .06em; text-transform: uppercase;
@@ -45,11 +45,16 @@
 }
 .admin-filters button[aria-pressed="true"] { color: var(--color-on-accent); background: var(--color-accent-strong); border-color: var(--color-accent-strong); }
 .admin-filters button span { font-size: 12px; opacity: .8; }
-.admin-logout, .admin-text-button, .admin-modal__close {
+.admin-text-button, .admin-modal__close {
   padding: 10px 16px; color: var(--color-text); background: transparent;
   border: 1px solid var(--color-border); border-radius: 3px; cursor: pointer;
 }
-.admin-logout:hover, .admin-text-button:hover, .admin-modal__close:hover { background: var(--color-surface); }
+.admin-text-button:hover, .admin-modal__close:hover { background: var(--color-surface); }
+.admin-logout {
+  flex: 0 0 auto; min-height: 36px; padding: 6px 8px; border: 0; background: transparent;
+  color: var(--color-text-muted); font: 500 13px/1.4 'DM Sans', sans-serif; cursor: pointer;
+}
+.admin-logout:hover { color: var(--color-accent-strong); text-decoration: underline; text-underline-offset: 3px; }
 .admin-table-wrap { margin-top: 24px; overflow-x: auto; border: 1px solid var(--color-border); background: var(--color-surface); }
 .admin-table { width: 100%; border-collapse: collapse; text-align: left; font: 400 14px/1.5 'DM Sans', sans-serif; }
 .admin-table th, .admin-table td { padding: 14px 12px; vertical-align: top; border-bottom: 1px solid var(--color-border); }
@@ -109,5 +114,5 @@
   .admin-cards { display: grid; gap: 14px; margin-top: 22px; }
 }
 @media (max-width: 600px) {
-  .admin-dashboard-head, .admin-enquiry-card__head { align-items: flex-start; flex-direction: column; gap: 8px; }
+  .admin-enquiry-card__head { align-items: flex-start; flex-direction: column; gap: 8px; }
 }
