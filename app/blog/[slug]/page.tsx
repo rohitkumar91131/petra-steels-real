@@ -14,9 +14,9 @@ export function generateStaticParams() {
 export async function generateMetadata({ params }: BlogPageProps): Promise<Metadata> {
   const { slug } = await params;
   const blog = getBlogBySlug(slug);
-  if (!blog) return { title: "Article not found | Durgo Steel" };
+  if (!blog) return { title: "Article not found | Petra Steel Door" };
   return {
-    title: blog.seo_title || `${blog.title} | Durgo Steel`,
+    title: blog.seo_title || `${blog.title} | Petra Steel Door`,
     description: blog.description,
   };
 }
@@ -42,7 +42,7 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
             <h1>{blog.title}</h1>
             <p className="blog-detail__summary">{blog.description}</p>
             <div className="blog-detail__meta">
-              <span>{blog.author || "Durgo Steel"}</span>
+              <span>{blog.author || "Petra Steel Door"}</span>
               {blog.published_date && <><span aria-hidden="true">·</span><time>{blog.published_date}</time></>}
               <span aria-hidden="true">·</span><span>{getReadingTime(blog)} min read</span>
             </div>

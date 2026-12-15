@@ -26,10 +26,10 @@ function findProduct(slug: string): Product | undefined {
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const product = findProduct(slug);
-  if (!product) return { title: "Product not found | Durgo Steel" };
+  if (!product) return { title: "Product not found | Petra Steel Door" };
 
   return {
-    title: `${product.name} | ${product.collection_name} | Durgo Steel`,
+    title: `${product.name} | ${product.collection_name} | Petra Steel Door`,
     description: product.description || product.meta_description,
   };
 }

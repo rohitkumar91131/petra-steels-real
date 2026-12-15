@@ -6,8 +6,8 @@ import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Petra Steel",
-  description: "Petra Steel — steel doors and more.",
+  title: "Petra Steel Door",
+  description: "Petra Steel Door — steel doors and more.",
   icons: {
     icon: "/favicon.png",
     shortcut: "/favicon.png",

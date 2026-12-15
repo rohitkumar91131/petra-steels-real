@@ -79,7 +79,7 @@ export default function Footer({ showroomRegions }: { showroomRegions: string[] 
         <section className="site-footer__intro">
           <h2>{content.heading}</h2>
           <p>{content.description}</p>
-          <nav className="site-footer__social" aria-label="Follow Durgo Steel">
+          <nav className="site-footer__social" aria-label="Follow Petra Steel Door">
             {content.socialLinks.map((social) => (
               <a href={social.href} key={social.id} target="_blank" rel="noreferrer" aria-label={`Follow us on ${social.label}`}>
                 <SocialIcon id={social.id} />

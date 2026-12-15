@@ -13,8 +13,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const showroom = getShowroom(slug);
   return showroom
-    ? { title: `${formatLocationName(showroom.name)} Showroom | Durgo Steel`, description: `Visit the Duroguard steel door showroom in ${formatLocationName(showroom.name)}, ${formatLocationName(showroom.state)}.` }
-    : { title: "Showroom not found | Durgo Steel" };
+    ? { title: `${formatLocationName(showroom.name)} Showroom | Petra Steel Door`, description: `Visit the Petra Steel Door showroom in ${formatLocationName(showroom.name)}, ${formatLocationName(showroom.state)}.` }
+    : { title: "Showroom not found | Petra Steel Door" };
 }
 
 export default async function ShowroomDetailPage({ params }: { params: Promise<{ slug: string }> }) {

@@ -17,10 +17,10 @@ export const dynamicParams = false;
 export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
   const { slug } = await params;
   const collection = collectionsData.collections.find((item) => item.id === slug);
-  if (!collection) return { title: "Collection not found | Durgo Steel" };
+  if (!collection) return { title: "Collection not found | Petra Steel Door" };
 
   return {
-    title: `${collection.name} | Durgo Steel`,
+    title: `${collection.name} | Petra Steel Door`,
     description: collection.description,
   };
 }

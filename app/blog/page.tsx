@@ -4,7 +4,7 @@ import BlogCard from "../components/BlogCard";
 import { blogs } from "../lib/blogs";
 
 export const metadata: Metadata = {
-  title: "Steel Door Insights & Ideas | Durgo Steel",
+  title: "Steel Door Insights & Ideas | Petra Steel Door",
   description: "Explore practical guides, design ideas, and the latest insights on steel doors for Indian homes.",
 };
 

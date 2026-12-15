@@ -4,7 +4,7 @@ import Link from "next/link";
 import collectionData from "../../data/collection.json";
 
 export const metadata: Metadata = {
-  title: "Collections | Durgo Steel",
+  title: "Collections | Petra Steel Door",
   description: collectionData.pageDescription,
 };
 

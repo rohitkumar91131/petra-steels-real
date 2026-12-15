@@ -14,8 +14,8 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const { slug } = await params;
   const dealer = getDealer(slug);
   return dealer
-    ? { title: `${dealer.name} Dealers | Durgo Steel`, description: `Find Duroguard steel door dealer details in ${dealer.name}, ${dealer.state}.` }
-    : { title: "Dealer not found | Durgo Steel" };
+    ? { title: `${dealer.name} Dealers | Petra Steel Door`, description: `Find Petra Steel Door dealer details in ${dealer.name}, ${dealer.state}.` }
+    : { title: "Dealer not found | Petra Steel Door" };
 }
 
 export default async function DealerDetailPage({ params }: { params: Promise<{ slug: string }> }) {
@@ -36,7 +36,7 @@ export default async function DealerDetailPage({ params }: { params: Promise<{ s
         <header className="location-detail-page__intro">
           <span className="locations-page__eyebrow">{dealer.state}</span>
           <h1>{formatLocationName(dealer.name)} Dealer</h1>
-          <p>Dealer details and nearby Duroguard showroom information for {formatLocationName(dealer.name)}.</p>
+          <p>Dealer details and nearby Petra Steel Door showroom information for {formatLocationName(dealer.name)}.</p>
         </header>
 
         {locations.length > 0 ? (

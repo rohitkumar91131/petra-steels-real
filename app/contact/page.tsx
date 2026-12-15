@@ -3,8 +3,8 @@ import Link from "next/link";
 import content from "../../data/footer.json";
 
 export const metadata: Metadata = {
-  title: "Contact Us | Durgo Steel",
-  description: "Contact the Durgo Steel team by phone, email, or social media.",
+  title: "Contact Us | Petra Steel Door",
+  description: "Contact the Petra Steel Door team by phone, email, or social media.",
 };
 
 export default function ContactPage() {
@@ -42,9 +42,9 @@ export default function ContactPage() {
           </section>
 
           <aside className="contact-page__connect">
-            <h2>Connect with Durgo Steel</h2>
+            <h2>Connect with Petra Steel Door</h2>
             <p>Our team can help with product, dealer, and service enquiries.</p>
-            <nav className="contact-page__social" aria-label="Durgo Steel social media">
+            <nav className="contact-page__social" aria-label="Petra Steel Door social media">
               {content.socialLinks.map((social) => (
                 <a href={social.href} key={social.id} target="_blank" rel="noreferrer">
                   <span>{social.label}</span>

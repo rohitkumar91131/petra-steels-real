@@ -5,8 +5,8 @@ import { getDealers, getShowrooms } from "../../lib/locations";
 import ShowroomDirectory from "../components/ShowroomDirectory";
 
 export const metadata: Metadata = {
-  title: "Showrooms Near You | Durgo Steel",
-  description: "Search Duroguard showrooms and dealer locations by city, state, address, or phone number.",
+  title: "Showrooms Near You | Petra Steel Door",
+  description: "Search Petra Steel Door showrooms and dealer locations by city, state, address, or phone number.",
 };
 
 export default function DealersPage() {
@@ -20,7 +20,7 @@ export default function DealersPage() {
           <Link href="/">Home</Link><span aria-hidden="true">/</span><span aria-current="page">Showroom</span>
         </nav>
         <header className="locations-page__intro">
-          <span className="locations-page__eyebrow">DURGO STEEL NETWORK</span>
+          <span className="locations-page__eyebrow">PETRA STEEL DOOR NETWORK</span>
           <h1>{directoryContent.heading}</h1>
           <p>{directoryContent.description}</p>
         </header>

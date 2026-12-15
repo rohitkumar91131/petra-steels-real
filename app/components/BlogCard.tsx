@@ -12,7 +12,7 @@ export default function BlogCard({ blog }: { blog: Blog }) {
       </span>
       <span className="blog-card__body">
         <span className="blog-card__meta">
-          <span>{blog.published_date || "Durgo Steel"}</span>
+          <span>{blog.published_date || "Petra Steel Door"}</span>
           <span>{getReadingTime(blog)} min read</span>
         </span>
         <span className="blog-card__title">{blog.title}</span>

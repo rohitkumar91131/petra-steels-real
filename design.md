@@ -1,4 +1,4 @@
-# Durgo Steel Design Palette
+# Petra Steel Door Design Palette
 
 A calm, welcoming palette for a steel door brand. Warm light surfaces keep browsing comfortable; charcoal preserves legibility; sage and terracotta provide restrained, memorable accents.
 

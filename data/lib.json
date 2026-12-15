@@ -1,6 +1,6 @@
 {
   "header": {
-    "brand": "Petra Steel",
+    "brand": "Petra Steel Door",
     "brandHref": "/",
     "menuLabel": "Open navigation",
     "closeMenuLabel": "Close navigation",
@@ -86,7 +86,7 @@
     ]
   },
   "brandIntroduction": {
-    "label": "About Durgo Steel",
+    "label": "About Petra Steel Door",
     "items": [
       {
         "id": "about",
@@ -100,7 +100,7 @@
             "text": "Built To Protect What Matters Most"
           }
         ],
-        "paragraph": "DUROGUARD is India's most trusted steel door brand — engineered for homes that demand superior security, lasting durability, and refined aesthetics. Every door is precision-crafted using advanced manufacturing processes and high-grade steel, making Duroguard one of the most reliable steel door manufacturers in India today.",
+        "paragraph": "Petra Steel Door is India's most trusted steel door brand — engineered for homes that demand superior security, lasting durability, and refined aesthetics. Every door is precision-crafted using advanced manufacturing processes and high-grade steel, making Petra Steel Door one of the most reliable steel door manufacturers in India today.",
         "ctaLabel": "Explore our products",
         "ctaHref": "#products",
         "desktopImage": "/brand%20introduction%20/d1.png",
@@ -109,7 +109,7 @@
         "desktopHeight": 1254,
         "mobileWidth": 1939,
         "mobileHeight": 811,
-        "imageAlt": "A worker welding a steel door frame inside the Durgo Steel factory"
+        "imageAlt": "A worker welding a steel door frame inside the Petra Steel Door factory"
       },
       {
         "id": "features",
@@ -123,7 +123,7 @@
             "accent": true
           }
         ],
-        "paragraph": "DUROGUARD is recognized as the No. 1 steel door brand in India for one defining reason: uncompromising material quality. Our doors are manufactured from premium galvanized steel, delivering industry-leading rust and corrosion resistance with a finish that looks as refined as it performs.",
+        "paragraph": "Petra Steel Door is recognized as the No. 1 steel door brand in India for one defining reason: uncompromising material quality. Our doors are manufactured from premium galvanized steel, delivering industry-leading rust and corrosion resistance with a finish that looks as refined as it performs.",
         "ctaLabel": "Know other features",
         "ctaHref": "#why-choose",
         "desktopImage": "/brand%20introduction%20/d2.png",
@@ -146,7 +146,7 @@
             "accent": true
           }
         ],
-        "paragraph": "Duroguard is powered by Ecoline Infra Private Limited, a modern technology-driven company bringing the world's best steel door engineering to Indian homes. Our mission is simple: deliver the best steel door in India, built for Indian climates, Indian families, and Indian homes. DUROGUARD — global engineering, Indian homes.",
+        "paragraph": "Petra Steel Door is powered by Ecoline Infra Private Limited, a modern technology-driven company bringing the world's best steel door engineering to Indian homes. Our mission is simple: deliver the best steel door in India, built for Indian climates, Indian families, and Indian homes. Petra Steel Door — global engineering, Indian homes.",
         "ctaLabel": "Learn more about us",
         "ctaHref": "#about-us",
         "desktopImage": "/brand%20introduction%20/d3.png",
@@ -163,11 +163,11 @@
     "id": "about-us",
     "heading": [
       { "text": "About " },
-      { "text": "Duroguard", "accent": true }
+      { "text": "Petra Steel Door", "accent": true }
     ],
     "paragraphs": [
-      "DUROGUARD line of steel doors is an establishment of Ecoline Infra private limited as a private entity with a clear focus on bringing modernization and sustainability to the millions of Indian homes. The founders’ excitement for a global outlook but maintaining the cultural roots is evident in bringing the established international standards to the taste of the Indian consumers.",
-      "We take immense pride in introducing ourselves as pioneer manufacturers of steel doors in India, and as leading wooden finish steel door manufacturers focused on bringing the best of the world’s engineering advancements to Indian homes. Ecoline is renowned for supplying a wide range of Duroguard premium quality steel doors at very competitive prices in the market. Each of our products has the strength of steel and the beauty of the wood offers you long-lasting quality and ultimate security to your home.",
+      "Petra Steel Door line of steel doors is an establishment of Ecoline Infra private limited as a private entity with a clear focus on bringing modernization and sustainability to the millions of Indian homes. The founders’ excitement for a global outlook but maintaining the cultural roots is evident in bringing the established international standards to the taste of the Indian consumers.",
+      "We take immense pride in introducing ourselves as pioneer manufacturers of steel doors in India, and as leading wooden finish steel door manufacturers focused on bringing the best of the world’s engineering advancements to Indian homes. Ecoline is renowned for supplying a wide range of Petra Steel Door premium quality steel doors at very competitive prices in the market. Each of our products has the strength of steel and the beauty of the wood offers you long-lasting quality and ultimate security to your home.",
       "Right from the inception, we strive to establish sustained innovation, customer-oriented, and commitment to deliver top-notch products in terms of price, quality, durability, and security. Our premium range of steel doors has been regarded as a quality parameter and trendsetter for the whole industry."
     ],
     "mission": {
@@ -325,7 +325,7 @@
         "title": "Another happy customer",
         "videoId": "77gE0TsnoIA",
         "thumbnail": "/testimonials/customer-story-1.jpg",
-        "thumbnailAlt": "A customer beside a Durgo Steel entrance door"
+        "thumbnailAlt": "A customer beside a Petra Steel Door entrance door"
       },
       {
         "id": "karnataka-home",

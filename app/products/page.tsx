@@ -5,8 +5,8 @@ import collectionData from "../../data/collection.json";
 import productData from "../../data/product.json";
 
 export const metadata: Metadata = {
-  title: "Products | Durgo Steel",
-  description: "Browse steel door designs across the Durgo Steel collections.",
+  title: "Products | Petra Steel Door",
+  description: "Browse steel door designs across the Petra Steel Door collections.",
 };
 
 export default function ProductsPage() {
@@ -14,7 +14,7 @@ export default function ProductsPage() {
     <main className="products-page">
       <div className="products-page__inner">
         <header className="products-page__intro">
-          <span className="products-page__eyebrow">Durgo Steel</span>
+          <span className="products-page__eyebrow">Petra Steel Door</span>
           <h1>Explore Our Products</h1>
           <p>Browse all {productData.products.length} steel door designs across our four collections.</p>
         </header>
