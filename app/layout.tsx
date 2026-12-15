@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
+import PublicOnly from "./components/PublicOnly";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 
@@ -15,5 +16,13 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
-  return <html lang="en"><body><Header />{children}<Footer /></body></html>;
+  return (
+    <html lang="en">
+      <body>
+        <PublicOnly><Header /></PublicOnly>
+        {children}
+        <PublicOnly><Footer /></PublicOnly>
+      </body>
+    </html>
+  );
 }
