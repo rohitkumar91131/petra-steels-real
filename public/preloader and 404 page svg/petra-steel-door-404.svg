@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 460 220" role="img" aria-label="404 — Wrong door">
+<defs><linearGradient id="steel" x1="0" y1="0" x2="1" y2=".3"><stop stop-color="#444649"/><stop offset=".45" stop-color="#919396"/><stop offset=".52" stop-color="#b7b8ba"/><stop offset="1" stop-color="#55575a"/></linearGradient></defs>
+<g font-family="Arial,sans-serif" font-weight="900" font-size="180" fill="#77797c"><text x="20" y="180">4</text><text x="326" y="180">4</text></g>
+<rect x="155" y="19" width="150" height="167" rx="2" fill="#18191b"/>
+<path d="M150 188V15H310V188" fill="none" stroke="#85878a" stroke-width="8"/>
+<path fill="url(#steel)" d="M159 23L301 23L301 182L159 182Z"><animate attributeName="d" values="M159 23L301 23L301 182L159 182Z;M159 23L301 23L301 182L159 182Z;M159 23L205 1L205 205L159 182Z;M159 23L205 1L205 205L159 182Z;M159 23L301 23L301 182L159 182Z" keyTimes="0;.15;.45;.7;1" dur="4s" repeatCount="indefinite"/></path>
+<circle cx="286" cy="107" r="4" fill="#e2e2e2"><animate attributeName="cx" values="286;286;198;198;286" keyTimes="0;.15;.45;.7;1" dur="4s" repeatCount="indefinite"/></circle>
+<path d="M143 188H317" stroke="#777" stroke-width="3"/>
+</svg>
