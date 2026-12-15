@@ -1,5 +1,6 @@
 import { NextResponse } from "next/server";
 import { getDatabaseName, getMongoClient } from "../../../lib/mongodb";
+import { isGoogleMapsUrl } from "../../../lib/maps-url";
 import collectionData from "../../../data/collection.json";
 import productData from "../../../data/product.json";
 
@@ -29,6 +30,10 @@ export async function POST(request: Request) {
   const name = field("name");
   const email = field("email").toLowerCase();
   const phone = field("phone");
+  const locationUrl = field("locationUrl");
+  if (("locationUrl" in data && typeof data.locationUrl !== "string") || (locationUrl && !isGoogleMapsUrl(locationUrl))) {
+    return NextResponse.json({ error: "Invalid Google Maps link" }, { status: 400 });
+  }
   const isProductEnquiry = "productId" in data;
   const isCollectionEnquiry = "collectionId" in data;
   if (isProductEnquiry && isCollectionEnquiry) {
@@ -58,6 +63,7 @@ export async function POST(request: Request) {
     await client.db(getDatabaseName()).collection("contact_enquiries").insertOne({
       name, email, phone, interest, message, createdAt: new Date(),
       status: "pending", notes: [], readAt: null,
+      ...(locationUrl ? { locationUrl } : {}),
       source: product ? "website-product-enquiry" : isCollectionEnquiry ? "website-collection-enquiry" : "website-contact-form",
       ...(product ? { productId: product.id, productName: product.name, productSlug: product.slug } : {}),
       ...(collection ? { collectionId: collection.id, collectionName: collection.name } : {}),

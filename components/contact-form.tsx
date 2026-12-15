@@ -1,15 +1,23 @@
 "use client";
 
 import { useState, type FormEvent } from "react";
+import { isGoogleMapsUrl } from "../lib/maps-url";
 
 export function ContactForm({ collections }: { collections: string[] }) {
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<"success" | "error" | null>(null);
+  const [locationError, setLocationError] = useState("");
 
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
     const payload = Object.fromEntries(new FormData(form).entries());
+    const locationUrl = String(payload.locationUrl || "").trim();
+    if (locationUrl && !isGoogleMapsUrl(locationUrl)) {
+      setLocationError("Please paste a valid Google Maps link.");
+      return;
+    }
+    setLocationError("");
     setSending(true);
     setStatus(null);
     try {
@@ -40,6 +48,12 @@ export function ContactForm({ collections }: { collections: string[] }) {
             {collections.map((name) => <option key={name} value={name}>{name}</option>)}
             <option value="General enquiry">General enquiry</option>
           </select>
+        </label>
+        <label className="enquiry-form__wide">Google Maps location link (optional)
+          <input name="locationUrl" type="url" maxLength={2048} placeholder="https://maps.app.goo.gl/..."
+            aria-describedby="location-help" aria-invalid={!!locationError} onChange={() => setLocationError("")} />
+          <small id="location-help">Share your location in Google Maps and paste the link here.</small>
+          {locationError && <span className="enquiry-form__status--error" role="alert">{locationError}</span>}
         </label>
         <label className="enquiry-form__wide">Your message
           <textarea name="message" required minLength={10} maxLength={5000} rows={5} />

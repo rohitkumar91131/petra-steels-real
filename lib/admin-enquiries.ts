@@ -2,6 +2,7 @@ import type { ObjectId } from "mongodb";
 import productData from "../data/product.json";
 import collectionData from "../data/collection.json";
 import { isEnquiryStatus, type AdminEnquiry, type EnquiryStatus } from "./enquiry-types";
+import { isGoogleMapsUrl } from "./maps-url";
 
 export type EnquiryDocument = {
   _id: ObjectId;
@@ -19,6 +20,7 @@ export type EnquiryDocument = {
   productSlug?: string;
   collectionId?: string;
   collectionName?: string;
+  locationUrl?: string;
   updatedAt?: Date;
 };
 
@@ -39,6 +41,7 @@ export function serializeEnquiry(document: EnquiryDocument): AdminEnquiry {
     createdAt: isoDate(document.createdAt),
     status: isEnquiryStatus(document.status) ? document.status : "pending",
     isNew: document.readAt === null,
+    ...(typeof document.locationUrl === "string" && isGoogleMapsUrl(document.locationUrl) ? { locationUrl: document.locationUrl } : {}),
     notes: (document.notes || []).map((note) => ({ ...note, createdAt: isoDate(note.createdAt) })),
     ...(product ? {
       productId: product.id,

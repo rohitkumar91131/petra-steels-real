@@ -78,6 +78,7 @@ function CustomerDetails({ enquiry, showName = true }: { enquiry: AdminEnquiry; 
       {showName && <strong>{enquiry.name}</strong>}
       <a href={`mailto:${enquiry.email}`}>{enquiry.email}</a>
       {enquiry.phone && <a href={`tel:${enquiry.phone.replace(/[^+\d]/g, "")}`}>{enquiry.phone}</a>}
+      {enquiry.locationUrl && <a href={enquiry.locationUrl} target="_blank" rel="noopener noreferrer">View location</a>}
     </div>
   );
 }

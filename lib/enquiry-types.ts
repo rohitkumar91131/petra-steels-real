@@ -25,6 +25,7 @@ export type AdminEnquiry = {
   createdAt: string;
   status: EnquiryStatus;
   isNew: boolean;
+  locationUrl?: string;
   notes: EnquiryNote[];
   productId?: string;
   productName?: string;
