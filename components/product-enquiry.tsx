@@ -2,9 +2,8 @@
 
 import Image from "./loading-image";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
-import { emptyContactDetails, loadContactDetails, saveContactDetails, type ContactDetails } from "../lib/contact-storage";
+import { emptyContactDetails, loadContactDetails, sameContactDetails, saveContactDetails, type ContactDetails } from "../lib/contact-storage";
 import { mapsUrlForLocation } from "../lib/maps-url";
-import { ContactProfileSettings } from "./contact-profile-settings";
 
 type EnquirySubject = { id: string; name: string; image: string };
 type ProductEnquiryProps = ({ product: EnquirySubject; collection?: never } | { collection: EnquirySubject; product?: never }) & {
@@ -32,12 +31,12 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
   const nameRef = useRef<HTMLInputElement>(null);
   const requestRef = useRef<AbortController | null>(null);
   const previousOverflow = useRef<string | null>(null);
-  const lastDetails = useRef<ContactDetails | null>(null);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<"success" | "error" | null>(null);
   const [cardOpen, setCardOpen] = useState(false);
   const [location, setLocation] = useState("");
   const [pendingSave, setPendingSave] = useState<ContactDetails | null>(null);
+  const [hasSavedDetails, setHasSavedDetails] = useState(false);
   const [storageNotice, setStorageNotice] = useState("");
 
   const prepareForm = useCallback(() => {
@@ -47,7 +46,6 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
     setLocation(details.location);
     setPendingSave(null);
     setStorageNotice("");
-    lastDetails.current = null;
   }, []);
 
   useEffect(() => {
@@ -110,7 +108,6 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
       name: field("name"), email: field("email"), phone: field("phone"), location: field("location"),
       interest: stored ? stored.interest : collection?.name || "",
     };
-    lastDetails.current = details;
     const controller = new AbortController();
     requestRef.current = controller;
     setSending(true);
@@ -125,7 +122,8 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
       if (!response.ok) throw new Error("Submission failed");
       if (!controller.signal.aborted) {
         setStatus("success");
-        if (JSON.stringify(stored) !== JSON.stringify(details)) setPendingSave(details);
+        setHasSavedDetails(!!stored);
+        if (!sameContactDetails(stored, details)) setPendingSave(details);
       }
     } catch {
       if (!controller.signal.aborted) setStatus("error");
@@ -144,14 +142,6 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
     } else setStorageNotice("Browser storage is unavailable. Your details were not saved.");
   }
 
-  function currentDetails(): ContactDetails | null {
-    if (!formRef.current) return lastDetails.current;
-    const fields = new FormData(formRef.current);
-    const field = (key: string) => String(fields.get(key) || "").trim();
-    return { name: field("name"), email: field("email"), phone: field("phone"), location: field("location"),
-      interest: loadContactDetails()?.interest || collection?.name || "" };
-  }
-
   return (
     <>
       <button className={`product-enquiry__trigger${variant === "card" ? " product-card-enquiry" : ""}`} type="button" onClick={openDialog} aria-haspopup="dialog" aria-label={`Enquire about ${subject.name}`}>
@@ -163,9 +153,6 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
         <h2 id={titleId}>{collection ? "Collection enquiry" : "Product enquiry"}</h2>
-        <ContactProfileSettings getDetails={currentDetails} onApply={(details) => {
-          fillContactFields(formRef.current, details); setLocation(details.location); setPendingSave(null);
-        }} />
         <div className="product-enquiry__product">
           <Image src={subject.image} alt="" width={64} height={80} />
           <div><strong>{subject.name}</strong></div>
@@ -174,9 +161,9 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
           <div className="product-enquiry__success" role="status">
             <p>Thank you. Your {collection ? "collection" : "product"} enquiry has been sent.</p>
             {pendingSave && <div className="enquiry-form__save">
-              <p>Save your details in this browser for next time? Avoid saving on a shared device.</p>
+              <p>{hasSavedDetails ? "Update your saved details in this browser?" : "Save your details in this browser for next time? Avoid saving on a shared device."}</p>
               <div>
-                <button type="button" onClick={() => saveDetails(pendingSave)}>Save as new profile</button>
+                <button type="button" onClick={() => saveDetails(pendingSave)}>{hasSavedDetails ? "Update saved details" : "Save details"}</button>
                 <button type="button" onClick={() => setPendingSave(null)}>No thanks</button>
               </div>
             </div>}

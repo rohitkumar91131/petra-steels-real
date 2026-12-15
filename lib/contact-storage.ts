@@ -6,10 +6,7 @@ export type ContactDetails = {
   location: string;
 };
 
-export type ContactProfile = { id: string; details: ContactDetails };
-export type ContactProfiles = { profiles: ContactProfile[]; selectedId: string | null };
-
-const legacyKey = "petra-contact-details";
+const detailsKey = "petra-contact-details";
 const profilesKey = "petra-contact-profiles";
 export const emptyContactDetails: ContactDetails = { name: "", email: "", phone: "", interest: "", location: "" };
 
@@ -20,51 +17,41 @@ function parseDetails(value: unknown): ContactDetails | null {
     const field = (value as Record<string, unknown>)[key];
     if (typeof field === "string") details[key] = field.slice(0, key === "location" ? 2048 : 254);
   }
-  return details;
+  return details.name || details.email ? details : null;
 }
 
-export function loadContactProfiles(): ContactProfiles {
-  const empty: ContactProfiles = { profiles: [], selectedId: null };
+export function loadContactDetails(): ContactDetails | null {
   try {
-    const raw = localStorage.getItem(profilesKey);
-    if (raw) {
-      const data = JSON.parse(raw) as Record<string, unknown>;
-      if (!Array.isArray(data.profiles)) return empty;
-      const profiles: ContactProfile[] = [];
-      for (const item of data.profiles) {
-        if (!item || typeof item.id !== "string" || profiles.some((profile) => profile.id === item.id)) continue;
-        const details = parseDetails(item.details);
-        if (details) profiles.push({ id: item.id, details });
+    // Keep the selected profile from older versions, or the first if none was selected.
+    const profiles = localStorage.getItem(profilesKey);
+    if (profiles) {
+      const data = JSON.parse(profiles) as { profiles?: { id?: string; details?: unknown }[]; selectedId?: string };
+      if (Array.isArray(data.profiles)) {
+        const selected = data.profiles.find((profile) => profile?.id === data.selectedId);
+        const details = parseDetails(selected?.details) || data.profiles.map((profile) => parseDetails(profile?.details)).find(Boolean);
+        if (details) {
+          saveContactDetails(details);
+          return details;
+        }
       }
-      return { profiles, selectedId: profiles.some((profile) => profile.id === data.selectedId) ? data.selectedId as string : null };
     }
-    const legacy = localStorage.getItem(legacyKey);
-    const details = legacy ? parseDetails(JSON.parse(legacy)) : null;
-    return details ? { profiles: [{ id: "legacy", details }], selectedId: "legacy" } : empty;
-  } catch { return empty; }
+    const raw = localStorage.getItem(detailsKey);
+    return raw ? parseDetails(JSON.parse(raw)) : null;
+  } catch { return null; }
 }
 
-export function saveContactProfiles(value: ContactProfiles): boolean {
+export function saveContactDetails(details: ContactDetails): boolean {
   try {
-    localStorage.setItem(profilesKey, JSON.stringify(value));
-    try { localStorage.removeItem(legacyKey); } catch { /* The new record takes precedence. */ }
-    window.dispatchEvent(new Event("petra-contact-profiles-changed"));
+    const normalized = Object.fromEntries(
+      Object.entries(details).map(([key, value]) => [key, value.trim()]),
+    ) as ContactDetails;
+    localStorage.setItem(detailsKey, JSON.stringify(normalized));
+    try { localStorage.removeItem(profilesKey); } catch { /* The saved details remain available. */ }
     return true;
   } catch { return false; }
 }
 
-export function createContactProfile(details: ContactDetails): ContactProfile {
-  const id = globalThis.crypto?.randomUUID?.() || `${Date.now()}-${Math.random().toString(36).slice(2)}`;
-  return { id, details: { ...details } };
-}
-
-export function loadContactDetails(): ContactDetails | null {
-  const { profiles, selectedId } = loadContactProfiles();
-  return profiles.find((profile) => profile.id === selectedId)?.details || null;
-}
-
-export function saveContactDetails(details: ContactDetails): boolean {
-  const state = loadContactProfiles();
-  const profile = createContactProfile(details);
-  return saveContactProfiles({ profiles: [...state.profiles, profile], selectedId: profile.id });
+export function sameContactDetails(a: ContactDetails | null, b: ContactDetails): boolean {
+  return !!a && (Object.keys(emptyContactDetails) as (keyof ContactDetails)[])
+    .every((key) => a[key].trim() === b[key].trim());
 }

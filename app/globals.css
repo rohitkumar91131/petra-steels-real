@@ -368,23 +368,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
 .enquiry-form__save p { margin: 0 0 10px; font-size: 14px; }
 .enquiry-form__save div { display: flex; flex-wrap: wrap; gap: 12px; }
 .enquiry-form__save button { padding: 7px 12px; border: 1px solid var(--color-border); background: var(--color-surface); color: var(--color-accent-strong); cursor: pointer; }
-.contact-profiles { display: grid; justify-items: end; gap: 10px; margin-bottom: 14px; }
-.contact-profiles__toggle { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid var(--color-border); border-radius: 4px; background: var(--color-surface); color: var(--color-accent-strong); cursor: pointer; }
-.contact-profiles__toggle svg { width: 22px; height: 22px; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
-.contact-profiles__panel { width: 100%; padding: 14px; border: 1px solid var(--color-border); background: var(--color-background); color: var(--color-text); font-size: 14px; }
-.contact-profiles__panel h3 { margin: 0 0 5px; font: 600 19px/1.3 Manrope, sans-serif; }
-.contact-profiles__panel p { margin: 0 0 10px; }
-.contact-profiles__list { display: grid; gap: 10px; max-height: 320px; overflow-y: auto; margin: 0 0 12px; padding: 0; list-style: none; }
-.contact-profiles__list li { display: grid; gap: 3px; padding: 10px; border: 1px solid var(--color-border); background: var(--color-surface); overflow-wrap: anywhere; }
-.contact-profiles__check, .enquiry-form .contact-profiles__check:not(.enquiry-form__trap) { display: flex; align-items: center; gap: 7px; font-size: 12px; }
-.contact-profiles__check input, .enquiry-form .contact-profiles__check input { width: auto; padding: 0; }
-.contact-profiles__active { color: var(--color-accent-strong); font-weight: 700; }
-.contact-profiles__actions { display: flex; flex-wrap: wrap; gap: 7px; margin-top: 6px; }
-.contact-profiles__actions button { padding: 6px 9px; border: 1px solid var(--color-border); border-radius: 3px; background: var(--color-surface); color: var(--color-accent-strong); font: 600 12px/1.4 'DM Sans', sans-serif; cursor: pointer; }
-.contact-profiles__confirm { margin-top: 12px; }
-.product-enquiry > .contact-profiles { margin-bottom: 14px; }
-.product-enquiry > .contact-profiles > .contact-profiles__toggle { position: absolute; top: 16px; right: 60px; }
-.product-enquiry > h2 { margin-right: 96px; }
 .enquiry-form__forget { margin-top: 12px; padding: 0; border: 0; background: transparent; cursor: pointer; }
 .enquiry-form__trap { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
 .enquiry-form__actions { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 16px; margin-top: 20px; }
