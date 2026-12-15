@@ -12,6 +12,10 @@ type ProductEnquiryProps = ({ product: EnquirySubject; collection?: never } | { 
 export function ProductEnquiry({ product, collection, buttonSvg, variant = "detail" }: ProductEnquiryProps) {
   const subject = (product ?? collection)!;
   const titleId = useId();
+  const svgId = `enquiry-${titleId.replace(/[^a-zA-Z0-9_-]/g, "_")}`;
+  const uniqueButtonSvg = (buttonSvg || "")
+    .replace(/\bid="([^"]+)"/g, (_, id: string) => `id="${svgId}-${id}"`)
+    .replace(/url\(#([^)]+)\)/g, (_, id: string) => `url(#${svgId}-${id})`);
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -96,9 +100,8 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
 
   return (
     <>
-      <button className={variant === "card" ? "product-card-enquiry" : "product-enquiry__trigger"} type="button" onClick={openDialog} aria-haspopup="dialog" aria-label={`Enquire about ${subject.name}`}>
-        {variant === "card" ? <><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7" /></svg>Enquire</> :
-          <span className="product-enquiry__art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: buttonSvg || "" }} />}
+      <button className={`product-enquiry__trigger${variant === "card" ? " product-card-enquiry" : ""}`} type="button" onClick={openDialog} aria-haspopup="dialog" aria-label={`Enquire about ${subject.name}`}>
+        <span className="product-enquiry__art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: uniqueButtonSvg }} />
       </button>
       <dialog ref={dialogRef} className="product-enquiry" aria-labelledby={titleId} onClose={handleClose} onClick={handleBackdrop}>
         {(variant !== "card" || cardOpen) && <>

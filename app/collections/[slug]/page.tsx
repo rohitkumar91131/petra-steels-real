@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import collectionsData from "../../../data/collection.json";
 import productData from "../../../data/product.json";
 import { ProductEnquiry } from "../../../components/product-enquiry";
+import { getInquiryButtonSvg } from "../../../lib/inquiry-button-svg";
 
 type Collection = (typeof collectionsData.collections)[number];
 type Product = (typeof productData.products)[number];
@@ -30,6 +31,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
   const { slug } = await params;
   const collection = collectionsData.collections.find((item) => item.id === slug) as Collection | undefined;
   if (!collection) notFound();
+  const buttonSvg = getInquiryButtonSvg();
 
   const byId = new Map(productData.products.map((product) => [product.id, product]));
   const products = collection.products
@@ -79,7 +81,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
               ))}
             </ul>
             <div className="collection-detail__enquiry">
-              <ProductEnquiry variant="card" collection={{ id: collection.id, name: collection.name, image: collection.coverImage }} />
+              <ProductEnquiry variant="card" buttonSvg={buttonSvg} collection={{ id: collection.id, name: collection.name, image: collection.coverImage }} />
             </div>
           </div>
         </section>
@@ -111,7 +113,7 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
                   </span>
                 </Link>
                 <div className="product-card-actions">
-                  <ProductEnquiry variant="card" product={{ id: product.id, name: product.name, image: product.image }} />
+                  <ProductEnquiry variant="card" buttonSvg={buttonSvg} product={{ id: product.id, name: product.name, image: product.image }} />
                 </div>
               </li>
             ))}

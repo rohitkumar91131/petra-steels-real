@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import collectionData from "../../data/collection.json";
 import { ProductEnquiry } from "../../components/product-enquiry";
+import { getInquiryButtonSvg } from "../../lib/inquiry-button-svg";
 
 export const metadata: Metadata = {
   title: "Collections | Petra Steel Door",
@@ -10,6 +11,7 @@ export const metadata: Metadata = {
 };
 
 export default function CollectionsPage() {
+  const buttonSvg = getInquiryButtonSvg();
   return (
     <main className="collection-index">
       <div className="collection-index__inner">
@@ -49,7 +51,7 @@ export default function CollectionsPage() {
                 </span>
               </Link>
               <div className="product-card-actions">
-                <ProductEnquiry variant="card" collection={{ id: collection.id, name: collection.name, image: collection.coverImage }} />
+                <ProductEnquiry variant="card" buttonSvg={buttonSvg} collection={{ id: collection.id, name: collection.name, image: collection.coverImage }} />
               </div>
             </li>
           ))}

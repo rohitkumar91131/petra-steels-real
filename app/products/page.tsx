@@ -4,6 +4,7 @@ import Link from "next/link";
 import collectionData from "../../data/collection.json";
 import productData from "../../data/product.json";
 import { ProductEnquiry } from "../../components/product-enquiry";
+import { getInquiryButtonSvg } from "../../lib/inquiry-button-svg";
 
 export const metadata: Metadata = {
   title: "Products | Petra Steel Door",
@@ -11,6 +12,7 @@ export const metadata: Metadata = {
 };
 
 export default function ProductsPage() {
+  const buttonSvg = getInquiryButtonSvg();
   return (
     <main className="products-page">
       <div className="products-page__inner">
@@ -57,7 +59,7 @@ export default function ProductsPage() {
                       </span>
                     </Link>
                     <div className="product-card-actions">
-                      <ProductEnquiry variant="card" product={{ id: product.id, name: product.name, image: product.image }} />
+                      <ProductEnquiry variant="card" buttonSvg={buttonSvg} product={{ id: product.id, name: product.name, image: product.image }} />
                     </div>
                   </li>
                 ))}
