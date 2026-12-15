@@ -132,7 +132,7 @@ export default function Footer({ showroomRegions }: { showroomRegions: string[] 
 
       <div className="site-footer__bottom">
         <a className="site-footer__brand" href="/" aria-label={`${content.brandLogoAlt} home`}>
-          <Image src="/logo/logo.png" width={3174} height={863} alt={content.brandLogoAlt} />
+          <Image src="/logo/PETRA%20Steel%20top%20Logo.png" width={2172} height={724} alt={content.brandLogoAlt} />
         </a>
         <p>{content.copyright}</p>
       </div>
