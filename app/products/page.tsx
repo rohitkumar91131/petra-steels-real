@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import collectionData from "../../data/collection.json";
 import productData from "../../data/product.json";
+import { ProductEnquiry } from "../../components/product-enquiry";
 
 export const metadata: Metadata = {
   title: "Products | Petra Steel Door",
@@ -55,6 +56,9 @@ export default function ProductsPage() {
                         <span className="products-card__model">{product.model}</span>
                       </span>
                     </Link>
+                    <div className="product-card-actions">
+                      <ProductEnquiry variant="card" product={{ id: product.id, name: product.name, image: product.image }} />
+                    </div>
                   </li>
                 ))}
               </ul>

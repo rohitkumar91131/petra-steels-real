@@ -4,6 +4,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 import collectionsData from "../../../data/collection.json";
 import productData from "../../../data/product.json";
+import { ProductEnquiry } from "../../../components/product-enquiry";
 
 type Collection = (typeof collectionsData.collections)[number];
 type Product = (typeof productData.products)[number];
@@ -106,6 +107,9 @@ export default async function CollectionPage({ params }: { params: Promise<{ slu
                     <span className="collection-product__model">{product.model}</span>
                   </span>
                 </Link>
+                <div className="product-card-actions">
+                  <ProductEnquiry variant="card" product={{ id: product.id, name: product.name, image: product.image }} />
+                </div>
               </li>
             ))}
           </ul>

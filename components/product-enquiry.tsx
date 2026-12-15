@@ -1,14 +1,16 @@
 "use client";
 
 import Image from "next/image";
-import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "react";
+import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
 
 type ProductEnquiryProps = {
   product: { id: string; name: string; image: string };
-  buttonSvg: string;
+  buttonSvg?: string;
+  variant?: "detail" | "card";
 };
 
-export function ProductEnquiry({ product, buttonSvg }: ProductEnquiryProps) {
+export function ProductEnquiry({ product, buttonSvg, variant = "detail" }: ProductEnquiryProps) {
+  const titleId = useId();
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -16,6 +18,17 @@ export function ProductEnquiry({ product, buttonSvg }: ProductEnquiryProps) {
   const previousOverflow = useRef<string | null>(null);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<"success" | "error" | null>(null);
+  const [cardOpen, setCardOpen] = useState(false);
+
+  useEffect(() => {
+    if (!cardOpen) return;
+    const dialog = dialogRef.current;
+    if (!dialog || dialog.open) return;
+    dialog.showModal();
+    previousOverflow.current = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    nameRef.current?.focus();
+  }, [cardOpen]);
 
   useEffect(() => () => {
     requestRef.current?.abort();
@@ -23,6 +36,7 @@ export function ProductEnquiry({ product, buttonSvg }: ProductEnquiryProps) {
   }, []);
 
   function openDialog() {
+    if (variant === "card") { setCardOpen(true); return; }
     const dialog = dialogRef.current;
     if (!dialog || dialog.open) return;
     dialog.showModal();
@@ -41,6 +55,7 @@ export function ProductEnquiry({ product, buttonSvg }: ProductEnquiryProps) {
     formRef.current?.reset();
     setSending(false);
     setStatus(null);
+    setCardOpen(false);
   }
 
   function handleBackdrop(event: MouseEvent<HTMLDialogElement>) {
@@ -80,14 +95,16 @@ export function ProductEnquiry({ product, buttonSvg }: ProductEnquiryProps) {
 
   return (
     <>
-      <button className="product-enquiry__trigger" type="button" onClick={openDialog} aria-haspopup="dialog" aria-label={`Inquire about ${product.name}`}>
-        <span className="product-enquiry__art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: buttonSvg }} />
+      <button className={variant === "card" ? "product-card-enquiry" : "product-enquiry__trigger"} type="button" onClick={openDialog} aria-haspopup="dialog" aria-label={`Enquire about ${product.name}`}>
+        {variant === "card" ? <><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h18v12H3zM3 7l9 7 9-7" /></svg>Enquire</> :
+          <span className="product-enquiry__art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: buttonSvg || "" }} />}
       </button>
-      <dialog ref={dialogRef} className="product-enquiry" aria-labelledby="product-enquiry-title" onClose={handleClose} onClick={handleBackdrop}>
+      <dialog ref={dialogRef} className="product-enquiry" aria-labelledby={titleId} onClose={handleClose} onClick={handleBackdrop}>
+        {(variant !== "card" || cardOpen) && <>
         <button className="product-enquiry__close" type="button" aria-label="Close enquiry" onClick={() => dialogRef.current?.close()}>
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
-        <h2 id="product-enquiry-title">Product enquiry</h2>
+        <h2 id={titleId}>Product enquiry</h2>
         <div className="product-enquiry__product">
           <Image src={product.image} alt="" width={64} height={80} />
           <div><strong>{product.name}</strong></div>
@@ -108,6 +125,7 @@ export function ProductEnquiry({ product, buttonSvg }: ProductEnquiryProps) {
             <button className="product-enquiry__submit" type="submit" disabled={sending}>{sending ? "Sending…" : "Submit enquiry"}</button>
           </form>
         )}
+        </>}
       </dialog>
     </>
   );
