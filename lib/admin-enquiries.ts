@@ -1,0 +1,47 @@
+import type { ObjectId } from "mongodb";
+import productData from "../data/product.json";
+import { isEnquiryStatus, type AdminEnquiry, type EnquiryStatus } from "./enquiry-types";
+
+export type EnquiryDocument = {
+  _id: ObjectId;
+  name: string;
+  email: string;
+  phone?: string;
+  interest: string;
+  message: string;
+  createdAt: Date | string;
+  status?: EnquiryStatus;
+  notes?: { id: string; text: string; createdAt: Date | string }[];
+  productId?: string;
+  productName?: string;
+  productSlug?: string;
+  updatedAt?: Date;
+};
+
+export function serializeEnquiry(document: EnquiryDocument): AdminEnquiry {
+  const product = productData.products.find((item) => item.id === document.productId);
+  const isoDate = (value: Date | string) => {
+    const date = new Date(value);
+    return Number.isNaN(date.getTime()) ? "" : date.toISOString();
+  };
+  return {
+    id: document._id.toString(),
+    name: document.name,
+    email: document.email,
+    phone: document.phone || "",
+    interest: document.interest,
+    message: document.message,
+    createdAt: isoDate(document.createdAt),
+    status: isEnquiryStatus(document.status) ? document.status : "pending",
+    notes: (document.notes || []).map((note) => ({ ...note, createdAt: isoDate(note.createdAt) })),
+    ...(product ? {
+      productId: product.id,
+      productName: product.name,
+      productSlug: product.slug,
+      productImage: product.image,
+    } : document.productId ? {
+      productId: document.productId,
+      productName: document.productName,
+    } : {}),
+  };
+}

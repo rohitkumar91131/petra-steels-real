@@ -47,6 +47,7 @@ export async function POST(request: Request) {
     const client = await getMongoClient();
     await client.db(getDatabaseName()).collection("contact_enquiries").insertOne({
       name, email, phone, interest, message, createdAt: new Date(),
+      status: "pending", notes: [],
       source: product ? "website-product-enquiry" : "website-contact-form",
       ...(product ? { productId: product.id, productName: product.name, productSlug: product.slug } : {}),
     });

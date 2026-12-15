@@ -2,25 +2,16 @@
 
 import { useEffect, useState, type FormEvent } from "react";
 import type adminCopy from "../data/admin.json";
+import { AdminEnquiries, type EnquiryUpdate } from "./admin-enquiries";
+import type { AdminEnquiry } from "../lib/enquiry-types";
+
 type AdminCopy = typeof adminCopy;
-type Enquiry = {
-  id: string;
-  name: string;
-  email: string;
-  phone: string;
-  interest: string;
-  productId?: string;
-  productName?: string;
-  productSlug?: string;
-  message: string;
-  createdAt: string;
-};
 
 export function AdminDashboard({ copy }: { copy: AdminCopy }) {
   const [authenticated, setAuthenticated] = useState(false);
   const [checking, setChecking] = useState(true);
   const [password, setPassword] = useState("");
-  const [enquiries, setEnquiries] = useState<Enquiry[]>([]);
+  const [enquiries, setEnquiries] = useState<AdminEnquiry[]>([]);
   const [error, setError] = useState("");
 
   async function loadEnquiries() {
@@ -34,7 +25,7 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
       const error = await response.json().catch(() => ({})) as { errorCode?: string };
       throw new Error(error.errorCode ?? "load_error");
     }
-    const data = await response.json() as { enquiries: Enquiry[] };
+    const data = await response.json() as { enquiries: AdminEnquiry[] };
     setEnquiries(data.enquiries);
     setAuthenticated(true);
   }
@@ -94,6 +85,28 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
     }
   }
 
+  async function updateEnquiry(id: string, update: EnquiryUpdate) {
+    const send = () => fetch(`/api/admin/enquiries/${encodeURIComponent(id)}`, {
+      method: "PATCH",
+      headers: { "Content-Type": "application/json" },
+      body: JSON.stringify(update),
+    });
+    let response = await send();
+    if (response.status === 401) {
+      const refresh = await fetch("/api/admin/refresh", { method: "POST" });
+      if (refresh.ok) response = await send();
+      if (!refresh.ok || response.status === 401) {
+        setAuthenticated(false);
+        setEnquiries([]);
+        setError("Your session expired. Please sign in again.");
+        throw new Error("unauthorized");
+      }
+    }
+    if (!response.ok) throw new Error("update_failed");
+    const data = await response.json() as { enquiry: AdminEnquiry };
+    setEnquiries((items) => items.map((item) => item.id === id ? data.enquiry : item));
+  }
+
   async function handleLogout() {
     try {
       await fetch("/api/admin/refresh", { method: "DELETE" });
@@ -147,34 +160,7 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
       {enquiries.length === 0 ? (
         <p className="admin-empty">{copy.emptyMessage}</p>
       ) : (
-        <div className="admin-enquiries">
-          {enquiries.map((enquiry) => (
-            <article className="admin-enquiry" key={enquiry.id}>
-              <div className="admin-enquiry-head">
-                <h2>{enquiry.name}</h2>
-                <time dateTime={enquiry.createdAt}>{new Date(enquiry.createdAt).toLocaleString()}</time>
-              </div>
-              <dl className="admin-enquiry-contact">
-                <div><dt>{copy.emailLabel}</dt><dd><a href={`mailto:${enquiry.email}`}>{enquiry.email}</a></dd></div>
-                {enquiry.phone && <div><dt>{copy.phoneLabel}</dt><dd><a href={`tel:${enquiry.phone}`}>{enquiry.phone}</a></dd></div>}
-                <div><dt>{copy.interestLabel}</dt><dd>{enquiry.interest}</dd></div>
-                {enquiry.productId && (
-                  <div>
-                    <dt>Product</dt>
-                    <dd>
-                      {enquiry.productSlug
-                        ? <a href={`/products/${encodeURIComponent(enquiry.productSlug)}`}>{enquiry.productName || enquiry.productId}</a>
-                        : enquiry.productName || enquiry.productId}
-                    </dd>
-                  </div>
-                )}
-                {enquiry.productId && <div><dt>Product ID</dt><dd>{enquiry.productId}</dd></div>}
-              </dl>
-              <h3>{copy.messageLabel}</h3>
-              <p className="admin-enquiry-message">{enquiry.message}</p>
-            </article>
-          ))}
-        </div>
+        <AdminEnquiries enquiries={enquiries} onUpdate={updateEnquiry} />
       )}
     </section>
   );
