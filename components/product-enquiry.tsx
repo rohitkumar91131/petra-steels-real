@@ -2,8 +2,9 @@
 
 import Image from "./loading-image";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
-import { emptyContactDetails, loadContactDetails, removeContactDetails, saveContactDetails, type ContactDetails } from "../lib/contact-storage";
+import { emptyContactDetails, loadContactDetails, saveContactDetails, type ContactDetails } from "../lib/contact-storage";
 import { mapsUrlForLocation } from "../lib/maps-url";
+import { ContactProfileSettings } from "./contact-profile-settings";
 
 type EnquirySubject = { id: string; name: string; image: string };
 type ProductEnquiryProps = ({ product: EnquirySubject; collection?: never } | { collection: EnquirySubject; product?: never }) & {
@@ -31,10 +32,10 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
   const nameRef = useRef<HTMLInputElement>(null);
   const requestRef = useRef<AbortController | null>(null);
   const previousOverflow = useRef<string | null>(null);
+  const lastDetails = useRef<ContactDetails | null>(null);
   const [sending, setSending] = useState(false);
   const [status, setStatus] = useState<"success" | "error" | null>(null);
   const [cardOpen, setCardOpen] = useState(false);
-  const [hasSaved, setHasSaved] = useState(false);
   const [location, setLocation] = useState("");
   const [pendingSave, setPendingSave] = useState<ContactDetails | null>(null);
   const [storageNotice, setStorageNotice] = useState("");
@@ -44,9 +45,9 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
     const details = stored || emptyContactDetails;
     fillContactFields(formRef.current, details);
     setLocation(details.location);
-    setHasSaved(!!stored);
     setPendingSave(null);
     setStorageNotice("");
+    lastDetails.current = null;
   }, []);
 
   useEffect(() => {
@@ -107,8 +108,9 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
     const field = (key: string) => typeof fields[key] === "string" ? fields[key].trim() : "";
     const details: ContactDetails = {
       name: field("name"), email: field("email"), phone: field("phone"), location: field("location"),
-      interest: stored?.interest || collection?.name || "",
+      interest: stored ? stored.interest : collection?.name || "",
     };
+    lastDetails.current = details;
     const controller = new AbortController();
     requestRef.current = controller;
     setSending(true);
@@ -123,9 +125,7 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
       if (!response.ok) throw new Error("Submission failed");
       if (!controller.signal.aborted) {
         setStatus("success");
-        if (stored) {
-          setStorageNotice(saveContactDetails(details) ? "Details saved in this browser." : "Browser storage is unavailable.");
-        } else setPendingSave(details);
+        if (JSON.stringify(stored) !== JSON.stringify(details)) setPendingSave(details);
       }
     } catch {
       if (!controller.signal.aborted) setStatus("error");
@@ -139,20 +139,17 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
 
   function saveDetails(details: ContactDetails) {
     if (saveContactDetails(details)) {
-      setHasSaved(true);
       setPendingSave(null);
       setStorageNotice("Details saved in this browser.");
     } else setStorageNotice("Browser storage is unavailable. Your details were not saved.");
   }
 
-  function forgetDetails() {
-    if (removeContactDetails()) {
-      setHasSaved(false);
-      setPendingSave(null);
-      fillContactFields(formRef.current, emptyContactDetails);
-      setLocation("");
-      setStorageNotice("Saved details removed from this browser.");
-    } else setStorageNotice("Couldn’t remove saved details. Check your browser settings.");
+  function currentDetails(): ContactDetails | null {
+    if (!formRef.current) return lastDetails.current;
+    const fields = new FormData(formRef.current);
+    const field = (key: string) => String(fields.get(key) || "").trim();
+    return { name: field("name"), email: field("email"), phone: field("phone"), location: field("location"),
+      interest: loadContactDetails()?.interest || collection?.name || "" };
   }
 
   return (
@@ -166,6 +163,9 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 6 12 12M18 6 6 18" /></svg>
         </button>
         <h2 id={titleId}>{collection ? "Collection enquiry" : "Product enquiry"}</h2>
+        <ContactProfileSettings getDetails={currentDetails} onApply={(details) => {
+          fillContactFields(formRef.current, details); setLocation(details.location); setPendingSave(null);
+        }} />
         <div className="product-enquiry__product">
           <Image src={subject.image} alt="" width={64} height={80} />
           <div><strong>{subject.name}</strong></div>
@@ -176,7 +176,7 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
             {pendingSave && <div className="enquiry-form__save">
               <p>Save your details in this browser for next time? Avoid saving on a shared device.</p>
               <div>
-                <button type="button" onClick={() => saveDetails(pendingSave)}>Save details</button>
+                <button type="button" onClick={() => saveDetails(pendingSave)}>Save as new profile</button>
                 <button type="button" onClick={() => setPendingSave(null)}>No thanks</button>
               </div>
             </div>}
@@ -196,7 +196,6 @@ export function ProductEnquiry({ product, collection, buttonSvg, variant = "deta
             <label>Your enquiry<textarea name="message" required minLength={10} maxLength={5000} rows={4} /></label>
             <label className="product-enquiry__trap" aria-hidden="true">Leave empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
             {status === "error" && <p className="product-enquiry__error" role="alert">We couldn’t send your enquiry. Please try again.</p>}
-            {hasSaved && <button className="enquiry-form__forget" type="button" onClick={forgetDetails}>Forget saved details</button>}
             {storageNotice && <p role="status">{storageNotice}</p>}
             <button className="product-enquiry__submit" type="submit" disabled={sending}>{sending ? "Sending…" : "Submit enquiry"}</button>
           </form>

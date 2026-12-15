@@ -2,11 +2,11 @@
 
 import { useEffect, useRef, useState, type FormEvent } from "react";
 import { mapsUrlForLocation } from "../lib/maps-url";
-import { emptyContactDetails, loadContactDetails, removeContactDetails, saveContactDetails, type ContactDetails } from "../lib/contact-storage";
+import { emptyContactDetails, loadContactDetails, saveContactDetails, type ContactDetails } from "../lib/contact-storage";
+import { ContactProfileSettings } from "./contact-profile-settings";
 
 export function ContactForm({ collections }: { collections: string[] }) {
   const [details, setDetails] = useState<ContactDetails>(emptyContactDetails);
-  const [saved, setSaved] = useState(false);
   const [pendingSave, setPendingSave] = useState<ContactDetails | null>(null);
   const [storageNotice, setStorageNotice] = useState("");
   const [sending, setSending] = useState(false);
@@ -21,7 +21,6 @@ export function ContactForm({ collections }: { collections: string[] }) {
     if (stored) {
       if (stored.interest && stored.interest !== "General enquiry" && !collections.includes(stored.interest)) stored.interest = "";
       setDetails(stored);
-      setSaved(true);
     }
   }, [collections]);
 
@@ -38,22 +37,10 @@ export function ContactForm({ collections }: { collections: string[] }) {
 
   function saveDetails(value: ContactDetails) {
     if (saveContactDetails(value)) {
-      setSaved(true);
       setPendingSave(null);
       setStorageNotice("Details saved in this browser.");
     } else {
       setStorageNotice("Browser storage is unavailable. Your details were not saved.");
-    }
-  }
-
-  function forgetDetails() {
-    if (removeContactDetails()) {
-      setSaved(false);
-      setPendingSave(null);
-      setDetails({ ...emptyContactDetails });
-      setStorageNotice("Saved details removed from this browser.");
-    } else {
-      setStorageNotice("Couldn’t remove saved details. Check your browser settings.");
     }
   }
 
@@ -90,8 +77,7 @@ export function ContactForm({ collections }: { collections: string[] }) {
       if (message instanceof HTMLTextAreaElement) message.value = "";
       setStatus("success");
       setFeedback("Thank you. Your enquiry has been sent.");
-      if (loadContactDetails()) saveDetails(details);
-      else { setSaved(false); setPendingSave({ ...details }); }
+      if (JSON.stringify(loadContactDetails()) !== JSON.stringify(details)) setPendingSave({ ...details });
     } catch {
       setStatus("error");
       setFeedback(controller.signal.aborted ? "The request timed out. Please check your connection and try again." : "We couldn’t send your enquiry. Please try again or contact us by email.");
@@ -103,6 +89,7 @@ export function ContactForm({ collections }: { collections: string[] }) {
 
   return (
     <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
+      <ContactProfileSettings getDetails={() => details} onApply={(value) => { setDetails(value); setPendingSave(null); }} />
       <div className="enquiry-form__fields">
         <label>Your name<input name="name" autoComplete="name" required maxLength={100} value={details.name} onChange={(e) => change("name", e.target.value)} /></label>
         <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} value={details.email} onChange={(e) => change("email", e.target.value)} /></label>
@@ -142,11 +129,10 @@ export function ContactForm({ collections }: { collections: string[] }) {
       {pendingSave && <div className="enquiry-form__save">
         <p>Save your details in this browser for next time? Avoid saving on a shared device.</p>
         <div>
-          <button type="button" onClick={() => saveDetails(pendingSave)}>Save details</button>
+          <button type="button" onClick={() => saveDetails(pendingSave)}>Save as new profile</button>
           <button type="button" onClick={() => setPendingSave(null)}>No thanks</button>
         </div>
       </div>}
-      {saved && <button className="enquiry-form__forget" type="button" onClick={forgetDetails}>Forget saved details</button>}
       {storageNotice && <p className="enquiry-form__status" role="status">{storageNotice}</p>}
     </form>
   );

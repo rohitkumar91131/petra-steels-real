@@ -17,6 +17,7 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
   const [enquiries, setEnquiries] = useState<AdminEnquiry[]>([]);
   const [error, setError] = useState("");
   const [refreshing, setRefreshing] = useState(false);
+  const [exporting, setExporting] = useState(false);
   const [refreshMode, setRefreshMode] = useState<RefreshMode>("manual");
   const [filter, setFilter] = useState<"all" | EnquiryStatus>("all");
   const [toast, setToast] = useState<{ message: string; showLink: boolean } | null>(null);
@@ -97,6 +98,27 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
     } catch {
       setToast({ message: "Couldn’t refresh enquiries. Please try again.", showLink: false });
     } finally { setRefreshing(false); }
+  }
+
+  async function exportCsv() {
+    setExporting(true);
+    try {
+      const download = () => fetch(`/api/admin/enquiries/export?status=${filter}`, { cache: "no-store" });
+      let response = await download();
+      if (response.status === 401 && await refreshSession()) response = await download();
+      if (!response.ok) throw new Error("export_failed");
+      const url = URL.createObjectURL(await response.blob());
+      const link = document.createElement("a");
+      link.href = url;
+      link.download = `petra-enquiries-${filter}-${new Date().toISOString().slice(0, 10)}.csv`;
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+      window.setTimeout(() => URL.revokeObjectURL(url), 1000);
+      setToast({ message: "CSV download started", showLink: false });
+    } catch {
+      setToast({ message: "Couldn’t export enquiries. Please try again or sign in again.", showLink: false });
+    } finally { setExporting(false); }
   }
 
   useEffect(() => {
@@ -289,6 +311,12 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
             <path d="M4 4v13a2 2 0 0 0 2 2h7M8 4h11a2 2 0 0 1 2 2v6M8 8h8M8 12h5M15 17a4 4 0 0 1 7 1m0-3v3h-3m3 3v-3" />
           </svg>
           {refreshing ? "Refreshing…" : "Refresh list"}
+        </button>
+        <button className="admin-refresh" type="button" onClick={() => void exportCsv()} disabled={exporting} title="Export the current status filter">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+            <path d="M12 3v12m-5-5 5 5 5-5M4 16v4h16v-4" />
+          </svg>
+          {exporting ? "Exporting…" : "Export CSV"}
         </button>
       </div>
       <AdminEnquiries enquiries={enquiries} onUpdate={updateEnquiry} onDelete={deleteEnquiry} filter={filter} onFilter={setFilter} />
