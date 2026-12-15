@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import Image from "./loading-image";
+import Image from "next/image";
 import type adminCopy from "../data/admin.json";
 import { AdminEnquiries, type EnquiryUpdate } from "./admin-enquiries";
 import type { AdminEnquiry, EnquiryStatus } from "../lib/enquiry-types";
@@ -19,6 +19,8 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
   const [refreshing, setRefreshing] = useState(false);
   const [exporting, setExporting] = useState(false);
   const [refreshMode, setRefreshMode] = useState<RefreshMode>("manual");
+  const refreshModeRef = useRef<RefreshMode>("manual");
+  const activeRequests = useRef(0);
   const [filter, setFilter] = useState<"all" | EnquiryStatus>("all");
   const [toast, setToast] = useState<{ message: string; showLink: boolean } | null>(null);
   const notified = useRef(new Set<string>());
@@ -27,7 +29,10 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
   const requestSequence = useRef(0);
   const appliedRequest = useRef(0);
   const refreshingSession = useRef<Promise<boolean> | null>(null);
-  const listRequest = useRef<{ session: number; mutation: number; promise: Promise<number | null> } | null>(null);
+  const listRequest = useRef<{
+    session: number; mutation: number; source: "initial" | "manual" | "auto";
+    controller: AbortController; promise: Promise<number | null>;
+  } | null>(null);
 
   const refreshSession = useCallback(() => {
     if (refreshingSession.current) return refreshingSession.current;
@@ -46,23 +51,32 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
     return operation;
   }, []);
 
-  const loadEnquiries = useCallback(() => {
+  const loadEnquiries = useCallback((source: "initial" | "manual" | "auto" = "initial") => {
+    // Check at request time too, so a queued timer cannot fetch after switching to manual.
+    if (source === "auto" && (refreshModeRef.current !== "auto" || document.visibilityState !== "visible")) {
+      return Promise.resolve(null);
+    }
     const session = sessionVersion.current;
     const mutation = mutationVersion.current;
     if (listRequest.current?.session === session && listRequest.current.mutation === mutation) return listRequest.current.promise;
     const request = ++requestSequence.current;
+    const controller = new AbortController();
+    activeRequests.current++;
+    setRefreshing(true);
     const operation = (async () => {
-      let response = await fetch("/api/admin/enquiries", { cache: "no-store" });
+      let response = await fetch("/api/admin/enquiries", { cache: "no-store", signal: controller.signal });
       if (response.status === 401) {
+        if (controller.signal.aborted) return null;
         if (!await refreshSession()) throw new Error("unauthorized");
-        response = await fetch("/api/admin/enquiries", { cache: "no-store" });
+        if (controller.signal.aborted) return null;
+        response = await fetch("/api/admin/enquiries", { cache: "no-store", signal: controller.signal });
       }
       if (!response.ok) {
         const error = await response.json().catch(() => ({})) as { errorCode?: string };
         throw new Error(error.errorCode ?? "load_error");
       }
       const data = await response.json() as { enquiries: AdminEnquiry[] };
-      if (session !== sessionVersion.current || mutation !== mutationVersion.current || request < appliedRequest.current) return null;
+      if (controller.signal.aborted || session !== sessionVersion.current || mutation !== mutationVersion.current || request < appliedRequest.current) return null;
       appliedRequest.current = request;
       const fresh = data.enquiries.filter((item) => item.isNew && !notified.current.has(item.id));
       fresh.forEach((item) => notified.current.add(item.id));
@@ -73,31 +87,46 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
       setAuthenticated(true);
       return fresh.length;
     })().finally(() => {
+      activeRequests.current--;
+      if (activeRequests.current === 0) setRefreshing(false);
       if (listRequest.current?.promise === operation) listRequest.current = null;
     });
-    listRequest.current = { session, mutation, promise: operation };
+    listRequest.current = { session, mutation, source, controller, promise: operation };
     return operation;
   }, [refreshSession]);
 
-  useEffect(() => {
-    try {
-      if (localStorage.getItem(refreshModeKey) === "auto") setRefreshMode("auto");
-    } catch { /* Manual refresh remains available without browser storage. */ }
+  const applyRefreshMode = useCallback((mode: RefreshMode) => {
+    refreshModeRef.current = mode;
+    if (mode === "manual" && listRequest.current?.source === "auto") {
+      listRequest.current.controller.abort();
+      listRequest.current = null;
+    }
+    setRefreshMode(mode);
   }, []);
 
+  useEffect(() => {
+    try {
+      if (localStorage.getItem(refreshModeKey) === "auto") applyRefreshMode("auto");
+    } catch { /* Manual refresh remains available without browser storage. */ }
+    const syncMode = (event: StorageEvent) => {
+      if (event.key === refreshModeKey || event.key === null) applyRefreshMode(event.newValue === "auto" ? "auto" : "manual");
+    };
+    window.addEventListener("storage", syncMode);
+    return () => window.removeEventListener("storage", syncMode);
+  }, [applyRefreshMode]);
+
   function changeRefreshMode(mode: RefreshMode) {
-    setRefreshMode(mode);
+    applyRefreshMode(mode);
     try { localStorage.setItem(refreshModeKey, mode); } catch { /* Preference is kept for this visit. */ }
   }
 
   async function refreshList() {
-    setRefreshing(true);
     try {
-      const fresh = await loadEnquiries();
+      const fresh = await loadEnquiries("manual");
       if (fresh === 0) setToast({ message: "Enquiries are up to date", showLink: false });
     } catch {
       setToast({ message: "Couldn’t refresh enquiries. Please try again.", showLink: false });
-    } finally { setRefreshing(false); }
+    }
   }
 
   async function exportCsv() {
@@ -143,11 +172,12 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
     let stopped = false;
     const schedule = () => {
       window.clearTimeout(timer);
-      if (!stopped && document.visibilityState === "visible") timer = window.setTimeout(checkForEnquiries, 10000);
+      if (!stopped && refreshModeRef.current === "auto" && document.visibilityState === "visible") timer = window.setTimeout(checkForEnquiries, 10000);
     };
     const checkForEnquiries = async () => {
-      try { await loadEnquiries(); }
+      try { await loadEnquiries("auto"); }
       catch (loadError: unknown) {
+        if (refreshModeRef.current !== "auto") return;
         if (loadError instanceof Error && loadError.message === "unauthorized") {
           sessionVersion.current++;
           setAuthenticated(false);
@@ -306,8 +336,8 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
           </select>
         </label>
         <button className="admin-refresh" type="button" onClick={() => void refreshList()} disabled={refreshing}>
-          <Image className="admin-refresh-gif" src="/Rotating%20List%20Refresh%20Icon.gif" alt="" width={22} height={22} unoptimized />
-          <svg viewBox="0 0 24 24" aria-hidden="true" className="admin-refresh-fallback">
+          {refreshing && <Image className="admin-refresh-gif" src="/Rotating%20List%20Refresh%20Icon.gif" alt="" width={22} height={22} unoptimized />}
+          <svg viewBox="0 0 24 24" aria-hidden="true" className={refreshing ? "admin-refresh-fallback" : "admin-refresh-icon"}>
             <path d="M4 4v13a2 2 0 0 0 2 2h7M8 4h11a2 2 0 0 1 2 2v6M8 8h8M8 12h5M15 17a4 4 0 0 1 7 1m0-3v3h-3m3 3v-3" />
           </svg>
           {refreshing ? "Refreshing…" : "Refresh list"}
