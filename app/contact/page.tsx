@@ -20,6 +20,7 @@ export default function ContactPage() {
         <header className="contact-page__intro">
           <h1>{content.heading}</h1>
           <p>{content.description}</p>
+          <a className="contact-page__form-link" href="#send-enquiry">Go to enquiry form</a>
         </header>
 
         <div className="contact-page__grid">
@@ -41,7 +42,7 @@ export default function ContactPage() {
             </nav>
           </aside>
         </div>
-        <section className="contact-page__enquiry" aria-labelledby="enquiry-title">
+        <section className="contact-page__enquiry" id="send-enquiry" aria-labelledby="enquiry-title">
           <h2 id="enquiry-title">Send an enquiry</h2>
           <ContactForm collections={collectionData.collections.map((collection) => collection.name)} />
         </section>

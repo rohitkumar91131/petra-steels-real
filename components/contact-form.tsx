@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useEffect, useRef, useState, type FormEvent } from "react";
 import { mapsUrlForLocation } from "../lib/maps-url";
 import { emptyContactDetails, loadContactDetails, removeContactDetails, saveContactDetails, type ContactDetails } from "../lib/contact-storage";
 
@@ -10,9 +10,13 @@ export function ContactForm({ collections }: { collections: string[] }) {
   const [pendingSave, setPendingSave] = useState<ContactDetails | null>(null);
   const [storageNotice, setStorageNotice] = useState("");
   const [sending, setSending] = useState(false);
-  const [status, setStatus] = useState<"success" | "error" | null>(null);
+  const [ready, setReady] = useState(false);
+  const [status, setStatus] = useState<"success" | "error" | "invalid" | null>(null);
+  const [feedback, setFeedback] = useState("");
+  const feedbackRef = useRef<HTMLParagraphElement>(null);
 
   useEffect(() => {
+    setReady(true);
     const stored = loadContactDetails();
     if (stored) {
       if (stored.interest && stored.interest !== "General enquiry" && !collections.includes(stored.interest)) stored.interest = "";
@@ -20,6 +24,13 @@ export function ContactForm({ collections }: { collections: string[] }) {
       setSaved(true);
     }
   }, [collections]);
+
+  useEffect(() => {
+    if (status !== "success" && status !== "error") return;
+    const element = feedbackRef.current;
+    element?.focus({ preventScroll: true });
+    element?.scrollIntoView({ block: "nearest" });
+  }, [status]);
 
   function change(key: keyof ContactDetails, value: string) {
     setDetails((current) => ({ ...current, [key]: value }));
@@ -49,32 +60,49 @@ export function ContactForm({ collections }: { collections: string[] }) {
   async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     const form = event.currentTarget;
+    const invalid = form.querySelector<HTMLInputElement | HTMLSelectElement | HTMLTextAreaElement>("input:invalid, select:invalid, textarea:invalid");
+    const messageField = form.elements.namedItem("message");
+    if (invalid || (messageField instanceof HTMLTextAreaElement && messageField.value.trim().length < 10)) {
+      setStatus("invalid");
+      setFeedback("Please complete the required fields and enter at least 10 characters in your message.");
+      const field = invalid || messageField as HTMLTextAreaElement;
+      field.focus();
+      if (invalid) invalid.reportValidity();
+      return;
+    }
     const payload = Object.fromEntries(new FormData(form).entries());
     setSending(true);
     setStatus(null);
+    setFeedback("Sending your enquiry…");
     setPendingSave(null);
     setStorageNotice("");
+    const controller = new AbortController();
+    const timeout = window.setTimeout(() => controller.abort(), 20000);
     try {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify(payload),
+        signal: controller.signal,
       });
       if (!response.ok) throw new Error("Submission failed");
       const message = form.elements.namedItem("message");
       if (message instanceof HTMLTextAreaElement) message.value = "";
       setStatus("success");
+      setFeedback("Thank you. Your enquiry has been sent.");
       if (loadContactDetails()) saveDetails(details);
       else { setSaved(false); setPendingSave({ ...details }); }
     } catch {
       setStatus("error");
+      setFeedback(controller.signal.aborted ? "The request timed out. Please check your connection and try again." : "We couldn’t send your enquiry. Please try again or contact us by email.");
     } finally {
+      window.clearTimeout(timeout);
       setSending(false);
     }
   }
 
   return (
-    <form className="enquiry-form" onSubmit={handleSubmit}>
+    <form className="enquiry-form" onSubmit={handleSubmit} noValidate>
       <div className="enquiry-form__fields">
         <label>Your name<input name="name" autoComplete="name" required maxLength={100} value={details.name} onChange={(e) => change("name", e.target.value)} /></label>
         <label>Email address<input name="email" type="email" autoComplete="email" required maxLength={254} value={details.email} onChange={(e) => change("email", e.target.value)} /></label>
@@ -103,10 +131,13 @@ export function ContactForm({ collections }: { collections: string[] }) {
       </label>
       <div className="enquiry-form__actions">
         <p>We use your details to respond to your enquiry.</p>
-        <button type="submit" disabled={sending}>{sending ? "Sending…" : "Send enquiry"}</button>
+        <button className="enquiry-form__submit" type="submit" disabled={!ready || sending}>
+          {sending && <span className="enquiry-form__spinner" aria-hidden="true" />}
+          {!ready ? "Loading form…" : sending ? "Sending…" : "Send enquiry"}
+        </button>
       </div>
-      <p className={`enquiry-form__status${status ? ` enquiry-form__status--${status}` : ""}`} role="status" aria-live="polite">
-        {status === "success" ? "Thank you. Your enquiry has been sent." : status === "error" ? "We couldn’t send your enquiry. Please try again or contact us by email." : ""}
+      <p ref={feedbackRef} tabIndex={-1} className={`enquiry-form__status${status ? ` enquiry-form__status--${status}` : ""}`} role="status" aria-live="polite">
+        {sending || status ? feedback : ""}
       </p>
       {pendingSave && <div className="enquiry-form__save">
         <p>Save your details in this browser for next time? Avoid saving on a shared device.</p>
