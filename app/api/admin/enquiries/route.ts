@@ -21,7 +21,7 @@ export async function GET(request: NextRequest) {
     const enquiries = await client
       .db(process.env.MONGODB_DB || "petra_steel")
       .collection("contact_enquiries")
-      .find({}, { projection: { name: 1, email: 1, phone: 1, interest: 1, message: 1, createdAt: 1 } })
+      .find({}, { projection: { name: 1, email: 1, phone: 1, interest: 1, message: 1, createdAt: 1, productId: 1, productName: 1, productSlug: 1 } })
       .sort({ createdAt: -1 })
       .toArray();
 
@@ -32,6 +32,9 @@ export async function GET(request: NextRequest) {
         email: enquiry.email,
         phone: enquiry.phone,
         interest: enquiry.interest,
+        productId: enquiry.productId,
+        productName: enquiry.productName,
+        productSlug: enquiry.productSlug,
         message: enquiry.message,
         createdAt: enquiry.createdAt instanceof Date ? enquiry.createdAt.toISOString() : enquiry.createdAt,
       })),

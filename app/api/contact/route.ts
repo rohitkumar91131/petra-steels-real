@@ -1,6 +1,7 @@
 import { NextResponse } from "next/server";
 import { getDatabaseName, getMongoClient } from "../../../lib/mongodb";
 import collectionData from "../../../data/collection.json";
+import productData from "../../../data/product.json";
 
 export const runtime = "nodejs";
 
@@ -28,17 +29,26 @@ export async function POST(request: Request) {
   const name = field("name");
   const email = field("email").toLowerCase();
   const phone = field("phone");
-  const interest = field("interest");
+  const isProductEnquiry = "productId" in data;
+  const product = isProductEnquiry ? productData.products.find((item) => item.id === field("productId")) : undefined;
+  if (isProductEnquiry && !product) {
+    return NextResponse.json({ error: "Product not found" }, { status: 400 });
+  }
+  const interest = product?.collection_name ?? field("interest");
   const message = field("message");
+  const phoneDigits = phone.replace(/\D/g, "");
   if (!name || name.length > 100 || !emailPattern.test(email) || email.length > 254 ||
-      phone.length > 30 || !interests.has(interest) || message.length < 10 || message.length > 5000) {
+      phone.length > 30 || (isProductEnquiry && (!/^\+?[\d\s().-]+$/.test(phone) || phoneDigits.length < 7 || phoneDigits.length > 15)) ||
+      !interests.has(interest) || message.length < 10 || message.length > 5000) {
     return NextResponse.json({ error: "Please check the submitted details" }, { status: 400 });
   }
 
   try {
     const client = await getMongoClient();
     await client.db(getDatabaseName()).collection("contact_enquiries").insertOne({
-      name, email, phone, interest, message, createdAt: new Date(), source: "website-contact-form",
+      name, email, phone, interest, message, createdAt: new Date(),
+      source: product ? "website-product-enquiry" : "website-contact-form",
+      ...(product ? { productId: product.id, productName: product.name, productSlug: product.slug } : {}),
     });
     return NextResponse.json({ ok: true }, { status: 201 });
   } catch {

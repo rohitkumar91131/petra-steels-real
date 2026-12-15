@@ -9,6 +9,9 @@ type Enquiry = {
   email: string;
   phone: string;
   interest: string;
+  productId?: string;
+  productName?: string;
+  productSlug?: string;
   message: string;
   createdAt: string;
 };
@@ -155,6 +158,17 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
                 <div><dt>{copy.emailLabel}</dt><dd><a href={`mailto:${enquiry.email}`}>{enquiry.email}</a></dd></div>
                 {enquiry.phone && <div><dt>{copy.phoneLabel}</dt><dd><a href={`tel:${enquiry.phone}`}>{enquiry.phone}</a></dd></div>}
                 <div><dt>{copy.interestLabel}</dt><dd>{enquiry.interest}</dd></div>
+                {enquiry.productId && (
+                  <div>
+                    <dt>Product</dt>
+                    <dd>
+                      {enquiry.productSlug
+                        ? <a href={`/products/${encodeURIComponent(enquiry.productSlug)}`}>{enquiry.productName || enquiry.productId}</a>
+                        : enquiry.productName || enquiry.productId}
+                    </dd>
+                  </div>
+                )}
+                {enquiry.productId && <div><dt>Product ID</dt><dd>{enquiry.productId}</dd></div>}
               </dl>
               <h3>{copy.messageLabel}</h3>
               <p className="admin-enquiry-message">{enquiry.message}</p>
