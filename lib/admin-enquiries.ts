@@ -21,6 +21,7 @@ export type EnquiryDocument = {
   collectionId?: string;
   collectionName?: string;
   locationUrl?: string;
+  location?: string;
   updatedAt?: Date;
 };
 
@@ -41,6 +42,7 @@ export function serializeEnquiry(document: EnquiryDocument): AdminEnquiry {
     createdAt: isoDate(document.createdAt),
     status: isEnquiryStatus(document.status) ? document.status : "pending",
     isNew: document.readAt === null,
+    ...(typeof document.location === "string" && document.location.trim() ? { location: document.location } : {}),
     ...(typeof document.locationUrl === "string" && isGoogleMapsUrl(document.locationUrl) ? { locationUrl: document.locationUrl } : {}),
     notes: (document.notes || []).map((note) => ({ ...note, createdAt: isoDate(note.createdAt) })),
     ...(product ? {

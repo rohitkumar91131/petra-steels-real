@@ -4,6 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { enquiryStatuses, statusLabels, type AdminEnquiry, type EnquiryStatus } from "../lib/enquiry-types";
+import { isGoogleMapsUrl, mapsUrlForLocation } from "../lib/maps-url";
 
 export type EnquiryUpdate = { status: EnquiryStatus } | { note: string } | { read: true };
 type UpdateEnquiry = (id: string, update: EnquiryUpdate) => Promise<void>;
@@ -73,12 +74,16 @@ function formatDate(value: string) {
 }
 
 function CustomerDetails({ enquiry, showName = true }: { enquiry: AdminEnquiry; showName?: boolean }) {
+  const location = enquiry.location || enquiry.locationUrl;
   return (
     <div className="admin-customer">
       {showName && <strong>{enquiry.name}</strong>}
       <a href={`mailto:${enquiry.email}`}>{enquiry.email}</a>
       {enquiry.phone && <a href={`tel:${enquiry.phone.replace(/[^+\d]/g, "")}`}>{enquiry.phone}</a>}
-      {enquiry.locationUrl && <a href={enquiry.locationUrl} target="_blank" rel="noopener noreferrer">View location</a>}
+      {location && <>
+        {!isGoogleMapsUrl(location) && <span>{location}</span>}
+        <a href={mapsUrlForLocation(location)} target="_blank" rel="noopener noreferrer">View location</a>
+      </>}
     </div>
   );
 }

@@ -11,3 +11,9 @@ export function isGoogleMapsUrl(value: string): boolean {
       (url.pathname === "/maps" || url.pathname.startsWith("/maps/"));
   } catch { return false; }
 }
+
+export function mapsUrlForLocation(value: string): string {
+  const location = value.trim();
+  if (isGoogleMapsUrl(location)) return location;
+  return location ? `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(location)}` : "https://www.google.com/maps";
+}

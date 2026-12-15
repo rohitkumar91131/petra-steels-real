@@ -30,9 +30,11 @@ export async function POST(request: Request) {
   const name = field("name");
   const email = field("email").toLowerCase();
   const phone = field("phone");
+  const location = field("location");
   const locationUrl = field("locationUrl");
-  if (("locationUrl" in data && typeof data.locationUrl !== "string") || (locationUrl && !isGoogleMapsUrl(locationUrl))) {
-    return NextResponse.json({ error: "Invalid Google Maps link" }, { status: 400 });
+  if (("location" in data && typeof data.location !== "string") || location.length > 2048 ||
+      ("locationUrl" in data && typeof data.locationUrl !== "string") || (locationUrl && !isGoogleMapsUrl(locationUrl))) {
+    return NextResponse.json({ error: "Invalid location" }, { status: 400 });
   }
   const isProductEnquiry = "productId" in data;
   const isCollectionEnquiry = "collectionId" in data;
@@ -63,6 +65,7 @@ export async function POST(request: Request) {
     await client.db(getDatabaseName()).collection("contact_enquiries").insertOne({
       name, email, phone, interest, message, createdAt: new Date(),
       status: "pending", notes: [], readAt: null,
+      ...(location ? { location } : {}),
       ...(locationUrl ? { locationUrl } : {}),
       source: product ? "website-product-enquiry" : isCollectionEnquiry ? "website-collection-enquiry" : "website-contact-form",
       ...(product ? { productId: product.id, productName: product.name, productSlug: product.slug } : {}),
