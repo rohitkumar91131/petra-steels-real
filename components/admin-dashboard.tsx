@@ -1,9 +1,9 @@
 "use client";
 
-import { useEffect, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import type adminCopy from "../data/admin.json";
 import { AdminEnquiries, type EnquiryUpdate } from "./admin-enquiries";
-import type { AdminEnquiry } from "../lib/enquiry-types";
+import type { AdminEnquiry, EnquiryStatus } from "../lib/enquiry-types";
 
 type AdminCopy = typeof adminCopy;
 
@@ -13,12 +13,40 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
   const [password, setPassword] = useState("");
   const [enquiries, setEnquiries] = useState<AdminEnquiry[]>([]);
   const [error, setError] = useState("");
+  const [refreshing, setRefreshing] = useState(false);
+  const [filter, setFilter] = useState<"all" | EnquiryStatus>("all");
+  const [toast, setToast] = useState<{ message: string; showLink: boolean } | null>(null);
+  const notified = useRef(new Set<string>());
+  const sessionVersion = useRef(0);
+  const mutationVersion = useRef(0);
+  const requestSequence = useRef(0);
+  const appliedRequest = useRef(0);
+  const refreshingSession = useRef<Promise<boolean> | null>(null);
 
-  async function loadEnquiries() {
+  const refreshSession = useCallback(() => {
+    if (refreshingSession.current) return refreshingSession.current;
+    const refresh = async () => {
+      // Another tab may have refreshed the shared cookies while this tab waited.
+      const check = await fetch("/api/admin/enquiries", { cache: "no-store" });
+      if (check.ok) return true;
+      if (check.status !== 401) throw new Error("load_error");
+      const response = await fetch("/api/admin/refresh", { method: "POST" });
+      if (response.status >= 500) throw new Error("load_error");
+      return response.ok;
+    };
+    const operation = (async () => navigator.locks ? await navigator.locks.request("petra-admin-session-refresh", refresh) : await refresh())()
+      .finally(() => { refreshingSession.current = null; });
+    refreshingSession.current = operation;
+    return operation;
+  }, []);
+
+  const loadEnquiries = useCallback(async () => {
+    const session = sessionVersion.current;
+    const mutation = mutationVersion.current;
+    const request = ++requestSequence.current;
     let response = await fetch("/api/admin/enquiries", { cache: "no-store" });
     if (response.status === 401) {
-      const refreshResponse = await fetch("/api/admin/refresh", { method: "POST" });
-      if (!refreshResponse.ok) throw new Error("unauthorized");
+      if (!await refreshSession()) throw new Error("unauthorized");
       response = await fetch("/api/admin/enquiries", { cache: "no-store" });
     }
     if (!response.ok) {
@@ -26,9 +54,33 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
       throw new Error(error.errorCode ?? "load_error");
     }
     const data = await response.json() as { enquiries: AdminEnquiry[] };
+    if (session !== sessionVersion.current || mutation !== mutationVersion.current || request < appliedRequest.current) return null;
+    appliedRequest.current = request;
+    const fresh = data.enquiries.filter((item) => item.isNew && !notified.current.has(item.id));
+    fresh.forEach((item) => notified.current.add(item.id));
+    if (fresh.length) {
+      setToast({ message: `${fresh.length} new ${fresh.length === 1 ? "enquiry" : "enquiries"} received`, showLink: true });
+    }
     setEnquiries(data.enquiries);
     setAuthenticated(true);
+    return fresh.length;
+  }, [refreshSession]);
+
+  async function refreshList() {
+    setRefreshing(true);
+    try {
+      const fresh = await loadEnquiries();
+      if (fresh === 0) setToast({ message: "Enquiries are up to date", showLink: false });
+    } catch {
+      setToast({ message: "Couldn’t refresh enquiries. Please try again.", showLink: false });
+    } finally { setRefreshing(false); }
   }
+
+  useEffect(() => {
+    if (!toast) return;
+    const timer = window.setTimeout(() => setToast(null), 8000);
+    return () => window.clearTimeout(timer);
+  }, [toast]);
 
   useEffect(() => {
     loadEnquiries()
@@ -38,23 +90,31 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
         }
       })
       .finally(() => setChecking(false));
-  }, []);
+  }, [loadEnquiries, copy.databaseErrorMessage]);
 
   useEffect(() => {
     if (!authenticated) return;
-    const refreshTimer = window.setInterval(async () => {
-      try {
-        const response = await fetch("/api/admin/refresh", { method: "POST" });
-        if (response.ok) return;
-      } catch {
-        // Clear the displayed enquiries if the session cannot be checked.
-      }
-      setAuthenticated(false);
-      setEnquiries([]);
-      setError(copy.loadErrorMessage);
-    }, 10 * 60 * 1000);
-    return () => window.clearInterval(refreshTimer);
-  }, [authenticated, copy.loadErrorMessage]);
+    const checkForEnquiries = () => {
+      if (document.visibilityState !== "visible") return;
+      void loadEnquiries().catch((loadError: unknown) => {
+        if (loadError instanceof Error && loadError.message === "unauthorized") {
+          sessionVersion.current++;
+          setAuthenticated(false);
+          setEnquiries([]);
+          setToast(null);
+          setError("Your session expired. Please sign in again.");
+        }
+      });
+    };
+    const timer = window.setInterval(checkForEnquiries, 20000);
+    document.addEventListener("visibilitychange", checkForEnquiries);
+    window.addEventListener("focus", checkForEnquiries);
+    return () => {
+      window.clearInterval(timer);
+      document.removeEventListener("visibilitychange", checkForEnquiries);
+      window.removeEventListener("focus", checkForEnquiries);
+    };
+  }, [authenticated, loadEnquiries]);
 
   async function handleLogin(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
@@ -86,29 +146,37 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
   }
 
   async function updateEnquiry(id: string, update: EnquiryUpdate) {
-    const send = () => fetch(`/api/admin/enquiries/${encodeURIComponent(id)}`, {
-      method: "PATCH",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify(update),
-    });
-    let response = await send();
-    if (response.status === 401) {
-      const refresh = await fetch("/api/admin/refresh", { method: "POST" });
-      if (refresh.ok) response = await send();
-      if (!refresh.ok || response.status === 401) {
-        setAuthenticated(false);
-        setEnquiries([]);
-        setError("Your session expired. Please sign in again.");
-        throw new Error("unauthorized");
+    mutationVersion.current++;
+    try {
+      const send = () => fetch(`/api/admin/enquiries/${encodeURIComponent(id)}`, {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(update),
+      });
+      let response = await send();
+      if (response.status === 401) {
+        const refreshed = await refreshSession();
+        if (refreshed) response = await send();
+        if (!refreshed || response.status === 401) {
+          sessionVersion.current++;
+          setToast(null);
+          setAuthenticated(false);
+          setEnquiries([]);
+          setError("Your session expired. Please sign in again.");
+          throw new Error("unauthorized");
+        }
       }
-    }
-    if (!response.ok) throw new Error("update_failed");
-    const data = await response.json() as { enquiry: AdminEnquiry };
-    setEnquiries((items) => items.map((item) => item.id === id ? data.enquiry : item));
+      if (!response.ok) throw new Error("update_failed");
+      const data = await response.json() as { enquiry: AdminEnquiry };
+      setEnquiries((items) => items.map((item) => item.id === id ? data.enquiry : item));
+    } finally { mutationVersion.current++; }
   }
 
   async function handleLogout() {
     if (!window.confirm("Are you sure you want to sign out?")) return;
+    sessionVersion.current++;
+    notified.current.clear();
+    setToast(null);
     try {
       await fetch("/api/admin/refresh", { method: "DELETE" });
     } catch {
@@ -158,7 +226,23 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
         <button className="admin-logout" type="button" onClick={handleLogout}>{copy.logoutButton}</button>
       </div>
       {error && <p className="admin-error" role="alert">{error}</p>}
-      <AdminEnquiries enquiries={enquiries} onUpdate={updateEnquiry} />
+      <div className="admin-list-tools" id="admin-enquiry-list">
+        <button className="admin-refresh" type="button" onClick={() => void refreshList()} disabled={refreshing}>
+          <svg viewBox="0 0 24 24" aria-hidden="true" className={refreshing ? "admin-refresh--spinning" : undefined}>
+            <path d="M4 4v13a2 2 0 0 0 2 2h7M8 4h11a2 2 0 0 1 2 2v6M8 8h8M8 12h5M15 17a4 4 0 0 1 7 1m0-3v3h-3m3 3v-3" />
+          </svg>
+          {refreshing ? "Refreshing…" : "Refresh list"}
+        </button>
+      </div>
+      <AdminEnquiries enquiries={enquiries} onUpdate={updateEnquiry} filter={filter} onFilter={setFilter} />
+      {toast && <div className="admin-toast" role="status">
+        <span>{toast.message}</span>
+        {toast.showLink && <button type="button" onClick={() => {
+          setFilter("all"); setToast(null);
+          document.getElementById("admin-enquiry-list")?.scrollIntoView({ behavior: "smooth", block: "start" });
+        }}>View list</button>}
+        <button type="button" aria-label="Dismiss notification" onClick={() => setToast(null)}>×</button>
+      </div>}
     </section>
   );
 }

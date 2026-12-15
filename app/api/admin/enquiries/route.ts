@@ -16,7 +16,7 @@ export async function GET(request: NextRequest) {
       .collection<EnquiryDocument>("contact_enquiries")
       .find({}, { projection: {
         name: 1, email: 1, phone: 1, interest: 1, message: 1, createdAt: 1,
-        productId: 1, productName: 1, productSlug: 1, status: 1, notes: 1,
+        productId: 1, productName: 1, productSlug: 1, status: 1, notes: 1, readAt: 1,
       } })
       .sort({ createdAt: -1 })
       .toArray();

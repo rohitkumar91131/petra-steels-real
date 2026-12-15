@@ -5,7 +5,7 @@ import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { enquiryStatuses, statusLabels, type AdminEnquiry, type EnquiryStatus } from "../lib/enquiry-types";
 
-export type EnquiryUpdate = { status: EnquiryStatus } | { note: string };
+export type EnquiryUpdate = { status: EnquiryStatus } | { note: string } | { read: true };
 type UpdateEnquiry = (id: string, update: EnquiryUpdate) => Promise<void>;
 
 function AdminModal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
@@ -51,6 +51,26 @@ function CustomerDetails({ enquiry, showName = true }: { enquiry: AdminEnquiry; 
       {enquiry.phone && <a href={`tel:${enquiry.phone.replace(/[^+\d]/g, "")}`}>{enquiry.phone}</a>}
     </div>
   );
+}
+
+function NewIndicator({ enquiry, onUpdate }: { enquiry: AdminEnquiry; onUpdate: UpdateEnquiry }) {
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(false);
+  if (!enquiry.isNew) return null;
+  async function markRead() {
+    setSaving(true);
+    setError(false);
+    try { await onUpdate(enquiry.id, { read: true }); }
+    catch { setError(true); }
+    finally { setSaving(false); }
+  }
+  return <div className="admin-new-indicator">
+    <span className="admin-new-tag">New</span>
+    <button type="button" onClick={() => void markRead()} disabled={saving} aria-label={`Mark enquiry from ${enquiry.name} as read`}>
+      {saving ? "Saving…" : "Mark read"}
+    </button>
+    {error && <span className="admin-inline-error" role="alert">Couldn’t mark as read.</span>}
+  </div>;
 }
 
 function ProductThumbnail({ enquiry, onPreview }: { enquiry: AdminEnquiry; onPreview: () => void }) {
@@ -115,8 +135,10 @@ function NotesModal({ enquiry, onUpdate, onClose }: { enquiry: AdminEnquiry; onU
   );
 }
 
-export function AdminEnquiries({ enquiries, onUpdate }: { enquiries: AdminEnquiry[]; onUpdate: UpdateEnquiry }) {
-  const [filter, setFilter] = useState<"all" | EnquiryStatus>("all");
+export function AdminEnquiries({ enquiries, onUpdate, filter, onFilter }: {
+  enquiries: AdminEnquiry[]; onUpdate: UpdateEnquiry;
+  filter: "all" | EnquiryStatus; onFilter: (filter: "all" | EnquiryStatus) => void;
+}) {
   const [notesId, setNotesId] = useState<string | null>(null);
   const [previewId, setPreviewId] = useState<string | null>(null);
   const notesEnquiry = enquiries.find((item) => item.id === notesId);
@@ -134,7 +156,7 @@ export function AdminEnquiries({ enquiries, onUpdate }: { enquiries: AdminEnquir
           const label = value === "all" ? "All" : statusLabels[value];
           return (
             <button key={value} type="button" aria-label={`${label} enquiries (${count})`} title={label}
-              aria-pressed={filter === value} onClick={() => setFilter(value)}>
+              aria-pressed={filter === value} onClick={() => onFilter(value)}>
               <Image className="admin-filter-icon" src={`/status-icons/${value === "archived" ? "archive" : value.replace("_", "-")}.svg`}
                 alt="" width={24} height={24} unoptimized />
               <span className="admin-filter-label">{label}</span>
@@ -159,7 +181,7 @@ export function AdminEnquiries({ enquiries, onUpdate }: { enquiries: AdminEnquir
           </tr></thead>
           <tbody>{visibleEnquiries.map((item) => (
             <tr key={item.id}>
-              <td><CustomerDetails enquiry={item} /></td>
+              <td><NewIndicator enquiry={item} onUpdate={onUpdate} /><CustomerDetails enquiry={item} /></td>
               <td><ProductThumbnail enquiry={item} onPreview={() => setPreviewId(item.id)} /></td>
               <td>{item.interest}</td>
               <td className="admin-message">{item.message}</td>
@@ -176,6 +198,7 @@ export function AdminEnquiries({ enquiries, onUpdate }: { enquiries: AdminEnquir
             <div className="admin-enquiry-card__head">
               <h2>{item.name}</h2><time dateTime={item.createdAt}>{formatDate(item.createdAt)}</time>
             </div>
+            <NewIndicator enquiry={item} onUpdate={onUpdate} />
             <CustomerDetails enquiry={item} showName={false} />
             <div className="admin-enquiry-card__section">
               <span>Product</span><ProductThumbnail enquiry={item} onPreview={() => setPreviewId(item.id)} />

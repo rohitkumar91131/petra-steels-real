@@ -39,6 +39,8 @@ export async function PATCH(request: NextRequest, { params }: { params: Promise<
   let update: UpdateFilter<EnquiryDocument>;
   if (keys.length === 1 && keys[0] === "status" && isEnquiryStatus(data.status)) {
     update = { $set: { status: data.status, updatedAt: now } };
+  } else if (keys.length === 1 && keys[0] === "read" && data.read === true) {
+    update = { $set: { readAt: now, updatedAt: now } };
   } else if (keys.length === 1 && keys[0] === "note" && typeof data.note === "string" &&
              data.note.trim().length > 0 && data.note.trim().length <= 2000) {
     update = {

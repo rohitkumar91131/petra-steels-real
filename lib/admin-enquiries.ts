@@ -11,6 +11,7 @@ export type EnquiryDocument = {
   message: string;
   createdAt: Date | string;
   status?: EnquiryStatus;
+  readAt?: Date | null;
   notes?: { id: string; text: string; createdAt: Date | string }[];
   productId?: string;
   productName?: string;
@@ -33,6 +34,7 @@ export function serializeEnquiry(document: EnquiryDocument): AdminEnquiry {
     message: document.message,
     createdAt: isoDate(document.createdAt),
     status: isEnquiryStatus(document.status) ? document.status : "pending",
+    isNew: document.readAt === null,
     notes: (document.notes || []).map((note) => ({ ...note, createdAt: isoDate(note.createdAt) })),
     ...(product ? {
       productId: product.id,
