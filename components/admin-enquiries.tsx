@@ -131,9 +131,14 @@ export function AdminEnquiries({ enquiries, onUpdate }: { enquiries: AdminEnquir
       <div className="admin-filters" role="group" aria-label="Filter enquiries by status">
         {(["all", ...enquiryStatuses] as const).map((value) => {
           const count = value === "all" ? enquiries.length : enquiries.filter((item) => item.status === value).length;
+          const label = value === "all" ? "All" : statusLabels[value];
           return (
-            <button key={value} type="button" aria-pressed={filter === value} onClick={() => setFilter(value)}>
-              {value === "all" ? "All" : statusLabels[value]} <span>{count}</span>
+            <button key={value} type="button" aria-label={`${label} enquiries (${count})`} title={label}
+              aria-pressed={filter === value} onClick={() => setFilter(value)}>
+              <Image className="admin-filter-icon" src={`/status-icons/${value.replace("_", "-")}.svg`}
+                alt="" width={24} height={24} unoptimized />
+              <span className="admin-filter-label">{label}</span>
+              <span className="admin-filter-count">{count}</span>
             </button>
           );
         })}

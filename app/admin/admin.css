@@ -48,7 +48,8 @@
   background: var(--color-surface); font: 600 14px/1.4 'DM Sans', sans-serif; cursor: pointer;
 }
 .admin-filters button[aria-pressed="true"] { color: var(--color-on-accent); background: var(--color-accent-strong); border-color: var(--color-accent-strong); }
-.admin-filters button span { font-size: 12px; opacity: .8; }
+.admin-filter-icon { display: none; }
+.admin-filter-count { font-size: 12px; opacity: .8; }
 .admin-text-button, .admin-modal__close {
   padding: 10px 16px; color: var(--color-text); background: transparent;
   border: 1px solid var(--color-border); border-radius: 3px; cursor: pointer;
@@ -118,5 +119,10 @@
   .admin-cards { display: grid; gap: 14px; margin-top: 22px; }
 }
 @media (max-width: 600px) {
+  .admin-filters { gap: 6px; }
+  .admin-filters button { flex: 1 0 38px; min-height: 44px; justify-content: center; padding: 8px; }
+  .admin-filter-icon { display: block; width: 24px; height: 24px; }
+  .admin-filters button[aria-pressed="true"] .admin-filter-icon { filter: brightness(0) invert(1); }
+  .admin-filter-label, .admin-filter-count { display: none; }
   .admin-enquiry-card__head { align-items: flex-start; flex-direction: column; gap: 8px; }
 }
