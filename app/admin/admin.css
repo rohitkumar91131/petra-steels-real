@@ -58,7 +58,7 @@
 .admin-table td time { color: var(--color-text-muted); font-size: 13px; }
 .admin-customer { display: grid; gap: 4px; min-width: 0; overflow-wrap: anywhere; }
 .admin-customer strong { font: 600 16px/1.4 Manrope, sans-serif; }
-.admin-customer a, .admin-view-product { color: var(--color-accent-strong); text-underline-offset: 3px; }
+.admin-customer a { color: var(--color-accent-strong); text-underline-offset: 3px; }
 .admin-message { min-width: 100px; max-width: 320px; margin: 0; white-space: pre-wrap; overflow-wrap: anywhere; }
 .admin-muted { color: var(--color-text-muted); font-size: 14px; }
 .admin-product-thumb {
@@ -99,7 +99,10 @@
 .admin-note-form textarea { display: block; margin-top: 6px; resize: vertical; }
 .admin-product-preview { position: relative; height: min(55vh, 480px); background: var(--color-background); }
 .admin-product-preview img { object-fit: contain; }
-.admin-view-product { display: inline-flex; align-items: center; gap: 8px; margin-top: 16px; text-decoration: none; }
+.admin-view-product {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  min-height: 44px; margin-top: 16px; color: var(--color-on-accent); text-decoration: none;
+}
 .admin-view-product svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
 @media (max-width: 1050px) {
   .admin-table-wrap { display: none; }
