@@ -173,6 +173,28 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
     } finally { mutationVersion.current++; }
   }
 
+  async function deleteEnquiry(id: string) {
+    mutationVersion.current++;
+    try {
+      const send = () => fetch(`/api/admin/enquiries/${encodeURIComponent(id)}`, { method: "DELETE" });
+      let response = await send();
+      if (response.status === 401) {
+        if (await refreshSession()) response = await send();
+        if (response.status === 401) {
+          sessionVersion.current++;
+          setToast(null);
+          setAuthenticated(false);
+          setEnquiries([]);
+          setError("Your session expired. Please sign in again.");
+          throw new Error("unauthorized");
+        }
+      }
+      if (!response.ok) throw new Error("delete_failed");
+      setEnquiries((items) => items.filter((item) => item.id !== id));
+      setToast({ message: "Enquiry deleted", showLink: false });
+    } finally { mutationVersion.current++; }
+  }
+
   async function handleLogout() {
     if (!window.confirm("Are you sure you want to sign out?")) return;
     sessionVersion.current++;
@@ -236,7 +258,7 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
           {refreshing ? "Refreshing…" : "Refresh list"}
         </button>
       </div>
-      <AdminEnquiries enquiries={enquiries} onUpdate={updateEnquiry} filter={filter} onFilter={setFilter} />
+      <AdminEnquiries enquiries={enquiries} onUpdate={updateEnquiry} onDelete={deleteEnquiry} filter={filter} onFilter={setFilter} />
       {toast && <div className="admin-toast" role="status">
         <span>{toast.message}</span>
         {toast.showLink && <button type="button" onClick={() => {

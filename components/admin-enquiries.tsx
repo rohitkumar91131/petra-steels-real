@@ -8,7 +8,7 @@ import { enquiryStatuses, statusLabels, type AdminEnquiry, type EnquiryStatus } 
 export type EnquiryUpdate = { status: EnquiryStatus } | { note: string } | { read: true };
 type UpdateEnquiry = (id: string, update: EnquiryUpdate) => Promise<void>;
 
-function AdminModal({ title, onClose, children }: { title: string; onClose: () => void; children: ReactNode }) {
+function AdminModal({ title, onClose, children, busy = false }: { title: string; onClose: () => void; children: ReactNode; busy?: boolean }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const titleId = useId();
   useEffect(() => {
@@ -21,6 +21,7 @@ function AdminModal({ title, onClose, children }: { title: string; onClose: () =
   }, []);
 
   function handleBackdrop(event: MouseEvent<HTMLDialogElement>) {
+    if (busy) return;
     if (event.target !== event.currentTarget) return;
     const bounds = event.currentTarget.getBoundingClientRect();
     if (event.clientX < bounds.left || event.clientX > bounds.right ||
@@ -28,14 +29,42 @@ function AdminModal({ title, onClose, children }: { title: string; onClose: () =
   }
 
   return (
-    <dialog ref={dialogRef} className="admin-modal" aria-labelledby={titleId} onClose={onClose} onClick={handleBackdrop}>
+    <dialog ref={dialogRef} className="admin-modal" aria-labelledby={titleId} onClose={onClose} onClick={handleBackdrop}
+      onCancel={(event) => { if (busy) event.preventDefault(); }}>
       <div className="admin-modal__heading">
         <h2 id={titleId}>{title}</h2>
-        <button type="button" className="admin-modal__close" aria-label="Close dialog" onClick={() => dialogRef.current?.close()}>×</button>
+        <button type="button" className="admin-modal__close" aria-label="Close dialog" disabled={busy} onClick={() => dialogRef.current?.close()}>×</button>
       </div>
       {children}
     </dialog>
   );
+}
+
+function DeleteControl({ enquiry, onDelete }: { enquiry: AdminEnquiry; onDelete: (id: string) => Promise<void> }) {
+  const [confirming, setConfirming] = useState(false);
+  const [deleting, setDeleting] = useState(false);
+  const [error, setError] = useState(false);
+  async function remove() {
+    setDeleting(true);
+    setError(false);
+    try { await onDelete(enquiry.id); setConfirming(false); }
+    catch { setError(true); }
+    finally { setDeleting(false); }
+  }
+  return <>
+    <button type="button" className="admin-delete-button" aria-label={`Delete enquiry from ${enquiry.name}`}
+      onClick={() => { setError(false); setConfirming(true); }}>Delete</button>
+    {confirming && <AdminModal title="Delete enquiry?" busy={deleting} onClose={() => setConfirming(false)}>
+      <p>Delete the enquiry from {enquiry.name}? This permanently removes it and its notes from the database.</p>
+      {error && <p className="admin-inline-error" role="alert">Couldn’t delete the enquiry. Please try again.</p>}
+      <div className="admin-delete-actions">
+        <button type="button" className="admin-text-button" disabled={deleting} onClick={() => setConfirming(false)}>Cancel</button>
+        <button type="button" className="admin-delete-button admin-delete-confirm" disabled={deleting} onClick={() => void remove()}>
+          {deleting ? "Deleting…" : "Delete permanently"}
+        </button>
+      </div>
+    </AdminModal>}
+  </>;
 }
 
 function formatDate(value: string) {
@@ -142,8 +171,9 @@ function NotesModal({ enquiry, onUpdate, onClose }: { enquiry: AdminEnquiry; onU
   );
 }
 
-export function AdminEnquiries({ enquiries, onUpdate, filter, onFilter }: {
+export function AdminEnquiries({ enquiries, onUpdate, onDelete, filter, onFilter }: {
   enquiries: AdminEnquiry[]; onUpdate: UpdateEnquiry;
+  onDelete: (id: string) => Promise<void>;
   filter: "all" | EnquiryStatus; onFilter: (filter: "all" | EnquiryStatus) => void;
 }) {
   const [notesId, setNotesId] = useState<string | null>(null);
@@ -184,7 +214,7 @@ export function AdminEnquiries({ enquiries, onUpdate, filter, onFilter }: {
           <caption className="visually-hidden">Website enquiries</caption>
           <thead><tr>
             <th scope="col">Customer</th><th scope="col">Enquiry for</th><th scope="col">Collection</th>
-            <th scope="col">Message</th><th scope="col">Status</th><th scope="col">Notes</th><th scope="col">Received</th>
+            <th scope="col">Message</th><th scope="col">Status</th><th scope="col">Notes</th><th scope="col">Received</th><th scope="col">Actions</th>
           </tr></thead>
           <tbody>{visibleEnquiries.map((item) => (
             <tr key={item.id}>
@@ -195,6 +225,7 @@ export function AdminEnquiries({ enquiries, onUpdate, filter, onFilter }: {
               <td><StatusControl enquiry={item} onUpdate={onUpdate} /></td>
               <td>{notesButton(item)}</td>
               <td><time dateTime={item.createdAt}>{formatDate(item.createdAt)}</time></td>
+              <td><DeleteControl enquiry={item} onDelete={onDelete} /></td>
             </tr>
           ))}</tbody>
         </table>
@@ -213,7 +244,7 @@ export function AdminEnquiries({ enquiries, onUpdate, filter, onFilter }: {
             <div className="admin-enquiry-card__section"><span>Collection</span>{item.interest}</div>
             <div className="admin-enquiry-card__section"><span>Message</span><p className="admin-message">{item.message}</p></div>
             <div className="admin-enquiry-card__actions">
-              <StatusControl enquiry={item} onUpdate={onUpdate} />{notesButton(item)}
+              <StatusControl enquiry={item} onUpdate={onUpdate} />{notesButton(item)}<DeleteControl enquiry={item} onDelete={onDelete} />
             </div>
           </article>
         ))}

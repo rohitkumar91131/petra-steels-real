@@ -8,6 +8,27 @@ import { getDatabaseName, getMongoClient } from "../../../../../lib/mongodb";
 
 export const runtime = "nodejs";
 
+export async function DELETE(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
+  const denied = await requireAdmin(request);
+  if (denied) return denied;
+  if (!isSameOriginMutation(request)) {
+    return NextResponse.json({ errorCode: "invalid_origin" }, { status: 403, headers: privateHeaders });
+  }
+  const { id } = await params;
+  if (!/^[a-f\d]{24}$/i.test(id)) {
+    return NextResponse.json({ errorCode: "invalid_id" }, { status: 400, headers: privateHeaders });
+  }
+  try {
+    const client = await getMongoClient();
+    const result = await client.db(getDatabaseName()).collection<EnquiryDocument>("contact_enquiries")
+      .deleteOne({ _id: new ObjectId(id) });
+    if (!result.deletedCount) return NextResponse.json({ errorCode: "not_found" }, { status: 404, headers: privateHeaders });
+    return NextResponse.json({ ok: true }, { headers: privateHeaders });
+  } catch {
+    return NextResponse.json({ errorCode: "storage_unavailable" }, { status: 503, headers: privateHeaders });
+  }
+}
+
 export async function PATCH(request: NextRequest, { params }: { params: Promise<{ id: string }> }) {
   const denied = await requireAdmin(request);
   if (denied) return denied;

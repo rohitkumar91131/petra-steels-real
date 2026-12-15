@@ -115,6 +115,10 @@
 .admin-status .admin-status--closed { background: #e6e5e3; color: #4d4e4c; }
 .admin-status .admin-status--archived { background: #eee1da; color: #70402e; }
 .admin-text-button { white-space: nowrap; padding: 7px 10px; font-size: 13px; }
+.admin-delete-button { padding: 7px 10px; border: 1px solid #b55348; border-radius: 3px; background: transparent; color: #922b21; font: 600 13px/1.4 'DM Sans', sans-serif; cursor: pointer; }
+.admin-delete-button:hover, .admin-delete-confirm { background: #922b21; color: white; }
+.admin-delete-button:disabled { opacity: .65; cursor: wait; }
+.admin-delete-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 20px; }
 .admin-cards { display: none; }
 .admin-enquiry-card { padding: 20px; }
 .admin-enquiry-card__head { margin-bottom: 15px; }
