@@ -108,6 +108,7 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
   }
 
   async function handleLogout() {
+    if (!window.confirm("Are you sure you want to sign out?")) return;
     try {
       await fetch("/api/admin/refresh", { method: "DELETE" });
     } catch {
