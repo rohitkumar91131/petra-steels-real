@@ -1,5 +1,7 @@
 import Image from "next/image";
+import Link from "next/link";
 import content from "../../data/footer.json";
+import collectionData from "../../data/collection.json";
 import ContactDetails from "./ContactDetails";
 
 function SocialIcon({ id }: { id: string }) {
@@ -29,6 +31,15 @@ export default function Footer() {
           <h2 id="footer-contact-title">Contact details</h2>
           <ContactDetails variant="footer" />
         </section>
+
+        <nav className="site-footer__collections" aria-labelledby="footer-collections-title">
+          <h2 id="footer-collections-title">Our Collections</h2>
+          <ul>
+            {collectionData.collections.map((collection) => (
+              <li key={collection.id}><Link href={`/collections/${collection.id}`}>{collection.name}</Link></li>
+            ))}
+          </ul>
+        </nav>
       </div>
 
       <div className="site-footer__bottom">
