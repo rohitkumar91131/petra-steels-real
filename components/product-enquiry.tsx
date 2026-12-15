@@ -98,10 +98,10 @@ export function ProductEnquiry({ product }: ProductEnquiryProps) {
           </div>
         ) : (
           <form ref={formRef} className="product-enquiry__form" onSubmit={handleSubmit}>
-            <label>Customer name<input ref={nameRef} name="name" autoComplete="name" required maxLength={100} /></label>
-            <label>Customer email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
-            <label>Customer number<input name="phone" type="tel" autoComplete="tel" required maxLength={30} /></label>
-            <label>Enquiry<textarea name="message" required minLength={10} maxLength={5000} rows={4} /></label>
+            <label>Your name<input ref={nameRef} name="name" autoComplete="name" required maxLength={100} /></label>
+            <label>Your email<input name="email" type="email" autoComplete="email" required maxLength={254} /></label>
+            <label>Your phone number<input name="phone" type="tel" autoComplete="tel" required maxLength={30} /></label>
+            <label>Your enquiry<textarea name="message" required minLength={10} maxLength={5000} rows={4} /></label>
             <label className="product-enquiry__trap" aria-hidden="true">Leave empty<input name="website" tabIndex={-1} autoComplete="off" /></label>
             {status === "error" && <p className="product-enquiry__error" role="alert">We couldn’t send your enquiry. Please try again.</p>}
             <button className="product-enquiry__submit" type="submit" disabled={sending}>{sending ? "Sending…" : "Submit enquiry"}</button>
