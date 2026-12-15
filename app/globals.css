@@ -490,7 +490,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
 .product-enquiry__product img { width: 52px; height: 66px; flex: 0 0 52px; object-fit: contain; }
 .product-enquiry__product div { display: grid; gap: 3px; }
 .product-enquiry__product strong { font: 600 17px/1.4 Manrope, sans-serif; }
-.product-enquiry__product span { color: var(--color-text-muted); font: 400 13px/1.4 'DM Sans', sans-serif; }
 .product-enquiry__form { display: grid; gap: 13px; }
 .product-enquiry__form label:not(.product-enquiry__trap) { display: grid; gap: 5px; font: 600 14px/1.4 'DM Sans', sans-serif; }
 .product-enquiry__form input, .product-enquiry__form textarea { width: 100%; padding: 10px 12px; color: var(--color-text); background: white; border: 1px solid var(--color-border); border-radius: 3px; font: 400 16px/1.5 'DM Sans', sans-serif; }

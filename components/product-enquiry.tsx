@@ -89,7 +89,7 @@ export function ProductEnquiry({ product }: ProductEnquiryProps) {
         <h2 id="product-enquiry-title">Product enquiry</h2>
         <div className="product-enquiry__product">
           <Image src={product.image} alt="" width={64} height={80} />
-          <div><strong>{product.name}</strong><span>Product ID {product.id}</span></div>
+          <div><strong>{product.name}</strong></div>
         </div>
         {status === "success" ? (
           <div className="product-enquiry__success" role="status">
