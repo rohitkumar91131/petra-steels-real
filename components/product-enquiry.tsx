@@ -5,9 +5,10 @@ import { useEffect, useRef, useState, type FormEvent, type MouseEvent } from "re
 
 type ProductEnquiryProps = {
   product: { id: string; name: string; image: string };
+  buttonSvg: string;
 };
 
-export function ProductEnquiry({ product }: ProductEnquiryProps) {
+export function ProductEnquiry({ product, buttonSvg }: ProductEnquiryProps) {
   const dialogRef = useRef<HTMLDialogElement>(null);
   const formRef = useRef<HTMLFormElement>(null);
   const nameRef = useRef<HTMLInputElement>(null);
@@ -80,7 +81,7 @@ export function ProductEnquiry({ product }: ProductEnquiryProps) {
   return (
     <>
       <button className="product-enquiry__trigger" type="button" onClick={openDialog} aria-haspopup="dialog" aria-label={`Inquire about ${product.name}`}>
-        <Image src="/enquiry%20button%20svg/steel-inquire-button.svg" alt="" width={230} height={61} unoptimized />
+        <span className="product-enquiry__art" aria-hidden="true" dangerouslySetInnerHTML={{ __html: buttonSvg }} />
       </button>
       <dialog ref={dialogRef} className="product-enquiry" aria-labelledby="product-enquiry-title" onClose={handleClose} onClick={handleBackdrop}>
         <button className="product-enquiry__close" type="button" aria-label="Close enquiry" onClick={() => dialogRef.current?.close()}>

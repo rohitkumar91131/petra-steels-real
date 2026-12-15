@@ -474,8 +474,11 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
 .product-detail__model { margin: 12px 0 0; color: var(--color-text-muted); font: 500 15.1px/1.5 'DM Sans', sans-serif; }
 .product-detail__description { margin: 25px 0 0; color: var(--color-text-muted); font: 400 17.3px/1.7 'DM Sans', sans-serif; }
 .product-enquiry__trigger { display: block; width: min(230px, 100%); margin: 24px 0 0; padding: 0; border: 0; background: transparent; cursor: pointer; }
-.product-enquiry__trigger img { display: block; width: 100%; height: auto; transition: filter .2s ease; }
-.product-enquiry__trigger:hover img { filter: brightness(1.16); }
+.product-enquiry__art, .product-enquiry__art svg { display: block; width: 100%; height: auto; }
+.product-enquiry__art .door { transform-box: view-box; transform-origin: 374px 50px; transition: transform .65s ease; }
+.product-enquiry__art .light { opacity: 0; transition: opacity .55s ease; }
+.product-enquiry__trigger:hover .door, .product-enquiry__trigger:focus-visible .door { transform: scaleX(.22) skewY(6deg); }
+.product-enquiry__trigger:hover .light, .product-enquiry__trigger:focus-visible .light { opacity: 1; }
 .product-enquiry {
   position: fixed; inset: 0; width: min(460px, calc(100% - 32px)); max-width: none;
   max-height: calc(100dvh - 32px); margin: auto; padding: clamp(22px, 4vw, 34px);
@@ -500,7 +503,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
 .product-enquiry__submit:disabled { opacity: .65; cursor: wait; }
 .product-enquiry__error { margin: 0; color: #9b2c20; font-size: 14px; }
 .product-enquiry__success p { color: var(--color-text-muted); }
-@media (prefers-reduced-motion: reduce) { .product-enquiry__trigger img { transition: none; } }
+@media (prefers-reduced-motion: reduce) { .product-enquiry__art .door, .product-enquiry__art .light { transition: none; } }
 .product-specifications { margin-top: 34px; padding-top: 26px; border-top: 1px solid var(--color-border); }
 .product-specifications__heading { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: 25px; }
 .product-specifications__heading h2 { margin: 0; color: var(--color-text); font: 600 clamp(30.2px, 3.8vw, 45.4px)/1.2 Manrope, sans-serif; letter-spacing: -.035em; }
