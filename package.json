@@ -6,7 +6,9 @@
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "sitemap:inventory": "node scripts/sitemap-inventory.mjs",
+    "sitemap:check": "node scripts/sitemap-inventory.mjs --check && node scripts/sitemap.test.mjs"
   },
   "dependencies": {
     "bootstrap": "^5.3.9",

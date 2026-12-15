@@ -1,3 +1,4 @@
+import { canonicalFor } from "../../lib/site-seo";
 import type { Metadata } from "next";
 import Image from "../../components/loading-image";
 import Link from "next/link";
@@ -6,6 +7,7 @@ import { ProductEnquiry } from "../../components/product-enquiry";
 import { getInquiryButtonSvg } from "../../lib/inquiry-button-svg";
 
 export const metadata: Metadata = {
+  ...canonicalFor("/collections"),
   title: "Collections | Petra Steel Door",
   description: collectionData.pageDescription,
 };

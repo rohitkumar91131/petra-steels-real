@@ -1,3 +1,4 @@
+import { canonicalFor } from "../../../lib/site-seo";
 import type { Metadata } from "next";
 import Image from "../../../components/loading-image";
 import Link from "next/link";
@@ -16,6 +17,7 @@ export async function generateMetadata({ params }: BlogPageProps): Promise<Metad
   const blog = getBlogBySlug(slug);
   if (!blog) return { title: "Article not found | Petra Steel Door" };
   return {
+    ...canonicalFor(`/blog/${slug}`),
     title: blog.seo_title || `${blog.title} | Petra Steel Door`,
     description: blog.description,
   };

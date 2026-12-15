@@ -1,3 +1,4 @@
+import { canonicalFor } from "../../../lib/site-seo";
 import type { Metadata } from "next";
 import Image from "../../../components/loading-image";
 import Link from "next/link";
@@ -31,6 +32,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   if (!product) return { title: "Product not found | Petra Steel Door" };
 
   return {
+    ...canonicalFor(`/products/${slug}`),
     title: `${product.name} | ${product.collection_name} | Petra Steel Door`,
     description: product.description || product.meta_description,
   };

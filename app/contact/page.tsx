@@ -1,3 +1,4 @@
+import { canonicalFor } from "../../lib/site-seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import content from "../../data/footer.json";
@@ -6,6 +7,7 @@ import { ContactForm } from "../../components/contact-form";
 import collectionData from "../../data/collection.json";
 
 export const metadata: Metadata = {
+  ...canonicalFor("/contact"),
   title: "Contact Us | Petra Steel Door",
   description: "Contact the Petra Steel Door team by phone, email, or social media.",
 };

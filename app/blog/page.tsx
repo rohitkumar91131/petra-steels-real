@@ -1,9 +1,11 @@
+import { canonicalFor } from "../../lib/site-seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import BlogCard from "../components/BlogCard";
 import { blogs } from "../lib/blogs";
 
 export const metadata: Metadata = {
+  ...canonicalFor("/blog"),
   title: "Steel Door Insights & Ideas | Petra Steel Door",
   description: "Explore practical guides, design ideas, and the latest insights on steel doors for Indian homes.",
 };

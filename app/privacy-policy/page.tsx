@@ -1,9 +1,11 @@
+import { canonicalFor } from "../../lib/site-seo";
 import type { Metadata } from "next";
 import Link from "next/link";
 import PolicyPage from "../components/PolicyPage";
 import footer from "../../data/footer.json";
 
 export const metadata: Metadata = {
+  ...canonicalFor("/privacy-policy"),
   title: "Privacy Policy | Petra Steel Door",
   description: "How Petra Steel Door handles personal information submitted through this website.",
 };
