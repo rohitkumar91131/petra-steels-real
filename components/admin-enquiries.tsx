@@ -139,6 +139,7 @@ export function AdminEnquiries({ enquiries, onUpdate }: { enquiries: AdminEnquir
                 alt="" width={24} height={24} unoptimized />
               <span className="admin-filter-label">{label}</span>
               <span className="admin-filter-count">{count}</span>
+              <span className="admin-filter-badge" aria-hidden="true">{count > 9 ? "9+" : count}</span>
             </button>
           );
         })}
