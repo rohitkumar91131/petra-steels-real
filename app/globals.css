@@ -406,6 +406,8 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
 .collections__card-info > span { display: grid; gap: 5px; }
 .collections__name { font: 600 19.4px/1.25 Manrope, sans-serif; }
 .collections__count { color: var(--color-text-muted); font: 400 14px/1.4 'DM Sans', sans-serif; }
+.collections__enquiry { display: flex; justify-content: center; padding: 10px 0; }
+.collections__enquiry .product-card-enquiry { width: min(190px, 100%); }
 .collections__products { margin-top: clamp(38px, 5vw, 68px); scroll-margin-top: 100px; }
 .collections__products-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 18px; margin-bottom: 22px; }
 .collections__products-heading h3 { margin: 0; color: var(--color-text); font: 600 clamp(23.8px, 2.4vw, 32.4px)/1.25 Manrope, sans-serif; }

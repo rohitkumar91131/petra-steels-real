@@ -1,10 +1,13 @@
 import Image from "next/image";
 import Link from "next/link";
 import collectionsData from "../../data/collection.json";
+import { ProductEnquiry } from "../../components/product-enquiry";
+import { getInquiryButtonSvg } from "../../lib/inquiry-button-svg";
 
 type Collection = (typeof collectionsData.collections)[number];
 
 export default function OurCollections() {
+  const buttonSvg = getInquiryButtonSvg();
   return (
     <section className="collections" id="products" aria-labelledby="collections-title">
       <div className="collections__inner">
@@ -36,6 +39,10 @@ export default function OurCollections() {
                     </span>
                   </span>
                 </Link>
+                <div className="collections__enquiry">
+                  <ProductEnquiry variant="card" buttonSvg={buttonSvg}
+                    collection={{ id: collection.id, name: collection.name, image: collection.coverImage }} />
+                </div>
               </li>
             );
           })}
