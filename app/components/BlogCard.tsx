@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../../components/loading-image";
 import Link from "next/link";
 import type { Blog } from "../lib/blogs";
 import { getBlogImage, getBlogImageSize, getReadingTime } from "../lib/blogs";

@@ -1,5 +1,5 @@
 import reviewsContent from "../../data/reviews.json";
-import Image from "next/image";
+import Image from "../../components/loading-image";
 
 type Review = (typeof reviewsContent.reviews)[number];
 

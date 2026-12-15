@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../../components/loading-image";
 import Link from "next/link";
 import collectionsData from "../../data/collection.json";
 import { ProductEnquiry } from "../../components/product-enquiry";

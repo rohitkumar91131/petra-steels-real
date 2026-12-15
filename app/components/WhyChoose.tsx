@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../../components/loading-image";
 import content from "../../data/lib.json";
 
 const { whyChoose } = content;

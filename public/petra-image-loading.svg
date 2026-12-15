@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 760 850" width="180" height="200" role="img" aria-label="Loading">
+  <style>
+    .piece {
+      opacity: 0;
+      transform-box: fill-box;
+      transform-origin: center;
+      animation: assemble 3s cubic-bezier(.22,1,.36,1) infinite both;
+      animation-delay: var(--delay);
+    }
+    @keyframes assemble {
+      0% { opacity: 0; transform: translate(var(--x), var(--y)) scale(.75); }
+      18%, 66% { opacity: 1; transform: translate(0, 0) scale(1); }
+      78%, 100% { opacity: 0; transform: translate(0, 0) scale(1); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .piece { animation: none; opacity: 1; transform: none; }
+    }
+  </style>
+  <polygon class="piece" style="--x:-80px; --y:-90px; --delay:0s" fill="#858688" points="335,0 0,190 335,352"/>
+  <polygon class="piece" style="--x:80px; --y:-90px; --delay:.14s" fill="#b7b8ba" points="335,0 560,130 335,352"/>
+  <polygon class="piece" style="--x:100px; --y:0px; --delay:.28s" fill="#747577" points="560,130 560,465 335,352"/>
+  <polygon class="piece" style="--x:80px; --y:90px; --delay:.42s" fill="#535456" points="560,465 330,575 335,352"/>
+  <polygon class="piece" style="--x:-60px; --y:90px; --delay:.56s" fill="#252628" points="330,575 0,642 0,545 335,352"/>
+  <polygon class="piece" style="--x:-100px; --y:0px; --delay:.70s" fill="#454648" points="0,190 335,352 0,545"/>
+</svg>

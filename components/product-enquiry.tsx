@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "./loading-image";
 import { useCallback, useEffect, useId, useRef, useState, type FormEvent, type MouseEvent } from "react";
 import { emptyContactDetails, loadContactDetails, removeContactDetails, saveContactDetails, type ContactDetails } from "../lib/contact-storage";
 import { mapsUrlForLocation } from "../lib/maps-url";

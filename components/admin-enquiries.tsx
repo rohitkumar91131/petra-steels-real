@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "./loading-image";
 import Link from "next/link";
 import { useEffect, useId, useRef, useState, type FormEvent, type MouseEvent, type ReactNode } from "react";
 import { enquiryStatuses, statusLabels, type AdminEnquiry, type EnquiryStatus } from "../lib/enquiry-types";
