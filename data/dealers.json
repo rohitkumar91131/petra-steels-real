@@ -1,0 +1,277 @@
+{
+  "heading": "Find a Showroom or Dealer Near You",
+  "description": "Search Duroguard showroom and dealer locations by city, state, address, or phone number.",
+  "source": "Duroguard dealer directory",
+  "regions": [
+    {
+      "name": "Tamil Nadu",
+      "slug": "tamil-nadu",
+      "dealers": [
+        {
+          "name": "Trichy",
+          "slug": "tamil-nadu-trichy"
+        },
+        {
+          "name": "Thanjavur",
+          "slug": "tamil-nadu-thanjavur"
+        },
+        {
+          "name": "Rajapalayam",
+          "slug": "tamil-nadu-rajapalayam"
+        },
+        {
+          "name": "Thiruchengode",
+          "slug": "tamil-nadu-thiruchengode"
+        },
+        {
+          "name": "Karur",
+          "slug": "tamil-nadu-karur"
+        },
+        {
+          "name": "Madukkarai",
+          "slug": "tamil-nadu-madukkarai"
+        },
+        {
+          "name": "Kumbakonam",
+          "slug": "tamil-nadu-kumbakonam"
+        },
+        {
+          "name": "Mettupalayam",
+          "slug": "tamil-nadu-mettupalayam"
+        },
+        {
+          "name": "Thoothukudi",
+          "slug": "tamil-nadu-thoothukudi"
+        },
+        {
+          "name": "Tirunelveli",
+          "slug": "tamil-nadu-tirunelveli"
+        },
+        {
+          "name": "Vellore",
+          "slug": "tamil-nadu-vellore"
+        },
+        {
+          "name": "Avadi",
+          "slug": "tamil-nadu-avadi"
+        },
+        {
+          "name": "Salem",
+          "slug": "tamil-nadu-salem"
+        },
+        {
+          "name": "Erode",
+          "slug": "tamil-nadu-erode"
+        },
+        {
+          "name": "Pollachi",
+          "slug": "tamil-nadu-pollachi"
+        },
+        {
+          "name": "Tenkasi",
+          "slug": "tamil-nadu-tenkasi"
+        },
+        {
+          "name": "Kovilpatti",
+          "slug": "tamil-nadu-kovilpatti"
+        },
+        {
+          "name": "Gobichettipalayam",
+          "slug": "tamil-nadu-gobichettipalayam"
+        },
+        {
+          "name": "Tirupur",
+          "slug": "tamil-nadu-tirupur"
+        },
+        {
+          "name": "Chengalpattu",
+          "slug": "tamil-nadu-chengalpattu"
+        },
+        {
+          "name": "Dindigul",
+          "slug": "tamil-nadu-dindigul"
+        },
+        {
+          "name": "Chennai",
+          "slug": "tamil-nadu-chennai"
+        },
+        {
+          "name": "Madurai",
+          "slug": "tamil-nadu-madurai"
+        },
+        {
+          "name": "Hosur",
+          "slug": "tamil-nadu-hosur"
+        },
+        {
+          "name": "Cuddalore",
+          "slug": "tamil-nadu-cuddalore"
+        },
+        {
+          "name": "Neyveli",
+          "slug": "tamil-nadu-neyveli"
+        },
+        {
+          "name": "Tiruvallur",
+          "slug": "tamil-nadu-tiruvallur"
+        },
+        {
+          "name": "Ramnad",
+          "slug": "tamil-nadu-ramnad"
+        },
+        {
+          "name": "Thirupathur",
+          "slug": "tamil-nadu-thirupathur"
+        }
+      ]
+    },
+    {
+      "name": "Karnataka",
+      "slug": "karnataka",
+      "dealers": [
+        {
+          "name": "Bangalore",
+          "slug": "karnataka-bangalore"
+        },
+        {
+          "name": "Mangalore",
+          "slug": "karnataka-mangalore"
+        },
+        {
+          "name": "Mysore",
+          "slug": "karnataka-mysore"
+        },
+        {
+          "name": "Bagalkote",
+          "slug": "karnataka-bagalkote"
+        },
+        {
+          "name": "Rabkavi Banhatti",
+          "slug": "karnataka-rabkavi-banhatti"
+        }
+      ]
+    },
+    {
+      "name": "Kerala",
+      "slug": "kerala",
+      "dealers": [
+        {
+          "name": "Malappuram",
+          "slug": "kerala-malappuram"
+        },
+        {
+          "name": "Calicut",
+          "slug": "kerala-calicut"
+        },
+        {
+          "name": "Alappuzha",
+          "slug": "kerala-alappuzha"
+        },
+        {
+          "name": "Kayankulam",
+          "slug": "kerala-kayankulam"
+        },
+        {
+          "name": "Vaikom",
+          "slug": "kerala-vaikom"
+        }
+      ]
+    },
+    {
+      "name": "Telangana",
+      "slug": "telangana",
+      "dealers": [
+        {
+          "name": "Hyderabad",
+          "slug": "telangana-hyderabad"
+        },
+        {
+          "name": "Warangal",
+          "slug": "telangana-warangal"
+        },
+        {
+          "name": "Karim Nagar",
+          "slug": "telangana-karim-nagar"
+        },
+        {
+          "name": "Khammam",
+          "slug": "telangana-khammam"
+        },
+        {
+          "name": "LB Nagar",
+          "slug": "telangana-lb-nagar"
+        },
+        {
+          "name": "Kompally",
+          "slug": "telangana-kompally"
+        },
+        {
+          "name": "Moinabad",
+          "slug": "telangana-moinabad"
+        },
+        {
+          "name": "Vikarabad",
+          "slug": "telangana-vikarabad"
+        },
+        {
+          "name": "Nizamabad",
+          "slug": "telangana-nizamabad"
+        }
+      ]
+    },
+    {
+      "name": "Andhra Pradesh",
+      "slug": "andhra-pradesh",
+      "dealers": [
+        {
+          "name": "Vizag",
+          "slug": "andhra-pradesh-vizag"
+        },
+        {
+          "name": "Vijayawada",
+          "slug": "andhra-pradesh-vijayawada"
+        },
+        {
+          "name": "Tirupati",
+          "slug": "andhra-pradesh-tirupati"
+        },
+        {
+          "name": "Nellore",
+          "slug": "andhra-pradesh-nellore"
+        },
+        {
+          "name": "Kurnool",
+          "slug": "andhra-pradesh-kurnool"
+        },
+        {
+          "name": "Eluru",
+          "slug": "andhra-pradesh-eluru"
+        },
+        {
+          "name": "Srikakulam",
+          "slug": "andhra-pradesh-srikakulam"
+        }
+      ]
+    },
+    {
+      "name": "Puducherry",
+      "slug": "puducherry",
+      "dealers": [
+        {
+          "name": "Puducherry",
+          "slug": "puducherry-puducherry"
+        }
+      ]
+    },
+    {
+      "name": "Maharashtra",
+      "slug": "maharashtra",
+      "dealers": [
+        {
+          "name": "Nagpur",
+          "slug": "maharashtra-nagpur"
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,346 @@
+{
+  "header": {
+    "brand": "DURGO STEEL",
+    "brandHref": "/",
+    "menuLabel": "Open navigation",
+    "closeMenuLabel": "Close navigation",
+    "searchLabel": "Search",
+    "closeSearchLabel": "Close search",
+    "searchPlaceholder": "Search products or collections",
+    "contactLabel": "Contact us",
+    "contactHref": "/contact",
+    "navigation": [
+      {
+        "label": "Home",
+        "href": "/"
+      },
+      {
+        "label": "About us",
+        "href": "/#about-us"
+      },
+      {
+        "label": "Features",
+        "href": "/#why-choose"
+      },
+      {
+        "label": "Products",
+        "href": "/products"
+      },
+      {
+        "label": "Collections",
+        "href": "/collections"
+      },
+      {
+        "label": "Showrooms",
+        "href": "/dealers"
+      },
+      {
+        "label": "Blog",
+        "href": "/blog"
+      }
+    ]
+  },
+  "hero": {
+    "label": "Featured steel door collections",
+    "previousLabel": "Previous featured image",
+    "nextLabel": "Next featured image",
+    "ofLabel": "of",
+    "autoplayInterval": 5000,
+    "slides": [
+      {
+        "id": "premium-contemporary",
+        "desktopImage": "/hero%20/d1.png",
+        "mobileImage": "/hero%20/m1.png",
+        "desktopWidth": 1938,
+        "desktopHeight": 811,
+        "mobileWidth": 1122,
+        "mobileHeight": 1402,
+        "alt": "Contemporary steel entrance door with warm wood accents and a refined modern finish",
+        "linkLabel": "Explore the premium steel door collection",
+        "href": "#products"
+      },
+      {
+        "id": "premium-decorative",
+        "desktopImage": "/hero%20/d2.png",
+        "mobileImage": "/hero%20/m2.png",
+        "desktopWidth": 1938,
+        "desktopHeight": 811,
+        "mobileWidth": 1122,
+        "mobileHeight": 1402,
+        "alt": "Ornate premium steel double door with a bold circular design and warm exterior lighting",
+        "linkLabel": "Explore the premium steel door collection",
+        "href": "#products"
+      },
+      {
+        "id": "royal-doors",
+        "desktopImage": "/hero%20/d3.png",
+        "mobileImage": "/hero%20/m3.png",
+        "desktopWidth": 1938,
+        "desktopHeight": 811,
+        "mobileWidth": 1122,
+        "mobileHeight": 1402,
+        "alt": "Royal steel double door with detailed lion-head handles and a premium dark finish",
+        "linkLabel": "Explore the royal steel door collection",
+        "href": "#products"
+      }
+    ]
+  },
+  "brandIntroduction": {
+    "label": "About Durgo Steel",
+    "items": [
+      {
+        "id": "about",
+        "imageSide": "right",
+        "heading": [
+          {
+            "text": "India's Trusted Steel Doors ",
+            "accent": true
+          },
+          {
+            "text": "Built To Protect What Matters Most"
+          }
+        ],
+        "paragraph": "DUROGUARD is India's most trusted steel door brand — engineered for homes that demand superior security, lasting durability, and refined aesthetics. Every door is precision-crafted using advanced manufacturing processes and high-grade steel, making Duroguard one of the most reliable steel door manufacturers in India today.",
+        "ctaLabel": "Explore our products",
+        "ctaHref": "#products",
+        "desktopImage": "/brand%20introduction%20/d1.png",
+        "mobileImage": "/brand%20introduction%20/m1.png",
+        "desktopWidth": 1254,
+        "desktopHeight": 1254,
+        "mobileWidth": 1939,
+        "mobileHeight": 811,
+        "imageAlt": "A worker welding a steel door frame inside the Durgo Steel factory"
+      },
+      {
+        "id": "features",
+        "imageSide": "left",
+        "heading": [
+          {
+            "text": "Made From Rust Proof "
+          },
+          {
+            "text": "Galvanized Steel",
+            "accent": true
+          }
+        ],
+        "paragraph": "DUROGUARD is recognized as the No. 1 steel door brand in India for one defining reason: uncompromising material quality. Our doors are manufactured from premium galvanized steel, delivering industry-leading rust and corrosion resistance with a finish that looks as refined as it performs.",
+        "ctaLabel": "Know other features",
+        "ctaHref": "#why-choose",
+        "desktopImage": "/brand%20introduction%20/d2.png",
+        "mobileImage": "/brand%20introduction%20/m2.png",
+        "desktopWidth": 1254,
+        "desktopHeight": 1254,
+        "mobileWidth": 1939,
+        "mobileHeight": 811,
+        "imageAlt": "A steelworker inspecting a coil of galvanized steel in the factory"
+      },
+      {
+        "id": "vision",
+        "imageSide": "right",
+        "heading": [
+          {
+            "text": "Our Vision For "
+          },
+          {
+            "text": "Securing Indian Homes",
+            "accent": true
+          }
+        ],
+        "paragraph": "Duroguard is powered by Ecoline Infra Private Limited, a modern technology-driven company bringing the world's best steel door engineering to Indian homes. Our mission is simple: deliver the best steel door in India, built for Indian climates, Indian families, and Indian homes. DUROGUARD — global engineering, Indian homes.",
+        "ctaLabel": "Learn more about us",
+        "ctaHref": "#about-us",
+        "desktopImage": "/brand%20introduction%20/d3.png",
+        "mobileImage": "/brand%20introduction%20/m3.png",
+        "desktopWidth": 1254,
+        "desktopHeight": 1254,
+        "mobileWidth": 1939,
+        "mobileHeight": 811,
+        "imageAlt": "A home designer reviewing steel door plans outside a finished home in India"
+      }
+    ]
+  },
+  "aboutSection": {
+    "id": "about-us",
+    "heading": [
+      { "text": "About " },
+      { "text": "Duroguard", "accent": true }
+    ],
+    "paragraphs": [
+      "DUROGUARD line of steel doors is an establishment of Ecoline Infra private limited as a private entity with a clear focus on bringing modernization and sustainability to the millions of Indian homes. The founders’ excitement for a global outlook but maintaining the cultural roots is evident in bringing the established international standards to the taste of the Indian consumers.",
+      "We take immense pride in introducing ourselves as pioneer manufacturers of steel doors in India, and as leading wooden finish steel door manufacturers focused on bringing the best of the world’s engineering advancements to Indian homes. Ecoline is renowned for supplying a wide range of Duroguard premium quality steel doors at very competitive prices in the market. Each of our products has the strength of steel and the beauty of the wood offers you long-lasting quality and ultimate security to your home.",
+      "Right from the inception, we strive to establish sustained innovation, customer-oriented, and commitment to deliver top-notch products in terms of price, quality, durability, and security. Our premium range of steel doors has been regarded as a quality parameter and trendsetter for the whole industry."
+    ],
+    "mission": {
+      "heading": "Our Mission",
+      "text": "Ecoline provides the best alternative choices to solve the needs of the customers with enhanced choices, better quality and sustainable options at the most affordable prices."
+    },
+    "vision": {
+      "heading": "Our Vision",
+      "text": "Ecoline Infra leads the technological advancement in the field of common and basic infrastructural needs by offering affordable, sustainable and exciting quality products."
+    }
+  },
+  "whyChoose": {
+    "label": "Why choose steel doors over wooden doors",
+    "heading": [
+      {
+        "text": "Why Choose Steel Doors "
+      },
+      {
+        "text": "Over Wooden Doors?",
+        "accent": true
+      }
+    ],
+    "items": [
+      {
+        "id": "multi-point-locking",
+        "label": "Multi point Locking",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/multi-point-locking.png",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "eco-alternative",
+        "label": "Eco Alternative",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/eco-alternative.png",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "weather-proof",
+        "label": "Weather proof",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/weather-proof.png",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "secure",
+        "label": "Secure",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/secure.png",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "fire-resistant",
+        "label": "Fire Resistant",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/fire-resistant.png",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "durable",
+        "label": "Durable",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/durable.png",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "smart-lock",
+        "label": "Smart Lock",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/smart-lock.png",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "uv-protected",
+        "label": "UV Protected",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/uv-protected.png",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "termite-proof",
+        "label": "Termite Proof",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/termite-proof.png",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "anti-corrosive",
+        "label": "Anti Corrosive",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/anti-corrosive.png",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "non-duplicable-keys",
+        "label": "Non Duplicable keys",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/non-duplicable-keys.png",
+        "width": 1312,
+        "height": 1199
+      },
+      {
+        "id": "honeycomb-panel",
+        "label": "Door Panel with Honeycomb material",
+        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/honeycomb-material.png",
+        "width": 1312,
+        "height": 1199
+      }
+    ]
+  },
+  "ourClients": {
+    "label": "Trusted by our clients",
+    "heading": [
+      { "text": "Our " },
+      { "text": "Clients", "accent": true }
+    ],
+    "logos": [
+      {
+        "id": "casagrand",
+        "name": "Casagrand Building Aspirations",
+        "image": "/clients/Casagrand%20Building%20Aspirations%20Logo.png",
+        "width": 2172,
+        "height": 724
+      },
+      {
+        "id": "elysium-properties",
+        "name": "Elysium Properties",
+        "image": "/clients/Elysium%20Properties%20Logo%20and%20Arch%20Emblem.png",
+        "width": 2172,
+        "height": 724
+      },
+      {
+        "id": "eco-protection-engineers",
+        "name": "Eco Protection Engineers",
+        "image": "/clients/Eco%20Protection%20Engineers%20Logo.png",
+        "width": 2167,
+        "height": 726
+      },
+      {
+        "id": "sk-constructions",
+        "name": "SK Constructions",
+        "image": "/clients/SK%20Constructions%20Home%20Logo.png",
+        "width": 2164,
+        "height": 727
+      }
+    ]
+  },
+  "testimonials": {
+    "label": "Customer testimonials",
+    "heading": "Testimonials",
+    "closeLabel": "Close video",
+    "playLabel": "Play customer testimonial",
+    "videos": [
+      {
+        "id": "happy-customer",
+        "title": "Another happy customer",
+        "videoId": "77gE0TsnoIA",
+        "thumbnail": "/testimonials/customer-story-1.jpg",
+        "thumbnailAlt": "A customer beside a Durgo Steel entrance door"
+      },
+      {
+        "id": "karnataka-home",
+        "title": "A happy home in Karnataka",
+        "videoId": "FUfBv3AHtEM",
+        "thumbnail": "/testimonials/customer-story-2.jpg",
+        "thumbnailAlt": "A homeowner standing in front of a decorative steel door"
+      },
+      {
+        "id": "homeowner-story",
+        "title": "A homeowner's story",
+        "videoId": "geEbWmF7ezA",
+        "thumbnail": "/testimonials/customer-story-3.jpg",
+        "thumbnailAlt": "A homeowner showing the entrance to their home"
+      }
+    ]
+  }
+}

@@ -1,0 +1,77 @@
+{
+  "heading": "Let's Get in Touch!",
+  "description": "Our doors are the unique combination of the warmth of wood and strength of the steel. Ecoline door stands out from the rest in terms of its distinctive design and durability.",
+  "directContact": {
+    "phoneLabel": "Toll free",
+    "phone": "1800 20 333 20",
+    "emailLabel": "Email",
+    "email": "sales@duroguardsteeldoors.com"
+  },
+  "socialLinks": [
+    {
+      "id": "facebook",
+      "label": "Facebook",
+      "href": "https://www.facebook.com/duroguardsteeldoor?rdid=m4AMfFIYomaQ7Stt&share_url=https%3A%2F%2Fwww.facebook.com%2Fshare%2F1FFRM4ps67%2F#"
+    },
+    {
+      "id": "instagram",
+      "label": "Instagram",
+      "href": "https://www.instagram.com/duroguardsteeldoors/?hl=en"
+    },
+    {
+      "id": "youtube",
+      "label": "YouTube",
+      "href": "https://www.youtube.com/@duroguardsteeldoors"
+    },
+    {
+      "id": "pinterest",
+      "label": "Pinterest",
+      "href": "https://in.pinterest.com/duroguardsteeldoors/"
+    }
+  ],
+  "corporateOffice": {
+    "title": "Corporate Office",
+    "expandLabel": "Expand corporate and regional office contacts",
+    "collapseLabel": "Collapse corporate and regional office contacts",
+    "offices": [
+      {
+        "name": "Corporate Office",
+        "locations": [
+          {
+            "city": "Coimbatore",
+            "phones": ["+91 9791791171"]
+          }
+        ]
+      },
+      {
+        "name": "Regional Office",
+        "locations": [
+          {
+            "city": "Tirupati",
+            "phones": ["+91 8925949107", "+91 8925822007"]
+          },
+          {
+            "city": "Hyderabad",
+            "phones": ["+91 8925850408", "+91 9092692673"]
+          },
+          {
+            "city": "Chennai",
+            "phones": ["+91 9677082671"]
+          },
+          {
+            "city": "Bangalore",
+            "phones": ["+91 895886528", "+91 8925886530"]
+          }
+        ]
+      }
+    ]
+  },
+  "displayCentres": {
+    "title": "Find a Showroom"
+  },
+  "products": {
+    "title": "Our Collections"
+  },
+  "brandLogoAlt": "Durgo Steel",
+  "copyright": "© 2026 Durgo Steel. All rights reserved."
+}

@@ -1,0 +1,94 @@
+COMPLETE IMAGE AUDIT
+==================================================
+Folder: /home/rohit-kumar/Desktop/durgo steel/public/product
+Total images: 79
+Total size: 12.42 MB
+Average size: 160.93 KB
+Duplicate files: 7
+
+IMAGE FORMATS:
+PNG: 79
+
+IMAGE STATUS:
+LOW_RESOLUTION: 79
+
+PROBLEMATIC IMAGES:
+LOW_RESOLUTION: classic/dg-701-108/image-01.png
+LOW_RESOLUTION: classic/dg-702-109/image-01.png
+LOW_RESOLUTION: classic/dg-703-110/image-01.png
+LOW_RESOLUTION: classic/dg-705-111/image-01.png
+LOW_RESOLUTION: classic/dg-706-112/image-01.png
+LOW_RESOLUTION: classic/dg-706-af-116/image-01.png
+LOW_RESOLUTION: classic/dg-708-113/image-01.png
+LOW_RESOLUTION: classic/dg-709-114/image-01.png
+LOW_RESOLUTION: classic/dg-710-115/image-01.png
+LOW_RESOLUTION: classic/sup-001-143/image-01.png
+LOW_RESOLUTION: classic/sup-002-144/image-01.png
+LOW_RESOLUTION: elegant/elegant-01-126/image-01.png
+LOW_RESOLUTION: elegant/elegant-02-127/image-01.png
+LOW_RESOLUTION: elegant/elegant-03-128/image-01.png
+LOW_RESOLUTION: elegant/elegant-04-129/image-01.png
+LOW_RESOLUTION: elegant/elegant-05-130/image-01.png
+LOW_RESOLUTION: elegant/elegant-06-131/image-01.png
+LOW_RESOLUTION: elegant/elegant-gb-107/image-01.png
+LOW_RESOLUTION: elegant/elegant-ms-106/image-01.png
+LOW_RESOLUTION: elegant/elegant-wb-105/image-01.png
+LOW_RESOLUTION: ivory/dgc-10-119/image-01.png
+LOW_RESOLUTION: ivory/dgc-101-124/image-01.png
+LOW_RESOLUTION: ivory/dgc-111-47/image-01.png
+LOW_RESOLUTION: ivory/dgc-131-48/image-01.png
+LOW_RESOLUTION: ivory/dgc-20-120/image-01.png
+LOW_RESOLUTION: ivory/dgc-21-43/image-01.png
+LOW_RESOLUTION: ivory/dgc-30-121/image-01.png
+LOW_RESOLUTION: ivory/dgc-40-122/image-01.png
+LOW_RESOLUTION: ivory/dgc-41-44/image-01.png
+LOW_RESOLUTION: ivory/dgc-51-46/image-01.png
+LOW_RESOLUTION: ivory/dgc-61-45/image-01.png
+LOW_RESOLUTION: ivory/dgc-61-pillar-door-125/image-01.png
+LOW_RESOLUTION: ivory/dgc-71-42/image-01.png
+LOW_RESOLUTION: ivory/dgc-81-41/image-01.png
+LOW_RESOLUTION: ivory/dgc-91-123/image-01.png
+LOW_RESOLUTION: royal/dg-701-95/image-01.png
+LOW_RESOLUTION: royal/dg-701-96/image-01.png
+LOW_RESOLUTION: royal/dg-701-ms-138/image-01.png
+LOW_RESOLUTION: royal/dg-701-sg-97/image-01.png
+LOW_RESOLUTION: royal/dg-702-52/image-01.png
+LOW_RESOLUTION: royal/dg-702-53/image-01.png
+LOW_RESOLUTION: royal/dg-702-sg-54/image-01.png
+LOW_RESOLUTION: royal/dg-702-td-141/image-01.png
+LOW_RESOLUTION: royal/dg-703-55/image-01.png
+LOW_RESOLUTION: royal/dg-703-56/image-01.png
+LOW_RESOLUTION: royal/dg-703-dsg-57/image-01.png
+LOW_RESOLUTION: royal/dg-703-mo-137/image-01.png
+LOW_RESOLUTION: royal/dg-704-101/image-01.png
+LOW_RESOLUTION: royal/dg-704-ms-146/image-01.png
+LOW_RESOLUTION: royal/dg-705-58/image-01.png
+LOW_RESOLUTION: royal/dg-705-81/image-01.png
+LOW_RESOLUTION: royal/dg-705-ms-136/image-01.png
+LOW_RESOLUTION: royal/dg-705-sg-82/image-01.png
+LOW_RESOLUTION: royal/dg-706-103/image-01.png
+LOW_RESOLUTION: royal/dg-706-af-104/image-01.png
+LOW_RESOLUTION: royal/dg-707-145/image-01.png
+LOW_RESOLUTION: royal/dg-707-ms-132/image-01.png
+LOW_RESOLUTION: royal/dg-707-sg-134/image-01.png
+LOW_RESOLUTION: royal/dg-708-83/image-01.png
+LOW_RESOLUTION: royal/dg-708-84/image-01.png
+LOW_RESOLUTION: royal/dg-708-ms-135/image-01.png
+LOW_RESOLUTION: royal/dg-708-sg-85/image-01.png
+LOW_RESOLUTION: royal/dg-708-td-142/image-01.png
+LOW_RESOLUTION: royal/dg-709-102/image-01.png
+LOW_RESOLUTION: royal/dg-710-86/image-01.png
+LOW_RESOLUTION: royal/dg-710-87/image-01.png
+LOW_RESOLUTION: royal/dg-710-dsg-140/image-01.png
+LOW_RESOLUTION: royal/dg-710-sg-88/image-01.png
+LOW_RESOLUTION: royal/dg-711-89/image-01.png
+LOW_RESOLUTION: royal/dg-711-90/image-01.png
+LOW_RESOLUTION: royal/dg-711-mo-117/image-01.png
+LOW_RESOLUTION: royal/dg-711-sg-133/image-01.png
+LOW_RESOLUTION: royal/dg-712-92/image-01.png
+LOW_RESOLUTION: royal/dg-712-93/image-01.png
+LOW_RESOLUTION: royal/dg-712-ms-139/image-01.png
+LOW_RESOLUTION: royal/dg-712-sg-94/image-01.png
+LOW_RESOLUTION: royal/dg-713-98/image-01.png
+LOW_RESOLUTION: royal/dg-713-99/image-01.png
+LOW_RESOLUTION: royal/dg-713-sg-100/image-01.png

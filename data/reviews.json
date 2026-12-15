@@ -1,0 +1,47 @@
+{
+  "label": "Sample customer reviews",
+  "heading": "Customer Reviews",
+  "notice": "Sample review copy — these are not verified customer reviews. Replace or verify with genuine customer feedback before publishing.",
+  "reviews": [
+    {
+      "id": "excellent-build-quality",
+      "image": "/reviews/face-01.png",
+      "reviewer": "Arun Kumar",
+      "rating": 5,
+      "title": "Excellent Build Quality",
+      "quote": "The door looks premium and feels incredibly sturdy. The wood-like finish perfectly complements our home's entrance."
+    },
+    {
+      "id": "beautiful-design",
+      "image": "/reviews/face-02.png",
+      "reviewer": "Meera Sharma",
+      "rating": 5,
+      "title": "Beautiful Design",
+      "quote": "We wanted a modern entrance without compromising on security. Duroguard offers a great combination of both."
+    },
+    {
+      "id": "premium-look-and-finish",
+      "image": "/reviews/face-03.png",
+      "reviewer": "Vikram Reddy",
+      "rating": 5,
+      "title": "Premium Look and Finish",
+      "quote": "The attention to detail is impressive. The finish and overall design give our home a sophisticated appearance."
+    },
+    {
+      "id": "new-home",
+      "image": "/reviews/face-04.png",
+      "reviewer": "Priya Nair",
+      "rating": 5,
+      "title": "Perfect for Our New Home",
+      "quote": "We were looking for an alternative to traditional wooden doors. The steel door looks elegant and feels reassuringly strong."
+    },
+    {
+      "id": "style-meets-security",
+      "image": "/reviews/face-05.png",
+      "reviewer": "Rahul Verma",
+      "rating": 5,
+      "title": "Style Meets Security",
+      "quote": "A beautiful entrance door with a solid build and refined finish. Exactly the combination of elegance and security we wanted."
+    }
+  ]
+}

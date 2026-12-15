@@ -1,0 +1,238 @@
+{
+  "heading": [
+    {
+      "text": "Our "
+    },
+    {
+      "text": "Collections",
+      "accent": true
+    }
+  ],
+  "collections": [
+    {
+      "id": "classic",
+      "name": "Classic Steel Doors",
+      "productCount": 11,
+      "coverImage": "/collection/Classic%20Steel%20Doors.png",
+      "imageWidth": 941,
+      "imageHeight": 1671,
+      "coverAlt": "Classic Steel Doors collection steel door",
+      "products": [
+        "108",
+        "109",
+        "110",
+        "111",
+        "112",
+        "113",
+        "114",
+        "115",
+        "116",
+        "143",
+        "144"
+      ],
+      "shortName": "Classic",
+      "tagline": "Timeless by Design.",
+      "description": "Inspired by traditional craftsmanship, the Classic Collection combines rich finishes and timeless detailing to create a warm, welcoming entrance.",
+      "bulletPoints": [
+        {
+          "title": "Timeless Aesthetics",
+          "description": "Traditional designs that never go out of style."
+        },
+        {
+          "title": "Rich Wood-Inspired Finishes",
+          "description": "The warmth of natural wood with the strength of steel."
+        },
+        {
+          "title": "Traditional Detailing",
+          "description": "Beautifully defined panels and refined architectural patterns."
+        },
+        {
+          "title": "Versatile Styling",
+          "description": "Complements traditional and contemporary homes alike."
+        },
+        {
+          "title": "Welcoming Appearance",
+          "description": "Creates a warm, familiar, and inviting entrance."
+        }
+      ]
+    },
+    {
+      "id": "elegant",
+      "name": "Elegant Steel Doors",
+      "productCount": 9,
+      "coverImage": "/collection/Elegant%20Steel%20Doors.png",
+      "imageWidth": 941,
+      "imageHeight": 1671,
+      "coverAlt": "Elegant Steel Doors collection steel door",
+      "products": [
+        "105",
+        "106",
+        "107",
+        "126",
+        "127",
+        "128",
+        "129",
+        "130",
+        "131"
+      ],
+      "shortName": "Elegant",
+      "tagline": "Refined in Every Detail.",
+      "description": "A sophisticated blend of contemporary patterns, clean lines, and refined finishes, designed to complement modern architecture.",
+      "bulletPoints": [
+        {
+          "title": "Contemporary Design",
+          "description": "Clean lines and sophisticated geometric patterns."
+        },
+        {
+          "title": "Refined Finishes",
+          "description": "Carefully balanced textures and tasteful detailing."
+        },
+        {
+          "title": "Modern Minimalism",
+          "description": "Understated designs that make a statement without excess."
+        },
+        {
+          "title": "Architectural Harmony",
+          "description": "Complements modern homes and contemporary interiors."
+        },
+        {
+          "title": "Effortless Sophistication",
+          "description": "A refined entrance that elevates everyday living."
+        }
+      ]
+    },
+    {
+      "id": "ivory",
+      "name": "Ivory Steel Doors",
+      "productCount": 15,
+      "coverImage": "/collection/Ivory%20Steel%20Doors.png",
+      "imageWidth": 941,
+      "imageHeight": 1671,
+      "coverAlt": "Ivory Steel Doors collection steel door",
+      "products": [
+        "41",
+        "42",
+        "43",
+        "44",
+        "45",
+        "46",
+        "47",
+        "48",
+        "119",
+        "120",
+        "121",
+        "122",
+        "123",
+        "124",
+        "125"
+      ],
+      "shortName": "Ivory",
+      "tagline": "Beauty in Simplicity.",
+      "description": "Understated elegance meets thoughtful design. The Ivory Collection brings a sense of warmth, balance, and sophistication to your entrance.",
+      "bulletPoints": [
+        {
+          "title": "Understated Luxury",
+          "description": "Subtle designs with a sophisticated visual appeal."
+        },
+        {
+          "title": "Balanced Aesthetics",
+          "description": "Thoughtfully composed patterns and harmonious detailing."
+        },
+        {
+          "title": "Refined Colour Palette",
+          "description": "Soft and elegant finishes that create a welcoming atmosphere."
+        },
+        {
+          "title": "Versatile Appeal",
+          "description": "Beautifully complements minimalist and sophisticated spaces."
+        },
+        {
+          "title": "Timeless Simplicity",
+          "description": "An elegant entrance that remains relevant across changing trends."
+        }
+      ]
+    },
+    {
+      "id": "royal",
+      "name": "Royal Steel Doors",
+      "productCount": 44,
+      "coverImage": "/collection/royal%20steel%20doors%20.png",
+      "imageWidth": 941,
+      "imageHeight": 1672,
+      "coverAlt": "Royal Steel Doors collection steel door",
+      "products": [
+        "52",
+        "53",
+        "54",
+        "55",
+        "56",
+        "57",
+        "58",
+        "81",
+        "82",
+        "83",
+        "84",
+        "85",
+        "86",
+        "87",
+        "88",
+        "89",
+        "90",
+        "92",
+        "93",
+        "94",
+        "95",
+        "96",
+        "97",
+        "98",
+        "99",
+        "100",
+        "101",
+        "102",
+        "103",
+        "104",
+        "117",
+        "132",
+        "133",
+        "134",
+        "135",
+        "136",
+        "137",
+        "138",
+        "139",
+        "140",
+        "141",
+        "142",
+        "145",
+        "146"
+      ],
+      "shortName": "Royal",
+      "tagline": "Make a Grand Entrance.",
+      "description": "Distinctive designs, luxurious finishes, and striking details come together to create a commanding entrance that leaves a lasting impression.",
+      "bulletPoints": [
+        {
+          "title": "Grand Architectural Presence",
+          "description": "Statement-making designs that elevate your home's entrance."
+        },
+        {
+          "title": "Luxurious Detailing",
+          "description": "Distinctive patterns and sophisticated decorative elements."
+        },
+        {
+          "title": "Premium Aesthetics",
+          "description": "Rich finishes inspired by luxury architecture."
+        },
+        {
+          "title": "Bold Individuality",
+          "description": "Expressive designs that reflect your personal style."
+        },
+        {
+          "title": "Lasting First Impression",
+          "description": "A commanding entrance that embodies prestige and sophistication."
+        }
+      ]
+    }
+  ],
+  "pageHeading": "An Entrance for Every Style.",
+  "pageDescription": "Discover four distinctive collections that bring together strength, sophistication, and exceptional design. Find the perfect entrance that reflects your home's personality."
+}
