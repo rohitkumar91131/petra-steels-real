@@ -12,6 +12,7 @@ type ProductApprovalDocument = {
   status: ApprovalStatus;
   productName: string;
   source: string;
+  notes?: string;
   updatedAt: Date;
 };
 
@@ -25,13 +26,63 @@ export async function GET(request: NextRequest) {
     const client = await getMongoClient();
     const documents = await client.db(getDatabaseName())
       .collection<ProductApprovalDocument>(collectionName)
-      .find({}, { projection: { status: 1, updatedAt: 1 } })
+      .find({}, { projection: { status: 1, notes: 1, updatedAt: 1 } })
       .toArray();
     const approvals = Object.fromEntries(documents.map((document) => [document._id, {
       status: document.status,
+      notes: document.notes || "",
       updatedAt: document.updatedAt,
     }]));
     return NextResponse.json({ approvals }, { headers: privateHeaders });
+  } catch {
+    return NextResponse.json({ errorCode: "storage_unavailable" }, { status: 503, headers: privateHeaders });
+  }
+}
+
+export async function PATCH(request: NextRequest) {
+  const denied = await requireAdmin(request);
+  if (denied) return denied;
+  if (!isSameOriginMutation(request)) {
+    return NextResponse.json({ errorCode: "invalid_origin" }, { status: 403, headers: privateHeaders });
+  }
+
+  let body: unknown;
+  try {
+    const raw = await request.text();
+    if (Buffer.byteLength(raw, "utf8") > 20_000) {
+      return NextResponse.json({ errorCode: "request_too_large" }, { status: 413, headers: privateHeaders });
+    }
+    body = JSON.parse(raw);
+  } catch {
+    return NextResponse.json({ errorCode: "invalid_request" }, { status: 400, headers: privateHeaders });
+  }
+  if (!body || typeof body !== "object" || Array.isArray(body)) {
+    return NextResponse.json({ errorCode: "invalid_request" }, { status: 400, headers: privateHeaders });
+  }
+
+  const data = body as Record<string, unknown>;
+  const { productKey, notes } = data;
+  if (Object.keys(data).some((key) => !["productKey", "notes"].includes(key)) ||
+      typeof productKey !== "string" || !productApprovalKeys.has(productKey) ||
+      typeof notes !== "string" || notes.length > 3000) {
+    return NextResponse.json({ errorCode: "invalid_notes" }, { status: 400, headers: privateHeaders });
+  }
+
+  const product = productApprovalCatalog.find((item) => item.productKey === productKey);
+  if (!product) return NextResponse.json({ errorCode: "not_found" }, { status: 404, headers: privateHeaders });
+
+  try {
+    const updatedAt = new Date();
+    const client = await getMongoClient();
+    const collection = client.db(getDatabaseName()).collection<ProductApprovalDocument>(collectionName);
+    const existing = await collection.findOne({ _id: productKey }, { projection: { status: 1 } });
+    const status = existing?.status || "pending";
+    await collection.updateOne(
+      { _id: productKey },
+      { $set: { notes, productName: product.name, source: product.source, updatedAt }, $setOnInsert: { status } },
+      { upsert: true },
+    );
+    return NextResponse.json({ approval: { productKey, notes, status, updatedAt } }, { headers: privateHeaders });
   } catch {
     return NextResponse.json({ errorCode: "storage_unavailable" }, { status: 503, headers: privateHeaders });
   }

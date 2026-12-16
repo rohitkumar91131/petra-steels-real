@@ -4,7 +4,7 @@ import { useCallback, useEffect, useMemo, useState } from "react";
 import type { ProductApprovalProduct } from "../lib/product-approval-catalog";
 
 type Status = "pending" | "approved" | "removed";
-type ApprovalMap = Record<string, { status: Status; updatedAt?: string }>;
+type ApprovalMap = Record<string, { status: Status; notes?: string; updatedAt?: string }>;
 type Filter = "all" | Status;
 type GalleryState = { product: ProductApprovalProduct; imageIndex: number } | null;
 
@@ -18,6 +18,7 @@ const statusLabels: Record<Filter, string> = {
 
 export function ProductApprovalClient({ products }: { products: ProductApprovalProduct[] }) {
   const [approvals, setApprovals] = useState<ApprovalMap>({});
+  const [noteDrafts, setNoteDrafts] = useState<Record<string, string>>({});
   const [filter, setFilter] = useState<Filter>("all");
   const [search, setSearch] = useState("");
   const [loading, setLoading] = useState(true);
@@ -48,6 +49,7 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
       if (!response.ok) throw new Error(response.status === 503 ? "Database is unavailable. Please try again." : "Could not load approval statuses.");
       const data = await response.json() as { approvals: ApprovalMap };
       setApprovals(data.approvals || {});
+      setNoteDrafts(Object.fromEntries(Object.entries(data.approvals || {}).map(([key, approval]) => [key, approval.notes || ""])));
     } catch (loadError) {
       setError(loadError instanceof Error ? loadError.message : "Could not load approval statuses.");
     } finally {
@@ -89,9 +91,40 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
       }
       if (!response.ok) throw new Error(response.status === 503 ? "Database is unavailable. The status was not saved." : "The status could not be saved.");
       const data = await response.json() as { approval: { status: Status; updatedAt: string } };
-      setApprovals((current) => ({ ...current, [product.productKey]: data.approval }));
+      setApprovals((current) => ({
+        ...current,
+        [product.productKey]: { ...current[product.productKey], ...data.approval },
+      }));
     } catch (saveError) {
       setError(saveError instanceof Error ? saveError.message : "The status could not be saved.");
+    } finally {
+      setSaving(null);
+    }
+  }
+
+  async function saveNotes(product: ProductApprovalProduct) {
+    const notes = noteDrafts[product.productKey] ?? approvals[product.productKey]?.notes ?? "";
+    setSaving(product.productKey);
+    setError("");
+    try {
+      const response = await apiRequest("/api/admin/product-approvals", {
+        method: "PATCH",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ productKey: product.productKey, notes }),
+      });
+      if (response.status === 401) {
+        setAuthRequired(true);
+        throw new Error("Your admin session has expired. Sign in again to continue.");
+      }
+      if (!response.ok) throw new Error(response.status === 503 ? "Database is unavailable. Notes were not saved." : "Notes could not be saved.");
+      const data = await response.json() as { approval: { status: Status; notes: string; updatedAt: string } };
+      setApprovals((current) => ({
+        ...current,
+        [product.productKey]: { ...current[product.productKey], ...data.approval },
+      }));
+      setNoteDrafts((current) => ({ ...current, [product.productKey]: data.approval.notes }));
+    } catch (saveError) {
+      setError(saveError instanceof Error ? saveError.message : "Notes could not be saved.");
     } finally {
       setSaving(null);
     }
@@ -214,6 +247,28 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
                     ))}</dl>
                   </details>
                 )}
+
+                <div className="approval-card__notes">
+                  <label htmlFor={`approval-notes-${product.productKey.replace(/[^A-Za-z0-9_-]/g, "-")}`}>Notes</label>
+                  <textarea
+                    id={`approval-notes-${product.productKey.replace(/[^A-Za-z0-9_-]/g, "-")}`}
+                    value={noteDrafts[product.productKey] ?? approvals[product.productKey]?.notes ?? ""}
+                    onChange={(event) => setNoteDrafts((current) => ({ ...current, [product.productKey]: event.target.value }))}
+                    maxLength={3000}
+                    placeholder="What should be added or changed for this product?"
+                    rows={3}
+                  />
+                  <div className="approval-card__notes-footer">
+                    <span>{(noteDrafts[product.productKey] ?? approvals[product.productKey]?.notes ?? "").length}/3000</span>
+                    <button
+                      type="button"
+                      onClick={() => void saveNotes(product)}
+                      disabled={saving === product.productKey || (noteDrafts[product.productKey] ?? approvals[product.productKey]?.notes ?? "") === (approvals[product.productKey]?.notes ?? "")}
+                    >
+                      {saving === product.productKey ? "Saving…" : "Save notes"}
+                    </button>
+                  </div>
+                </div>
 
                 <div className="approval-card__actions">
                   <button type="button" className="approval-card__approve" onClick={() => void updateStatus(product, "approved")} disabled={saving === product.productKey || status === "approved"}>
