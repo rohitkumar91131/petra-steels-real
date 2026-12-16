@@ -17,16 +17,17 @@ export default function AboutSection() {
           <p className="home-about__intro">The strength of steel.<br />The warmth of wood.<br />The confidence of coming home.</p>
           <p className="home-about__tagline">Designed for life</p>
         </div>
-        <div className="home-about__door" role="img" aria-label="Wood finish steel door image placeholder">
-          <div className="home-about__door-frame"><div className="home-about__door-panel"><span /></div></div>
-          <div className="home-about__door-step" />
-        </div>
+        <picture className="home-about__door">
+          <source media="(max-width: 767px)" srcSet="/petra%20story%20/more%20than%20just%20a%20door/mobile.png" width={1939} height={811} />
+          <Image src="/petra%20story%20/more%20than%20just%20a%20door/desktop.png" alt="Wood-finish Petra steel entrance door" width={1254} height={1254} sizes="(max-width: 767px) 100vw, 45vw" />
+        </picture>
       </div>
 
       <div className="home-about__who">
-        <div className="home-about__materials">
-          <Image src="/petra%20story%20/who%20we%20are/mobile.png" alt="Petra wood-finish steel door shown in layers with its steel frame and locking system" width={1939} height={811} />
-        </div>
+        <picture className="home-about__materials">
+          <source media="(max-width: 767px)" srcSet="/petra%20story%20/who%20we%20are/mobile.png" width={1939} height={811} />
+          <Image src="/petra%20story%20/who%20we%20are/desktop.png" alt="Petra wood-finish steel door shown in layers with its steel frame and locking system" width={1254} height={1254} sizes="(max-width: 767px) 100vw, 30vw" />
+        </picture>
         <div className="home-about__who-copy">
           <p className="home-about__eyebrow">Who we are</p>
           <h2>Engineered for India.<br />Inspired by the world.</h2>
