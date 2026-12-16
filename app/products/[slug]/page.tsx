@@ -26,14 +26,22 @@ function findProduct(slug: string): Product | undefined {
   return productData.products.find((product) => product.slug === slug);
 }
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({
+  params,
+  searchParams,
+}: {
+  params: Promise<{ slug: string }>;
+  searchParams: Promise<{ wa_preview?: string }>;
+}): Promise<Metadata> {
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const product = findProduct(slug);
   if (!product) return { title: "Product not found | Petra Steel Door" };
 
   const title = `${product.name} | ${product.collection_name} | Petra Steel Door`;
   const description = product.description || product.meta_description;
-  const url = new URL(`/products/${slug}`, getSiteOrigin()).href;
+  const isWhatsAppPreview = query.wa_preview === "2";
+  const url = new URL(`/products/${slug}${isWhatsAppPreview ? "?wa_preview=2" : ""}`, getSiteOrigin()).href;
+  const previewImage = isWhatsAppPreview ? "/og/whatsapp-products.jpg" : `/og/products/${slug}.jpg`;
 
   return {
     ...canonicalFor(`/products/${slug}`),
@@ -44,7 +52,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url,
       title,
       description,
-      images: [{ url: new URL(`/og/products/${slug}.jpg`, getSiteOrigin()).href, alt: `${product.name} steel door` }],
+      images: [{ url: new URL(previewImage, getSiteOrigin()).href, alt: isWhatsAppPreview ? "Four Petra Steel Door designs" : `${product.name} steel door` }],
     },
   };
 }

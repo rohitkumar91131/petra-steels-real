@@ -86,4 +86,31 @@ for item in products:
         item["name"], f"{collection_name} · Model {model}", "Petra Steel Door Product",
     )
 
-print(f"Generated {len(collections)} collection and {len(products)} product preview images in {OUTPUT}")
+# The floating WhatsApp button uses this shared collage for product page shares.
+representatives = []
+for collection in collections:
+    representative = next((p for p in products if p["collection"] == collection["id"]), None)
+    if representative:
+        representatives.append(representative)
+
+collage = Image.new("RGB", CANVAS, BACKGROUND)
+draw = ImageDraw.Draw(collage)
+draw.text((40, 24), "Explore Petra Steel Door Designs", font=font("DejaVuSans-Bold.ttf", 34), fill=INK)
+tile_width, tile_top, tile_height, gap = 270, 95, 510, 18
+for index, product in enumerate(representatives[:4]):
+    x = 30 + index * (tile_width + gap)
+    draw.rounded_rectangle((x, tile_top, x + tile_width, tile_top + tile_height), radius=10, fill=(255, 255, 255))
+    source = Image.open(PUBLIC / unquote(product["image"].lstrip("/"))).convert("RGBA")
+    source.thumbnail((230, 420), Image.Resampling.LANCZOS)
+    panel = Image.new("RGBA", (230, 420), (255, 255, 255, 0))
+    panel.alpha_composite(source, ((230 - source.width) // 2, (420 - source.height) // 2))
+    collage.paste(panel.convert("RGB"), (x + 20, tile_top + 16))
+    name = product["name"]
+    name_font = font("DejaVuSans-Bold.ttf", 19)
+    name_width = draw.textbbox((0, 0), name, font=name_font)[2]
+    draw.text((x + (tile_width - name_width) / 2, tile_top + 448), name, font=name_font, fill=INK)
+
+(OUTPUT / "whatsapp-products.jpg").parent.mkdir(parents=True, exist_ok=True)
+collage.save(OUTPUT / "whatsapp-products.jpg", "JPEG", quality=82, optimize=True, progressive=True)
+
+print(f"Generated {len(collections)} collection, {len(products)} product, and one WhatsApp collage preview in {OUTPUT}")
