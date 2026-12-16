@@ -147,7 +147,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
 .brand-intro__card:nth-child(2) { margin-top: 24px; }
 .brand-intro__card:nth-child(3) { margin-top: 44px; }
 .brand-intro__image-frame { width: 100%; overflow: hidden; }
-.brand-intro__image { display: block; width: 100%; aspect-ratio: 1 / 1.18; object-fit: cover; }
+.brand-intro__image { display: block; width: 100%; height: auto; }
 .brand-intro__number { margin: 10px 0 13px; color: var(--color-accent-strong); font: 600 17px/1 'DM Sans', sans-serif; }
 .brand-intro__card h3 { margin: 0; color: var(--color-text); font: 600 17px/1.35 'DM Sans', sans-serif; }
 .brand-intro__description { margin: 8px 0 0; color: #626665; font: 400 13px/1.55 'DM Sans', sans-serif; }
@@ -171,7 +171,6 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
   .brand-intro__track::-webkit-scrollbar { display: none; }
   .brand-intro__card { flex: 0 0 82%; scroll-snap-align: start; }
   .brand-intro__card:nth-child(2), .brand-intro__card:nth-child(3) { margin-top: 0; }
-  .brand-intro__image { aspect-ratio: 1 / 1.12; }
   .brand-intro__number { margin-top: 9px; }
 }
 
