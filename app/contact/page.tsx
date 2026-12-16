@@ -44,6 +44,12 @@ export default function ContactPage() {
             </nav>
           </aside>
         </div>
+        <section className="contact-page__map" aria-labelledby="contact-map-title">
+          <div><h2 id="contact-map-title">Corporate Office</h2><p>NH Bypass, Above VIVIVD Diagnostic Centre, Near Ceylon Bake House, Ponnurunni East, Chalikkavattom, Vyttila, Kochi, Ernakulam, Kerala – 682019, India.</p>
+            <a className="contact-page__form-link" href="https://maps.google.com/?cid=14373477193445187916" target="_blank" rel="noreferrer">Get Directions</a>
+          </div>
+          <iframe title="Petra Steel Door corporate office on Google Maps" src="https://maps.google.com/maps?cid=14373477193445187916&output=embed" loading="lazy" referrerPolicy="no-referrer-when-downgrade" allowFullScreen />
+        </section>
         <section className="contact-page__enquiry" id="send-enquiry" aria-labelledby="enquiry-title">
           <h2 id="enquiry-title">Send an enquiry</h2>
           <ContactForm collections={collectionData.collections.map((collection) => collection.name)} />
