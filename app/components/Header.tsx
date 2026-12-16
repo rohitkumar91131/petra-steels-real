@@ -39,9 +39,7 @@ export default function Header() {
         ? "/collections"
         : pathname.startsWith("/products/")
           ? "/products"
-          : pathname.startsWith("/blog/")
-            ? "/blog"
-            : pathname;
+          : pathname;
       if (pathname === "/") {
         const sectionHref = header.navigation.find((item) => item.href === `${pathname}${hash}` && hash && hash !== "#home")?.href;
         setActiveHref(sectionHref ?? "/");
