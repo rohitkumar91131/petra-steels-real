@@ -11,10 +11,6 @@
     "contactHref": "/contact",
     "navigation": [
       {
-        "label": "Home",
-        "href": "/"
-      },
-      {
         "label": "About us",
         "href": "/#about-us"
       },
