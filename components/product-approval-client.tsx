@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
+import Image from "next/image";
 import type { ProductApprovalProduct } from "../lib/product-approval-catalog";
 
 type Status = "pending" | "approved" | "removed";
@@ -207,9 +208,9 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
               <div className="approval-card__image-area">
                 {image ? (
                   <button className="approval-card__image-button" type="button" onClick={() => setGallery({ product, imageIndex: 0 })} aria-label={`View ${product.name} images`}>
-                    {/* Remote images are deliberately unoptimized so source hosts need no Next.js image configuration. */}
-                    {/* eslint-disable-next-line @next/next/no-img-element */}
-                    <img src={image} alt={product.name} loading="lazy" />
+                    <span className="approval-card__image-frame">
+                      <Image src={image} alt={product.name} fill sizes="(max-width: 700px) 100vw, (max-width: 1150px) 50vw, 33vw" unoptimized />
+                    </span>
                     {product.imageCount > 1 && <span className="approval-card__image-count">{product.imageCount} photos</span>}
                     <span className="approval-card__zoom-hint">Tap to enlarge</span>
                   </button>
@@ -231,8 +232,7 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
                   <div className="approval-card__thumbnails" aria-label={`${product.images.length} product images`}>
                     {product.images.slice(1, 5).map((url, index) => (
                       <button key={url} type="button" onClick={() => setGallery({ product, imageIndex: index + 1 })} aria-label={`View photo ${index + 2} of ${product.name}`}>
-                        {/* eslint-disable-next-line @next/next/no-img-element */}
-                        <img src={url} alt="" loading="lazy" />
+                        <Image src={url} alt="" fill sizes="52px" unoptimized />
                       </button>
                     ))}
                     {product.images.length > 5 && <button className="approval-card__more" type="button" onClick={() => setGallery({ product, imageIndex: 5 })}>+{product.images.length - 5}</button>}
@@ -292,8 +292,9 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
           <button className="approval-gallery__backdrop" type="button" aria-label="Close image viewer" onClick={() => setGallery(null)} />
           <section className="approval-gallery__panel">
             <header><h2>{gallery.product.name}</h2><button type="button" onClick={() => setGallery(null)} aria-label="Close">×</button></header>
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="approval-gallery__image" src={gallery.product.images[gallery.imageIndex]} alt={`${gallery.product.name}, photo ${gallery.imageIndex + 1}`} />
+            <div className="approval-gallery__image-wrap">
+              <Image src={gallery.product.images[gallery.imageIndex]} alt={`${gallery.product.name}, photo ${gallery.imageIndex + 1}`} fill sizes="(max-width: 700px) 95vw, 1100px" unoptimized />
+            </div>
             <footer>
               <button type="button" onClick={() => setGallery({ ...gallery, imageIndex: (gallery.imageIndex - 1 + gallery.product.images.length) % gallery.product.images.length })} disabled={gallery.product.images.length < 2}>Previous</button>
               <span>Image {gallery.imageIndex + 1} of {gallery.product.images.length}</span>
