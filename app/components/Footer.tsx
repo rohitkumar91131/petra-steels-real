@@ -43,7 +43,7 @@ export default function Footer() {
 
       <div className="site-footer__bottom">
         <a className="site-footer__brand" href="/" aria-label={`${content.brandLogoAlt} home`}>
-          <Image src="/logo/PETRA%20Steel%20top%20Logo.png" width={2172} height={724} alt={content.brandLogoAlt} />
+          <Image src="/logo/footer%20logo.png" width={2057} height={764} alt={content.brandLogoAlt} />
         </a>
         <div className="site-footer__legal">
           <nav aria-label="Policies">
