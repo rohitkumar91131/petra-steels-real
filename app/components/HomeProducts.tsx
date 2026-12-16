@@ -24,7 +24,7 @@ export default function HomeProducts() {
         <ul className="products-grid" aria-label="PTR steel door products">
           {ptrProducts.map((product) => (
             <li className="products-card" key={product.productKey}>
-              <a className="products-card__link" href={product.productUrl || "#products"} target={product.productUrl ? "_blank" : undefined} rel={product.productUrl ? "noopener noreferrer" : undefined} aria-label={`View ${product.name}`}>
+              <a className="products-card__link" href={product.productUrl || "#products"} aria-label={`View ${product.name}`}>
                 <span className="products-card__image-wrap">
                   {product.images[0] && (
                     <Image

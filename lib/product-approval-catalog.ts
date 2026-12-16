@@ -42,7 +42,7 @@ const existingProducts: ProductApprovalProduct[] = currentCatalog.products.map((
     model: product.model,
     sku: "",
     category: product.collection_name,
-    productUrl: `${publicOrigin}/products/${product.slug}`,
+    productUrl: `/products/${product.slug}`,
     images,
     imageCount: images.length,
     details: [
@@ -64,7 +64,7 @@ const importedProducts: ProductApprovalProduct[] = scrapedCatalog.products.map((
     model: product.model || "",
     sku: product.sku || "",
     category: product.category || product.categories?.[0] || "",
-    productUrl: product.product_url || "",
+    productUrl: `/products/${product.slug}`,
     images,
     imageCount: images.length,
     details: [
