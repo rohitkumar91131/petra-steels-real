@@ -7,8 +7,6 @@ import Image from "../../components/loading-image";
 import content from "../../data/lib.json";
 
 const { header } = content;
-const leftNavigation = header.navigation.slice(0, 3);
-const rightNavigation = header.navigation.slice(3);
 type SearchResult = { kind: "product" | "collection"; name: string; detail: string; context: string; href: string; image: string };
 
 export default function Header() {
@@ -161,18 +159,12 @@ export default function Header() {
   return (
     <header className={`site-header navbar${isMenuOpen ? " site-header--menu-open" : ""}`}>
       <div className="site-header__inner container-fluid d-flex align-items-center justify-content-between">
-        <nav className="site-header__desktop-nav site-header__desktop-nav--left d-none d-lg-flex align-items-center" aria-label="Main navigation">
-          {leftNavigation.map((item) => (
-            <a key={item.label} href={item.href} aria-current={activeHref === item.href ? "page" : undefined} onClick={() => navigateTo(item.href)}>{item.label}</a>
-          ))}
-        </nav>
-
         <a className="site-header__brand" href={header.brandHref} onClick={closeMenu} aria-label={`${header.brand} home`}>
           <LogoImage className="site-header__logo" src="/logo/Petra%20Steel%20bottom%20logo%20(1).png" alt={header.brand} width={2172} height={724} priority />
         </a>
 
-        <nav className="site-header__desktop-nav site-header__desktop-nav--right d-none d-lg-flex align-items-center" aria-label="More navigation">
-          {rightNavigation.map((item) => (
+        <nav className="site-header__desktop-nav d-none d-lg-flex align-items-center" aria-label="Main navigation">
+          {header.navigation.map((item) => (
             <a key={item.label} href={item.href} aria-current={activeHref === item.href ? "page" : undefined} onClick={() => navigateTo(item.href)}>{item.label}</a>
           ))}
           <a className="site-header__desktop-contact btn btn-sm" href={header.contactHref} aria-current={activeHref === header.contactHref ? "page" : undefined} onClick={() => navigateTo(header.contactHref)}>{header.contactLabel}</a>
