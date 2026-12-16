@@ -24,10 +24,8 @@ export default function AboutSection() {
       </div>
 
       <div className="home-about__who">
-        <div className="home-about__materials" role="img" aria-label="Steel and wood materials image placeholder">
-          <span className="home-about__material home-about__material--wood" />
-          <span className="home-about__material home-about__material--steel" />
-          <span className="home-about__material home-about__material--dark" />
+        <div className="home-about__materials">
+          <Image src="/petra%20story%20/who%20we%20are/mobile.png" alt="Petra wood-finish steel door shown in layers with its steel frame and locking system" width={1939} height={811} />
         </div>
         <div className="home-about__who-copy">
           <p className="home-about__eyebrow">Who we are</p>
