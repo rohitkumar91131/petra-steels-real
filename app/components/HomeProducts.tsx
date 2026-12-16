@@ -2,6 +2,7 @@ import Image from "../../components/loading-image";
 import { ProductEnquiry } from "../../components/product-enquiry";
 import { productApprovalCatalog } from "../../lib/product-approval-catalog";
 import { getEnquiryButtonSvg } from "../../lib/enquiry-button-svg";
+import { whatsappPhone } from "../../lib/whatsapp";
 
 const ptrProducts = productApprovalCatalog.filter((product) =>
   product.source === "New product import" && /\bPTR\b/i.test(`${product.name} ${product.model} ${product.sku}`),
@@ -9,7 +10,6 @@ const ptrProducts = productApprovalCatalog.filter((product) =>
 
 export default function HomeProducts() {
   const buttonSvg = getEnquiryButtonSvg();
-  const whatsappPhone = "919180828252";
 
   return (
     <section className="products-page home-products" id="products" aria-labelledby="home-products-title">

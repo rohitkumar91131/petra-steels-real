@@ -5,6 +5,7 @@ import { ProductEnquiry } from "../../components/product-enquiry";
 import { productApprovalCatalog } from "../../lib/product-approval-catalog";
 import { getEnquiryButtonSvg } from "../../lib/enquiry-button-svg";
 import { newProductCollections } from "../../lib/new-product-collections";
+import { whatsappPhone } from "../../lib/whatsapp";
 
 export const metadata: Metadata = {
   ...canonicalFor("/products"),
@@ -18,7 +19,6 @@ const ptrProducts = productApprovalCatalog.filter((product) =>
 
 export default function ProductsPage() {
   const buttonSvg = getEnquiryButtonSvg();
-  const whatsappPhone = "919180828252";
   return (
     <main className="products-page">
       <div className="products-page__inner">

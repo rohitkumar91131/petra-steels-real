@@ -1,10 +1,9 @@
 "use client";
 
 import { usePathname } from "next/navigation";
-import footerData from "../../data/footer.json";
+import { whatsappPhone } from "../../lib/whatsapp";
 
 export default function WhatsAppFloat() {
-  const phone = footerData.directContact.phone.replace(/\D/g, "");
   const pathname = usePathname();
   if (pathname === "/products") return null;
   const previewVersion = pathname.startsWith("/collections") ? "4" : pathname.startsWith("/products/") ? "3" : "2";
@@ -14,7 +13,7 @@ export default function WhatsAppFloat() {
   return (
     <a
       className="whatsapp-float"
-      href={`https://wa.me/${phone}?text=${encodeURIComponent(message)}`}
+      href={`https://wa.me/${whatsappPhone}?text=${encodeURIComponent(message)}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Petra Steel Door on WhatsApp"
