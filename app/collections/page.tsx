@@ -14,6 +14,11 @@ export default function CollectionsPage() {
   return (
     <main className="collection-index">
       <div className="collection-index__inner">
+        <nav className="collection-index__breadcrumbs" aria-label="Breadcrumb">
+          <Link href="/">Home</Link>
+          <span aria-hidden="true">/</span>
+          <span aria-current="page">Collections</span>
+        </nav>
         <header className="collection-index__intro">
           <h1>PTR Collections</h1>
           <p>Explore our new steel door designs in two collections.</p>
