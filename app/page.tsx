@@ -4,7 +4,7 @@ import HeroSlider from "./components/HeroSlider";
 import AboutSection from "./components/AboutSection";
 import BrandIntroduction from "./components/BrandIntroduction";
 import WhyChoose from "./components/WhyChoose";
-import OurCollections from "./components/OurCollections";
+import HomeProducts from "./components/HomeProducts";
 import Reviews from "./components/Reviews";
 
 export const metadata: Metadata = { ...canonicalFor("/") };
@@ -13,7 +13,7 @@ export default function Home() {
   return (
     <main className="home-page">
       <HeroSlider />
-      <OurCollections />
+      <HomeProducts />
       <AboutSection />
       <BrandIntroduction />
       <WhyChoose />
