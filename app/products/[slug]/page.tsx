@@ -33,9 +33,10 @@ export async function generateMetadata({
   if (!imported) return { title: "Product not found | Petra Steel Door" };
   const title = `${imported.name} | Petra Steel Door`;
   const description = imported.short_description || imported.meta_description || imported.description;
-  const isWhatsAppPreview = query.wa_preview === "2";
-  const url = new URL(`/products/${slug}${isWhatsAppPreview ? "?wa_preview=2" : ""}`, getSiteOrigin()).href;
-  const previewImage = isWhatsAppPreview ? "/og/whatsapp-products.jpg" : importedLocalImages[String(imported.id)]?.images[0] || "/og/whatsapp-products.jpg";
+  const isWhatsAppPreview = query.wa_preview === "2" || query.wa_preview === "3";
+  const previewQuery = isWhatsAppPreview ? `?wa_preview=${query.wa_preview}` : "";
+  const url = new URL(`/products/${slug}${previewQuery}`, getSiteOrigin()).href;
+  const previewImage = importedLocalImages[String(imported.id)]?.images[0] || "/og/whatsapp-products.jpg";
 
   return {
     ...canonicalFor(`/products/${slug}`),
@@ -46,7 +47,7 @@ export async function generateMetadata({
       url,
       title,
       description,
-      images: [{ url: new URL(previewImage, getSiteOrigin()).href, alt: isWhatsAppPreview ? "Four Petra Steel Door designs" : `${imported.name} steel door` }],
+      images: [{ url: new URL(previewImage, getSiteOrigin()).href, alt: `${imported.name} steel door` }],
     },
   };
 }
