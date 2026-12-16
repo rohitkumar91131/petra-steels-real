@@ -6,7 +6,7 @@ import footerData from "../../data/footer.json";
 export default function WhatsAppFloat() {
   const phone = footerData.directContact.phone.replace(/\D/g, "");
   const pathname = usePathname();
-  const previewVersion = pathname.startsWith("/products/") ? "3" : "2";
+  const previewVersion = pathname.startsWith("/collections") ? "4" : pathname.startsWith("/products/") ? "3" : "2";
   const pageUrl = `https://www.petrasteeldoors.com${pathname}?wa_preview=${previewVersion}`;
   const message = `Hi, I'm interested in this page: ${pageUrl}`;
 

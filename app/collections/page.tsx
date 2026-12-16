@@ -1,14 +1,31 @@
 import type { Metadata } from "next";
 import Image from "../../components/loading-image";
 import Link from "next/link";
-import { canonicalFor } from "../../lib/site-seo";
+import { canonicalFor, getSiteOrigin } from "../../lib/site-seo";
 import { newProductCollections, productsForNewCollection } from "../../lib/new-product-collections";
 
-export const metadata: Metadata = {
-  ...canonicalFor("/collections"),
-  title: "PTR Collections | Petra Steel Door",
-  description: "Browse Petra Steel Door's Premium Door and Luxury Steel Door collections.",
-};
+export async function generateMetadata({ searchParams }: { searchParams: Promise<{ wa_preview?: string }> }): Promise<Metadata> {
+  const query = await searchParams;
+  const isWhatsAppPreview = query.wa_preview === "4";
+  const previewQuery = isWhatsAppPreview ? "?wa_preview=4" : "";
+  const url = new URL(`/collections${previewQuery}`, getSiteOrigin()).href;
+  const images = newProductCollections.flatMap((collection) => {
+    const image = productsForNewCollection(collection.category)[0]?.localImages[0];
+    return image ? [{ url: new URL(image, getSiteOrigin()).href, alt: `${collection.name} steel doors` }] : [];
+  });
+  return {
+    ...canonicalFor("/collections"),
+    title: "PTR Collections | Petra Steel Door",
+    description: "Browse Petra Steel Door's Premium Door and Luxury Steel Door collections.",
+    openGraph: {
+      type: "website",
+      url,
+      title: "PTR Collections | Petra Steel Door",
+      description: "Browse Petra Steel Door's Premium Door and Luxury Steel Door collections.",
+      images,
+    },
+  };
+}
 
 export default function CollectionsPage() {
   return (

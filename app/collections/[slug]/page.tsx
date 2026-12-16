@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Image from "../../../components/loading-image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
-import { canonicalFor } from "../../../lib/site-seo";
+import { canonicalFor, getSiteOrigin } from "../../../lib/site-seo";
 import { findNewProductCollection, newProductCollections, productsForNewCollection } from "../../../lib/new-product-collections";
 import { ProductEnquiry } from "../../../components/product-enquiry";
 import { getEnquiryButtonSvg } from "../../../lib/enquiry-button-svg";
@@ -13,14 +13,26 @@ export function generateStaticParams() {
 
 export const dynamicParams = true;
 
-export async function generateMetadata({ params }: { params: Promise<{ slug: string }> }): Promise<Metadata> {
-  const { slug } = await params;
+export async function generateMetadata({ params, searchParams }: { params: Promise<{ slug: string }>; searchParams: Promise<{ wa_preview?: string }> }): Promise<Metadata> {
+  const [{ slug }, query] = await Promise.all([params, searchParams]);
   const collection = findNewProductCollection(slug);
   if (!collection) return { title: "Collection not found | Petra Steel Door" };
+  const isWhatsAppPreview = query.wa_preview === "4";
+  const previewQuery = isWhatsAppPreview ? "?wa_preview=4" : "";
+  const url = new URL(`/collections/${slug}${previewQuery}`, getSiteOrigin()).href;
+  const firstProduct = productsForNewCollection(collection.category)[0];
+  const image = firstProduct?.localImages[0] || "/og/whatsapp-products.jpg";
   return {
     ...canonicalFor(`/collections/${slug}`),
     title: `${collection.name} | Petra Steel Door`,
     description: collection.description,
+    openGraph: {
+      type: "website",
+      url,
+      title: collection.name,
+      description: collection.description,
+      images: [{ url: new URL(image, getSiteOrigin()).href, alt: `${collection.name} steel doors` }],
+    },
   };
 }
 
