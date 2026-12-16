@@ -1,4 +1,4 @@
-import { canonicalFor } from "../../../lib/site-seo";
+import { canonicalFor, getSiteOrigin } from "../../../lib/site-seo";
 import type { Metadata } from "next";
 import Image from "../../../components/loading-image";
 import Link from "next/link";
@@ -31,10 +31,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const product = findProduct(slug);
   if (!product) return { title: "Product not found | Petra Steel Door" };
 
+  const title = `${product.name} | ${product.collection_name} | Petra Steel Door`;
+  const description = product.description || product.meta_description;
+  const url = new URL(`/products/${slug}`, getSiteOrigin()).href;
+
   return {
     ...canonicalFor(`/products/${slug}`),
-    title: `${product.name} | ${product.collection_name} | Petra Steel Door`,
-    description: product.description || product.meta_description,
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      url,
+      title,
+      description,
+      images: [{ url: new URL(product.image, getSiteOrigin()).href, alt: `${product.name} steel door` }],
+    },
   };
 }
 

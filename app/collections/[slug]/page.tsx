@@ -1,4 +1,4 @@
-import { canonicalFor } from "../../../lib/site-seo";
+import { canonicalFor, getSiteOrigin } from "../../../lib/site-seo";
 import type { Metadata } from "next";
 import Image from "../../../components/loading-image";
 import Link from "next/link";
@@ -22,10 +22,21 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
   const collection = collectionsData.collections.find((item) => item.id === slug);
   if (!collection) return { title: "Collection not found | Petra Steel Door" };
 
+  const title = `${collection.name} | Petra Steel Door`;
+  const description = collection.description;
+  const url = new URL(`/collections/${slug}`, getSiteOrigin()).href;
+
   return {
     ...canonicalFor(`/collections/${slug}`),
-    title: `${collection.name} | Petra Steel Door`,
-    description: collection.description,
+    title,
+    description,
+    openGraph: {
+      type: "website",
+      url,
+      title,
+      description,
+      images: [{ url: new URL(collection.coverImage, getSiteOrigin()).href, alt: collection.coverAlt }],
+    },
   };
 }
 
