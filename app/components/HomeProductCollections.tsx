@@ -22,7 +22,7 @@ export default function HomeProductCollections() {
                   </span>
                   <span className="home-collections__copy">
                     <span><strong>{collection.name}</strong><small>{products.length} designs</small></span>
-                    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13m-6-6 6 6-6 6" /></svg>
+                    <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M5 12h13m-6-6 6 6-6 6" /></svg>
                   </span>
                 </Link>
               </li>

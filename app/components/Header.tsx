@@ -36,7 +36,7 @@ export default function Header() {
     const updateActiveLink = () => {
       const { pathname, hash } = window.location;
       const routePath = pathname.startsWith("/collections/")
-        ? "/products"
+        ? "/collections"
         : pathname.startsWith("/products/")
           ? "/products"
           : pathname.startsWith("/blog/")
