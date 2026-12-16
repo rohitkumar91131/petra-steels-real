@@ -86,8 +86,23 @@ function ImportedProductPage({ product }: { product: ImportedProduct }) {
             <h1 id="product-title">{product.name}</h1>
             {product.model && <p className="product-detail__model">Model: {product.model}</p>}
             {product.sku && product.sku !== product.model && <p className="product-detail__model">SKU: {product.sku}</p>}
-            {description && <p className="product-detail__description">{description}</p>}
             <ProductEnquiry product={{ id: String(product.id), name: product.name, image: images[0] || "" }} buttonSvg={buttonSvg} />
+
+            {(product.description || description) && (
+              <section className="product-detail__info" aria-labelledby="product-description-title">
+                <h2 id="product-description-title">Description</h2>
+                <p className="product-detail__description">{product.description || description}</p>
+              </section>
+            )}
+
+            {product.tags?.length > 0 && (
+              <section className="product-detail__info product-detail__features" aria-labelledby="product-features-title">
+                <h2 id="product-features-title">Features</h2>
+                <ul>
+                  {product.tags.map((tag) => <li key={tag}>{tag}</li>)}
+                </ul>
+              </section>
+            )}
 
             {specifications.length > 0 && (
               <section className="product-specifications" aria-labelledby="product-specifications-title">
@@ -104,12 +119,6 @@ function ImportedProductPage({ product }: { product: ImportedProduct }) {
           </div>
         </section>
 
-        {product.description && product.description !== description && (
-          <section className="product-detail__content" aria-label="Product description">
-            <p className="product-detail__description">{product.description}</p>
-          </section>
-        )}
-        {product.tags?.length > 0 && <p className="product-page__return">Features: {product.tags.join(" · ")}</p>}
       </div>
     </main>
   );
