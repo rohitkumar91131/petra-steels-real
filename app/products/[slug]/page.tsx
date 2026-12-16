@@ -1,12 +1,12 @@
 import { canonicalFor, getSiteOrigin } from "../../../lib/site-seo";
 import type { Metadata } from "next";
-import Image from "../../../components/loading-image";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import importedProductData from "../../../data/new-products.json";
 import importedProductImageManifest from "../../../data/imported-product-images.json";
 import { ProductEnquiry } from "../../../components/product-enquiry";
 import { getEnquiryButtonSvg } from "../../../lib/enquiry-button-svg";
+import ProductImageGallery from "../../../components/product-image-gallery";
 
 type ImportedProduct = (typeof importedProductData.products)[number];
 const importedLocalImages = importedProductImageManifest as Record<string, { images: string[] }>;
@@ -78,18 +78,7 @@ function ImportedProductPage({ product }: { product: ImportedProduct }) {
 
         <section className="product-detail" aria-labelledby="product-title">
           <div className="product-detail__visual">
-            <div className="product-detail__image-wrap">
-              {images[0] && <Image src={images[0]} alt={`${product.name} steel door`} fill priority sizes="(max-width: 760px) 100vw, 55vw" />}
-            </div>
-            {images.length > 1 && (
-              <div className="product-detail__thumbnails" aria-label="Product images">
-                {images.slice(0, 8).map((image, index) => (
-                  <div className="product-detail__thumbnail" key={`${image}-${index}`}>
-                    <Image src={image} alt={`${product.name}, view ${index + 1}`} fill sizes="88px" />
-                  </div>
-                ))}
-              </div>
-            )}
+            <ProductImageGallery images={images} productName={product.name} />
           </div>
 
           <div className="product-detail__content">
