@@ -176,100 +176,86 @@
     }
   },
   "whyChoose": {
-    "label": "Why choose steel doors over wooden doors",
+    "label": "Why choose Petra",
     "heading": [
       {
-        "text": "Why Choose Steel Doors "
+        "text": "Why Choose "
       },
       {
-        "text": "Over Wooden Doors?",
+        "text": "Petra",
         "accent": true
       }
     ],
     "items": [
       {
-        "id": "multi-point-locking",
-        "label": "Multi point Locking",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/multi-point-locking.png",
-        "width": 1312,
-        "height": 1199
+        "id": "design-options",
+        "label": "Thoughtful Design Options",
+        "image": "/petra-feature-icons/petra-design-options.png",
+        "width": 512,
+        "height": 512
       },
       {
-        "id": "eco-alternative",
-        "label": "Eco Alternative",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/eco-alternative.png",
-        "width": 1312,
-        "height": 1199
-      },
-      {
-        "id": "weather-proof",
-        "label": "Weather proof",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/weather-proof.png",
-        "width": 1312,
-        "height": 1199
-      },
-      {
-        "id": "secure",
-        "label": "Secure",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/secure.png",
-        "width": 1312,
-        "height": 1199
+        "id": "eco-friendly",
+        "label": "Eco Friendly",
+        "image": "/petra-feature-icons/petra-eco-friendly.png",
+        "width": 512,
+        "height": 512
       },
       {
         "id": "fire-resistant",
         "label": "Fire Resistant",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/fire-resistant.png",
-        "width": 1312,
-        "height": 1199
+        "image": "/petra-feature-icons/petra-fire-resistant.png",
+        "width": 512,
+        "height": 512
       },
       {
-        "id": "durable",
-        "label": "Durable",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/durable.png",
-        "width": 1312,
-        "height": 1199
+        "id": "galvanized-iron-doors",
+        "label": "Galvanized Iron Doors",
+        "image": "/petra-feature-icons/petra-galvanized-iron-doors.png",
+        "width": 512,
+        "height": 512
       },
       {
-        "id": "smart-lock",
-        "label": "Smart Lock",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/smart-lock.png",
-        "width": 1312,
-        "height": 1199
+        "id": "highly-secure",
+        "label": "Highly Secure",
+        "image": "/petra-feature-icons/petra-highly-secure.png",
+        "width": 512,
+        "height": 512
       },
       {
-        "id": "uv-protected",
-        "label": "UV Protected",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/uv-protected.png",
-        "width": 1312,
-        "height": 1199
+        "id": "low-maintenance",
+        "label": "Low Maintenance",
+        "image": "/petra-feature-icons/petra-low-maintenance.png",
+        "width": 512,
+        "height": 512
+      },
+      {
+        "id": "noise-reduction",
+        "label": "Noise Reduction",
+        "image": "/petra-feature-icons/petra-noise-reduction.png",
+        "width": 512,
+        "height": 512
       },
       {
         "id": "termite-proof",
         "label": "Termite Proof",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/termite-proof.png",
-        "width": 1312,
-        "height": 1199
+        "image": "/petra-feature-icons/petra-termite-proof.png",
+        "width": 512,
+        "height": 512
       },
       {
-        "id": "anti-corrosive",
-        "label": "Anti Corrosive",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/anti-corrosive.png",
-        "width": 1312,
-        "height": 1199
+        "id": "ultra-durable",
+        "label": "Ultra Durable",
+        "image": "/petra-feature-icons/petra-ultra-durable.png",
+        "width": 512,
+        "height": 512
       },
       {
-        "id": "non-duplicable-keys",
-        "label": "Non Duplicable keys",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/non-duplicable-keys.png",
-        "width": 1312,
-        "height": 1199
-      },
-      {
-        "id": "honeycomb-panel",
-        "label": "Door Panel with Honeycomb material",
-        "image": "/why%20choose%20steel%20doors%20over%20wooden%20doors%20icons/honeycomb-material.png",
-        "width": 1312,
-        "height": 1199
+        "id": "weather-resistance",
+        "label": "Weather Resistant",
+        "image": "/petra-feature-icons/petra-weather-resistance.png",
+        "width": 512,
+        "height": 512
       }
     ]
   },
