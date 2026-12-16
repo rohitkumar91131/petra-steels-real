@@ -4,6 +4,7 @@ import HeroSlider from "./components/HeroSlider";
 import AboutSection from "./components/AboutSection";
 import BrandIntroduction from "./components/BrandIntroduction";
 import WhyChoose from "./components/WhyChoose";
+import Testimonials from "./components/Testimonials";
 import HomeProducts from "./components/HomeProducts";
 import Reviews from "./components/Reviews";
 import HomeProductCollections from "./components/HomeProductCollections";
@@ -19,6 +20,7 @@ export default function Home() {
       <AboutSection />
       <BrandIntroduction />
       <WhyChoose />
+      <Testimonials />
       <Reviews />
     </main>
   );
