@@ -6,6 +6,7 @@ import BrandIntroduction from "./components/BrandIntroduction";
 import WhyChoose from "./components/WhyChoose";
 import HomeProducts from "./components/HomeProducts";
 import Reviews from "./components/Reviews";
+import HomeProductCollections from "./components/HomeProductCollections";
 
 export const metadata: Metadata = { ...canonicalFor("/") };
 
@@ -13,6 +14,7 @@ export default function Home() {
   return (
     <main className="home-page">
       <HeroSlider />
+      <HomeProductCollections />
       <HomeProducts />
       <AboutSection />
       <BrandIntroduction />

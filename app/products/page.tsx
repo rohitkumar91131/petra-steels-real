@@ -4,6 +4,7 @@ import Image from "../../components/loading-image";
 import { ProductEnquiry } from "../../components/product-enquiry";
 import { productApprovalCatalog } from "../../lib/product-approval-catalog";
 import { getEnquiryButtonSvg } from "../../lib/enquiry-button-svg";
+import { newProductCollections } from "../../lib/new-product-collections";
 
 export const metadata: Metadata = {
   ...canonicalFor("/products"),
@@ -25,9 +26,16 @@ export default function ProductsPage() {
           <h1>Our PTR Products</h1>
           <p>Explore our new PTR steel door designs.</p>
         </header>
-        <section className="products-section" aria-label="PTR steel door products">
+        {newProductCollections.map((collection) => {
+          const products = ptrProducts.filter((product) => product.category === collection.category);
+          return (
+          <section className="products-section" id={collection.slug} key={collection.slug} aria-labelledby={`collection-${collection.slug}`}>
+          <header className="products-section__heading">
+            <div><h2 id={`collection-${collection.slug}`}>{collection.name}</h2><p>{products.length} PTR steel door designs</p></div>
+            <a href={`/collections/${collection.slug}`}>View collection</a>
+          </header>
           <ul className="products-grid">
-            {ptrProducts.map((product) => (
+            {products.map((product) => (
               <li className="products-card" key={product.productKey}>
                 <a href={product.productUrl} aria-label={`View ${product.name}`}>
                   <span className="products-card__image-wrap">
@@ -45,7 +53,9 @@ export default function ProductsPage() {
               </li>
             ))}
           </ul>
-        </section>
+          </section>
+          );
+        })}
       </div>
     </main>
   );
