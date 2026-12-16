@@ -39,15 +39,14 @@ export function getReadingTime(blog: Blog) {
 }
 
 const allowedTags = new Set([
-  "p", "h2", "h3", "h4", "br", "strong", "b", "em", "i", "ul", "ol", "li",
-  "blockquote", "figure", "figcaption", "table", "thead", "tbody", "tr", "td", "th", "span", "a",
+  "p", "h1", "h2", "h3", "h4", "h5", "h6", "br", "strong", "b", "em", "i", "ul", "ol", "li",
+  "blockquote", "figure", "figcaption", "table", "thead", "tbody", "tr", "td", "th", "span", "a", "img",
 ]);
 
 export function sanitizeBlogHtml(html: string) {
   return html
     .replace(/<!--[^]*?-->/g, "")
     .replace(/<(script|style|iframe|object|embed|svg|math|form|video|audio)\b[^>]*>[^]*?<\/\1\s*>/gi, "")
-    .replace(/<img\b[^>]*\/?\s*>/gi, "")
     .replace(/<a\b([^>]*)>([^]*?)<\/a\s*>/gi, (_anchor, attributes, body) => {
       const href = attributes.match(/\bhref=["'](\/[^"']*)["']/i)?.[1];
       return href && /^\/(?:[a-z0-9/_-]*)(?:#[a-z0-9_-]+)?$/i.test(href) ? `<a href="${href}">${body}</a>` : body;
@@ -62,6 +61,12 @@ export function sanitizeBlogHtml(html: string) {
         if (closing) return "</a>";
         const href = tag.match(/\bhref=["'](\/[^"']*)["']/i)?.[1];
         return href && /^\/(?:[a-z0-9/_-]*)(?:#[a-z0-9_-]+)?$/i.test(href) ? `<a href="${href}">` : "";
+      }
+      if (normalizedName === "img") {
+        const src = tag.match(/\bsrc=["'](\/[^"']*)["']/i)?.[1];
+        if (!src || !/^\/blogs\/[a-z0-9/_-]+\.(?:png|jpe?g|webp|gif)$/i.test(src)) return "";
+        const alt = (tag.match(/\balt=["']([^"']*)["']/i)?.[1] || "").replace(/"/g, "&quot;");
+        return `<img src="${src}" alt="${alt}" loading="lazy">`;
       }
       return `<${closing ? "/" : ""}${normalizedName}>`;
     });
