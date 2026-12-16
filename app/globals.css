@@ -246,7 +246,7 @@ a:focus-visible, button:focus-visible { outline: 3px solid var(--color-primary);
 .contact-details--footer .contact-details__icon { display: none; }
 .contact-details--footer .contact-details__item > span:not(.contact-details__icon) { font-size: 10px; letter-spacing: .08em; }
 .contact-details--footer .contact-details__item a, .contact-details--footer .contact-details__item address { font-size: 13px; line-height: 1.45; }
-.contact-details--footer .contact-details__item:nth-child(7) { grid-column: 1 / -1; }
+.contact-details--footer .contact-details__item:nth-child(6) { grid-column: 1 / -1; }
 .contact-details--page { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
 .contact-details--page .contact-details__item { min-height: 126px; align-content: start; gap: 6px; padding: 18px; background: var(--color-surface); border: 1px solid var(--color-border); border-radius: 5px; }
 .contact-details__icon { display: grid; width: 34px; height: 34px; place-items: center; margin-bottom: 3px; color: var(--color-accent-strong); background: color-mix(in srgb, var(--color-accent) 12%, var(--color-surface)); border-radius: 50%; }
