@@ -29,6 +29,10 @@
       {
         "label": "Collections",
         "href": "/collections"
+      },
+      {
+        "label": "Guides",
+        "href": "/blog"
       }
     ]
   },
