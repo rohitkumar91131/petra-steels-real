@@ -7,7 +7,7 @@ import Image from "../../components/loading-image";
 import content from "../../data/lib.json";
 
 const { header } = content;
-type SearchResult = { kind: "product" | "collection"; name: string; detail: string; context: string; href: string; image: string };
+type SearchResult = { kind: "product"; name: string; detail: string; context: string; href: string; image: string };
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
@@ -36,7 +36,7 @@ export default function Header() {
     const updateActiveLink = () => {
       const { pathname, hash } = window.location;
       const routePath = pathname.startsWith("/collections/")
-        ? "/collections"
+        ? "/products"
         : pathname.startsWith("/products/")
           ? "/products"
           : pathname.startsWith("/blog/")
@@ -209,20 +209,20 @@ export default function Header() {
             <input id="site-search" type="search" value={searchQuery} onChange={(event) => setSearchQuery(event.target.value)} placeholder={header.searchPlaceholder} autoFocus autoComplete="off" />
             <div className="search-modal__results" aria-live="polite">
               {searchQuery.trim().length < 2 ? (
-                <p className="search-modal__message">Search products and collections by name, model, or feature.</p>
+                <p className="search-modal__message">Search products by name, model, or feature.</p>
               ) : isSearchLoading ? (
                 <p className="search-modal__message">Searching products…</p>
               ) : searchFailed ? (
                 <p className="search-modal__message">Search is unavailable right now. Please try again.</p>
               ) : searchResults.length === 0 ? (
-                <p className="search-modal__message">No matching products or collections. Try another keyword.</p>
+                <p className="search-modal__message">No matching products. Try another keyword.</p>
               ) : (
                 <ul>
                   {searchResults.map((result) => (
                     <li key={`${result.kind}-${result.href}`}>
                       <a className="search-modal__result" href={result.href} onClick={closeSearch}>
                         <span className="search-modal__thumb"><Image src={result.image} alt="" width={42} height={56} /></span>
-                        <span className="search-modal__result-copy"><strong>{result.name}</strong><span>{result.kind === "collection" ? "Collection" : result.detail}</span><small>{result.context}</small></span>
+                        <span className="search-modal__result-copy"><strong>{result.name}</strong><span>{result.detail}</span><small>{result.context}</small></span>
                         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h13M13 6l6 6-6 6" /></svg>
                       </a>
                     </li>

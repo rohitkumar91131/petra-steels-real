@@ -6,7 +6,7 @@
     "closeMenuLabel": "Close navigation",
     "searchLabel": "Search",
     "closeSearchLabel": "Close search",
-    "searchPlaceholder": "Search products or collections",
+    "searchPlaceholder": "Search products",
     "contactLabel": "Contact us",
     "contactHref": "/contact",
     "navigation": [
@@ -25,10 +25,6 @@
       {
         "label": "Products",
         "href": "/products"
-      },
-      {
-        "label": "Collections",
-        "href": "/collections"
       },
       {
         "label": "Blog",

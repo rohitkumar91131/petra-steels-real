@@ -1,10 +1,9 @@
-import productData from "../data/product.json";
-import collectionData from "../data/collection.json";
+import importedProductData from "../data/new-products.json";
 import blogData from "../data/blogs.json";
 import { getSitemapEntries } from "./sitemap-paths.mjs";
 
 export const sitemapEntries = getSitemapEntries({
-  products: productData.products,
-  collections: collectionData.collections,
+  products: importedProductData.products.filter((product) => /\bPTR\b/i.test(`${product.name} ${product.model} ${product.sku}`)),
+  collections: [],
   blogs: blogData.blogs,
 });

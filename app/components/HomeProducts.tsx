@@ -4,14 +4,14 @@ import { productApprovalCatalog } from "../../lib/product-approval-catalog";
 import { getEnquiryButtonSvg } from "../../lib/enquiry-button-svg";
 
 const ptrProducts = productApprovalCatalog.filter((product) =>
-  /\bPTR\b/i.test(`${product.name} ${product.model} ${product.sku}`),
+  product.source === "New product import" && /\bPTR\b/i.test(`${product.name} ${product.model} ${product.sku}`),
 );
 
 export default function HomeProducts() {
   const buttonSvg = getEnquiryButtonSvg();
 
   return (
-    <section className="products-page" id="products" aria-labelledby="home-products-title">
+    <section className="products-page home-products" id="products" aria-labelledby="home-products-title">
       <div className="products-page__inner">
         <header className="products-section__heading">
           <div>
@@ -21,8 +21,8 @@ export default function HomeProducts() {
           <span>{ptrProducts.length} Designs</span>
         </header>
 
-        <ul className="products-grid" aria-label="PTR steel door products">
-          {ptrProducts.map((product) => (
+        <ul className="products-grid home-products__grid" aria-label="PTR steel door products">
+          {ptrProducts.slice(0, 8).map((product) => (
             <li className="products-card" key={product.productKey}>
               <a className="products-card__link" href={product.productUrl || "#products"} aria-label={`View ${product.name}`}>
                 <span className="products-card__image-wrap">
@@ -51,6 +51,10 @@ export default function HomeProducts() {
             </li>
           ))}
         </ul>
+        <a className="home-products__view-all" href="/products">
+          View all products
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14m-6-6 6 6-6 6" /></svg>
+        </a>
       </div>
     </section>
   );

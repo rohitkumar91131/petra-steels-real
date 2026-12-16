@@ -1,6 +1,8 @@
 import { NextRequest, NextResponse } from "next/server";
-import collectionData from "../../../data/collection.json";
-import productData from "../../../data/product.json";
+import importedProductData from "../../../data/new-products.json";
+import importedProductImageManifest from "../../../data/imported-product-images.json";
+
+const importedLocalImages = importedProductImageManifest as Record<string, { images: string[] }>;
 
 function normalize(value: string) {
   return value.toLocaleLowerCase("en-IN").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -25,37 +27,23 @@ export function GET(request: NextRequest) {
   if (!query) return NextResponse.json({ results: [] });
   const terms = query.split(/\s+/).filter(Boolean);
 
-  const products = productData.products.flatMap((product) => {
-    const specifications = Object.entries(product.specifications).flat();
-    const searchableText = [product.name, product.model, product.collection_name, product.description, ...specifications].join(" ");
+  const products = importedProductData.products.flatMap((product) => {
+    if (!/\bPTR\b/i.test(`${product.name} ${product.model} ${product.sku}`)) return [];
+    const specifications = Object.entries(product.specifications || {}).flat();
+    const searchableText = [product.name, product.model, product.category, product.description, ...specifications].join(" ");
     const score = scoreResult(product.name, searchableText, query, terms);
     return score ? [{
       kind: "product" as const,
       name: product.name,
-      detail: product.collection_name,
-      context: product.model,
-      image: product.image,
+      detail: product.category || product.categories?.[0] || "PTR Steel Door",
+      context: product.model || product.sku,
+      image: importedLocalImages[String(product.id)]?.images[0] || "",
       href: `/products/${product.slug}`,
       score,
     }] : [];
   });
 
-  const collections = collectionData.collections.flatMap((collection) => {
-    const bulletText = collection.bulletPoints.flatMap((point) => [point.title, point.description]);
-    const searchableText = [collection.name, collection.shortName, collection.tagline, collection.description, ...bulletText].join(" ");
-    const score = scoreResult(collection.name, searchableText, query, terms);
-    return score ? [{
-      kind: "collection" as const,
-      name: collection.name,
-      detail: "Collection",
-      context: collection.tagline,
-      image: collection.coverImage,
-      href: `/collections/${collection.id}`,
-      score,
-    }] : [];
-  });
-
-  const results = [...products, ...collections]
+  const results = products
     .sort((left, right) => right.score - left.score || left.name.localeCompare(right.name))
     .slice(0, 12)
     .map(({ score: _score, ...result }) => result);
