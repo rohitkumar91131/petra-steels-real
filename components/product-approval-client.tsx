@@ -159,6 +159,15 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
     });
   }, [approvals, filter, products, search]);
 
+  const categoryGroups = useMemo(() => {
+    const groups = new Map<string, ProductApprovalProduct[]>();
+    visibleProducts.forEach((product) => {
+      const category = product.category || "Uncategorized";
+      groups.set(category, [...(groups.get(category) || []), product]);
+    });
+    return Array.from(groups.entries()).sort(([a], [b]) => a.localeCompare(b));
+  }, [visibleProducts]);
+
   if (authRequired && !loading) {
     return (
       <section className="product-approval-auth">
@@ -210,8 +219,14 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
       {loading ? <p className="product-approval__empty">Loading products and approval statuses…</p> : null}
       {!loading && visibleProducts.length === 0 ? <p className="product-approval__empty">No products match this search.</p> : null}
 
-      <div className="product-approval__grid">
-        {visibleProducts.map((product) => {
+      {categoryGroups.map(([category, categoryProducts]) => (
+        <section className="product-approval__category-group" key={category} aria-labelledby={`category-${category.replace(/[^A-Za-z0-9_-]/g, "-")}`}>
+          <header className="product-approval__category-heading">
+            <h2 id={`category-${category.replace(/[^A-Za-z0-9_-]/g, "-")}`}>{category}</h2>
+            <span>{categoryProducts.length} {categoryProducts.length === 1 ? "product" : "products"}</span>
+          </header>
+          <div className="product-approval__grid">
+        {categoryProducts.map((product) => {
           const status = approvals[product.productKey]?.status || "pending";
           const image = product.images[0];
           return (
@@ -296,7 +311,9 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
             </article>
           );
         })}
-      </div>
+          </div>
+        </section>
+      ))}
 
       {gallery && (
         <div className="approval-gallery" role="dialog" aria-modal="true" aria-label={`${gallery.product.name} images`}>

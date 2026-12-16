@@ -26,6 +26,10 @@
 .product-approval__error { margin: 16px 0 0; color: #9b2c20; font: 500 14px/1.5 'DM Sans', sans-serif; }
 .product-approval__empty { padding: 28px 0; color: var(--color-text-muted); font: 500 15px/1.5 'DM Sans', sans-serif; }
 .product-approval__grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; margin-top: 20px; }
+.product-approval__category-group + .product-approval__category-group { margin-top: 34px; }
+.product-approval__category-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; padding-bottom: 10px; border-bottom: 1px solid var(--color-border); }
+.product-approval__category-heading h2 { margin: 0; color: var(--color-text); font: 600 23px/1.3 Manrope, sans-serif; }
+.product-approval__category-heading span { color: var(--color-text-muted); font: 500 13px/1.4 'DM Sans', sans-serif; }
 .approval-card { min-width: 0; overflow: hidden; border: 1px solid var(--color-border); background: var(--color-surface); box-shadow: 0 2px 10px rgba(0,0,0,.035); }
 .approval-card--removed { opacity: .76; }
 .approval-card__image-area { background: #f4f2ee; }
