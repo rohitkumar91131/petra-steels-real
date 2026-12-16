@@ -1,12 +1,18 @@
+"use client";
+
+import { usePathname } from "next/navigation";
 import footerData from "../../data/footer.json";
 
 export default function WhatsAppFloat() {
   const phone = footerData.directContact.phone.replace(/\D/g, "");
+  const pathname = usePathname();
+  const pageUrl = `https://www.petrasteeldoors.com${pathname}`;
+  const message = `Hi, I'm interested in this page: ${pageUrl}`;
 
   return (
     <a
       className="whatsapp-float"
-      href={`https://wa.me/${phone}`}
+      href={`https://wa.me/${phone}?text=${encodeURIComponent(message)}`}
       target="_blank"
       rel="noopener noreferrer"
       aria-label="Chat with Petra Steel Door on WhatsApp"
