@@ -23,7 +23,7 @@ function CloseIcon() {
 }
 
 export default function Testimonials() {
-  const { label, heading, closeLabel, playLabel, videos } = content.testimonials;
+  const { eyebrow, heading, description, closeLabel, playLabel, videos } = content.testimonials;
   const [activeVideo, setActiveVideo] = useState<Testimonial | null>(null);
 
   useEffect(() => {
@@ -40,9 +40,17 @@ export default function Testimonials() {
   }, [activeVideo]);
 
   return (
-    <section className="testimonials" aria-label={label}>
+    <section className="testimonials" aria-labelledby="testimonials-heading">
       <div className="testimonials__inner">
-        <h2 className="testimonials__heading">{heading}</h2>
+        <header className="testimonials__header">
+          <div className="testimonials__heading-copy">
+            <p className="testimonials__eyebrow">{eyebrow}</p>
+            <h2 className="testimonials__heading" id="testimonials-heading">
+              {heading.map((line) => <span key={line}>{line}</span>)}
+            </h2>
+          </div>
+          <p className="testimonials__description">{description}</p>
+        </header>
         <ul className="testimonials__grid">
           {videos.map((video) => (
             <li className="testimonials__card" key={video.id}>
@@ -58,11 +66,11 @@ export default function Testimonials() {
                   alt={video.thumbnailAlt}
                   width={224}
                   height={286}
-                  sizes="(max-width: 620px) 76vw, (max-width: 980px) 42vw, 27vw"
+                  sizes="(max-width: 600px) 100vw, 50vw"
                 />
-                <span className="testimonials__play"><PlayIcon /></span>
+                <span className="testimonials__play" aria-hidden="true"><PlayIcon /></span>
               </button>
-              <h3 className="testimonials__title">{video.title}</h3>
+              <h3 className="testimonials__title">{video.tagline}</h3>
             </li>
           ))}
         </ul>

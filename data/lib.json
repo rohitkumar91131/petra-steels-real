@@ -297,80 +297,47 @@
     ]
   },
   "testimonials": {
-    "label": "Customer testimonials",
-    "heading": "Testimonials",
+    "label": "Voices of Petra customer stories",
+    "eyebrow": "VOICES OF PETRA",
+    "heading": [
+      "Trust is earned.",
+      "Stories prove it."
+    ],
+    "description": "Meet the homeowners who made Petra part of their everyday lives.",
     "closeLabel": "Close video",
-    "playLabel": "Play customer testimonial",
+    "playLabel": "Play Petra customer story",
     "videos": [
       {
-        "id": "happy-customer",
-        "title": "Another happy customer",
-        "videoId": "77gE0TsnoIA",
-        "thumbnail": "/testimonials/customer-story-1.jpg",
-        "thumbnailAlt": "A customer beside a Petra Steel Door entrance door"
-      },
-      {
-        "id": "karnataka-home",
-        "title": "A happy home in Karnataka",
-        "videoId": "FUfBv3AHtEM",
-        "thumbnail": "/testimonials/customer-story-2.jpg",
-        "thumbnailAlt": "A homeowner standing in front of a decorative steel door"
-      },
-      {
-        "id": "homeowner-story",
-        "title": "A homeowner's story",
-        "videoId": "geEbWmF7ezA",
-        "thumbnail": "/testimonials/customer-story-3.jpg",
-        "thumbnailAlt": "A homeowner showing the entrance to their home"
-      },
-      {
-        "id": "youtube-Y0UCad0jJKI",
+        "id": "petra-security-story",
         "title": "Some doors will NEVER open without the owner’s permission!",
+        "tagline": "Security without compromise",
         "videoId": "Y0UCad0jJKI",
-        "thumbnail": "/testimonials/Y0UCad0jJKI.jpg",
-        "thumbnailAlt": "Thumbnail for Some doors will NEVER open without the owner’s permission!"
+        "thumbnail": "/testimonials/ffmpeg-petra-security-frame.jpg",
+        "thumbnailAlt": "Frame from a Petra video showing its secure steel door system"
       },
       {
-        "id": "youtube-xu_yefr4b4s",
+        "id": "petra-homeowner-story",
         "title": "Discover why homeowners trust Petra’s steel door",
+        "tagline": "A safer place to call home",
         "videoId": "xu_yefr4b4s",
-        "thumbnail": "/testimonials/xu_yefr4b4s.jpg",
-        "thumbnailAlt": "Thumbnail for Discover why homeowners trust Petra’s steel door"
+        "thumbnail": "/testimonials/ffmpeg-petra-homeowner-frame.jpg",
+        "thumbnailAlt": "Frame from a Petra homeowner story filmed in a living room"
       },
       {
-        "id": "youtube-dAHuTwaqENU",
-        "title": "Proud to Bring You – India’s Most Trusted Steel Doors: Petra Premium!",
-        "videoId": "dAHuTwaqENU",
-        "thumbnail": "/testimonials/dAHuTwaqENU.jpg",
-        "thumbnailAlt": "Thumbnail for Proud to Bring You – India’s Most Trusted Steel Doors: Petra Premium!"
-      },
-      {
-        "id": "youtube-_2UXnLPkp2A",
-        "title": "Discover why builders & homeowners trust Petra’s steel door for:",
-        "videoId": "_2UXnLPkp2A",
-        "thumbnail": "/testimonials/_2UXnLPkp2A.jpg",
-        "thumbnailAlt": "Thumbnail for Discover why builders & homeowners trust Petra’s steel door for:"
-      },
-      {
-        "id": "youtube-OXNB-mL9nwM",
+        "id": "petra-real-home",
         "title": "Real Home, Real Security – Why Families Love Petra Steel Doors! #steeldoorspecialist",
+        "tagline": "The confidence of steel",
         "videoId": "OXNB-mL9nwM",
-        "thumbnail": "/testimonials/OXNB-mL9nwM.jpg",
-        "thumbnailAlt": "Thumbnail for Real Home, Real Security – Why Families Love Petra Steel Doors! #steeldoorspecialist"
-      },
-      {
-        "id": "youtube-PigkDUa9X_o",
-        "title": "സുരക്ഷയുടെ കാര്യത്തിൽ എപ്പോഴും മുന്നിൽ | പെട്ര സ്റ്റീൽ ഡോർ",
-        "videoId": "PigkDUa9X_o",
-        "thumbnail": "/testimonials/PigkDUa9X_o.jpg",
-        "thumbnailAlt": "Thumbnail for സുരക്ഷയുടെ കാര്യത്തിൽ എപ്പോഴും മുന്നിൽ | പെട്ര സ്റ്റീൽ ഡോർ"
+        "thumbnail": "/testimonials/ffmpeg-petra-real-home-frame.jpg",
+        "thumbnailAlt": "Frame from a Petra family video at their home entrance"
       },
       {
         "id": "youtube-5j8xSeBz7xk",
         "title": "Another Happy Homeowner. #PetraPremiumSteeldoors",
+        "tagline": "Making homes feel complete",
         "videoId": "5j8xSeBz7xk",
-        "thumbnail": "/testimonials/5j8xSeBz7xk.jpg",
-        "thumbnailAlt": "Thumbnail for Another Happy Homeowner. #PetraPremiumSteeldoors"
+        "thumbnail": "/testimonials/ffmpeg-petra-welcome-frame.jpg",
+        "thumbnailAlt": "Frame from a Petra homeowner video beside a decorated steel entrance door"
       }
     ]
   }
