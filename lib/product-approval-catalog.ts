@@ -63,7 +63,7 @@ const importedProducts: ProductApprovalProduct[] = scrapedCatalog.products.map((
     model: product.model || "",
     sku: product.sku || "",
     category: (product.categories || [product.category]).filter(Boolean).join(", "),
-    productUrl: product.product_url || product.url || "",
+    productUrl: product.product_url || "",
     images,
     imageCount: product.total_images || images.length,
     details: [
