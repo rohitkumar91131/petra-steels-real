@@ -78,6 +78,11 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
   }, [gallery]);
 
   async function updateStatus(product: ProductApprovalProduct, status: Status) {
+    const previousApproval = approvals[product.productKey];
+    setApprovals((current) => ({
+      ...current,
+      [product.productKey]: { ...current[product.productKey], status },
+    }));
     setSaving(product.productKey);
     setError("");
     try {
@@ -97,6 +102,12 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
         [product.productKey]: { ...current[product.productKey], ...data.approval },
       }));
     } catch (saveError) {
+      setApprovals((current) => {
+        if (previousApproval) return { ...current, [product.productKey]: previousApproval };
+        const next = { ...current };
+        delete next[product.productKey];
+        return next;
+      });
       setError(saveError instanceof Error ? saveError.message : "The status could not be saved.");
     } finally {
       setSaving(null);
@@ -118,7 +129,7 @@ export function ProductApprovalClient({ products }: { products: ProductApprovalP
         throw new Error("Your admin session has expired. Sign in again to continue.");
       }
       if (!response.ok) throw new Error(response.status === 503 ? "Database is unavailable. Notes were not saved." : "Notes could not be saved.");
-      const data = await response.json() as { approval: { status: Status; notes: string; updatedAt: string } };
+      const data = await response.json() as { approval: { notes: string; updatedAt: string } };
       setApprovals((current) => ({
         ...current,
         [product.productKey]: { ...current[product.productKey], ...data.approval },

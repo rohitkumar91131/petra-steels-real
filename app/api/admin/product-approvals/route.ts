@@ -75,14 +75,12 @@ export async function PATCH(request: NextRequest) {
     const updatedAt = new Date();
     const client = await getMongoClient();
     const collection = client.db(getDatabaseName()).collection<ProductApprovalDocument>(collectionName);
-    const existing = await collection.findOne({ _id: productKey }, { projection: { status: 1 } });
-    const status = existing?.status || "pending";
     await collection.updateOne(
       { _id: productKey },
-      { $set: { notes, productName: product.name, source: product.source, updatedAt }, $setOnInsert: { status } },
+      { $set: { notes, productName: product.name, source: product.source, updatedAt }, $setOnInsert: { status: "pending" } },
       { upsert: true },
     );
-    return NextResponse.json({ approval: { productKey, notes, status, updatedAt } }, { headers: privateHeaders });
+    return NextResponse.json({ approval: { productKey, notes, updatedAt } }, { headers: privateHeaders });
   } catch {
     return NextResponse.json({ errorCode: "storage_unavailable" }, { status: 503, headers: privateHeaders });
   }
