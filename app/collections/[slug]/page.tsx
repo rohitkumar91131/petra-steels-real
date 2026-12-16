@@ -35,7 +35,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url,
       title,
       description,
-      images: [{ url: new URL(collection.coverImage, getSiteOrigin()).href, alt: collection.coverAlt }],
+      images: [{ url: new URL(`/og/collections/${slug}.jpg`, getSiteOrigin()).href, alt: collection.coverAlt }],
     },
   };
 }

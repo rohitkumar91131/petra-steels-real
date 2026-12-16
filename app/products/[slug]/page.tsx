@@ -44,7 +44,7 @@ export async function generateMetadata({ params }: { params: Promise<{ slug: str
       url,
       title,
       description,
-      images: [{ url: new URL(product.image, getSiteOrigin()).href, alt: `${product.name} steel door` }],
+      images: [{ url: new URL(`/og/products/${slug}.jpg`, getSiteOrigin()).href, alt: `${product.name} steel door` }],
     },
   };
 }
