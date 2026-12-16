@@ -25,8 +25,7 @@ export default function AboutSection() {
 
       <div className="home-about__who">
         <picture className="home-about__materials">
-          <source media="(max-width: 767px)" srcSet="/petra%20story%20/who%20we%20are/mobile.png" width={1939} height={811} />
-          <Image src="/petra%20story%20/who%20we%20are/desktop.png" alt="Petra wood-finish steel door shown in layers with its steel frame and locking system" width={1254} height={1254} sizes="(max-width: 767px) 100vw, 30vw" />
+          <Image src="/petra%20story%20/who%20we%20are/mobile.png" alt="Petra wood-finish steel door shown in layers with its steel frame and locking system" width={1939} height={811} sizes="(max-width: 767px) 100vw, 30vw" />
         </picture>
         <div className="home-about__who-copy">
           <p className="home-about__eyebrow">Who we are</p>
