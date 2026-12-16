@@ -325,6 +325,7 @@ export function AdminDashboard({ copy }: { copy: AdminCopy }) {
           <p className="admin-kicker">{copy.title}</p>
           <h1 id="admin-dashboard-heading">{copy.dashboardHeading}</h1>
         </div>
+        <a className="admin-product-approval-link" href="/product-approval">Product approvals</a>
         <button className="admin-logout" type="button" onClick={handleLogout}>{copy.logoutButton}</button>
       </div>
       {error && <p className="admin-error" role="alert">{error}</p>}

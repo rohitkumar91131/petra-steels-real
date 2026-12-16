@@ -87,6 +87,12 @@
   flex: 0 0 auto; min-height: 36px; padding: 6px 8px; border: 0; background: transparent;
   color: var(--color-text-muted); font: 500 13px/1.4 'DM Sans', sans-serif; cursor: pointer;
 }
+.admin-product-approval-link {
+  flex: 0 0 auto; padding: 8px 12px; border: 1px solid var(--color-border); border-radius: 3px;
+  color: var(--color-accent-strong); background: var(--color-surface); font: 600 13px/1.4 'DM Sans', sans-serif;
+  text-decoration: none;
+}
+.admin-product-approval-link:hover { color: var(--color-on-accent); background: var(--color-accent-strong); }
 .admin-logout:hover { color: var(--color-accent-strong); text-decoration: underline; text-underline-offset: 3px; }
 .admin-table-wrap { margin-top: 24px; overflow-x: auto; border: 1px solid var(--color-border); background: var(--color-surface); }
 .admin-table { width: 100%; border-collapse: collapse; text-align: left; font: 400 14px/1.5 'DM Sans', sans-serif; }
