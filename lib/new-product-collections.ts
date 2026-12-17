@@ -1,5 +1,5 @@
 import productData from "../data/new-products.json";
-import imageManifest from "../data/imported-product-images.json";
+import { getImportedProductImages } from "./imported-product-images";
 
 export const newProductCollections = [
   {
@@ -16,8 +16,6 @@ export const newProductCollections = [
   },
 ] as const;
 
-const localImages = imageManifest as Record<string, { images: string[] }>;
-
 export function findNewProductCollection(slug: string) {
   return newProductCollections.find((collection) => collection.slug === slug);
 }
@@ -27,7 +25,7 @@ export function productsForNewCollection(category: string) {
     .filter((product) => (product.category || product.categories?.[0]) === category)
     .map((product) => ({
       ...product,
-      localImages: localImages[String(product.id)]?.images || [],
+      localImages: getImportedProductImages(product.id),
       productUrl: `/products/${product.slug}`,
     }));
 }

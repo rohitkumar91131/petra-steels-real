@@ -1,6 +1,6 @@
 import currentCatalog from "../data/product.json";
 import scrapedCatalog from "../data/new-products.json";
-import importedImageManifest from "../data/imported-product-images.json";
+import { getImportedProductImages } from "./imported-product-images";
 
 export type ProductApprovalDetail = { label: string; value: string };
 
@@ -18,8 +18,6 @@ export type ProductApprovalProduct = {
 };
 
 const publicOrigin = "https://www.petrasteeldoors.com";
-const localImportedImages = importedImageManifest as Record<string, { images: string[] }>;
-
 function absoluteImageUrl(value: string): string {
   if (/^https?:\/\//i.test(value)) return value;
   return new URL(value.startsWith("/") ? value : `/${value}`, publicOrigin).href;
@@ -56,7 +54,7 @@ const existingProducts: ProductApprovalProduct[] = currentCatalog.products.map((
 });
 
 const importedProducts: ProductApprovalProduct[] = scrapedCatalog.products.map((product) => {
-  const images = localImportedImages[String(product.id)]?.images || [];
+  const images = getImportedProductImages(product.id);
   return {
     productKey: `imported:${product.id || product.sku || product.slug}`,
     source: "New product import",

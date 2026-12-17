@@ -3,14 +3,13 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { redirect } from "next/navigation";
 import importedProductData from "../../../data/new-products.json";
-import importedProductImageManifest from "../../../data/imported-product-images.json";
 import { ProductEnquiry } from "../../../components/product-enquiry";
 import { getEnquiryButtonSvg } from "../../../lib/enquiry-button-svg";
 import ProductImageGallery from "../../../components/product-image-gallery";
 import { whatsappPhone } from "../../../lib/whatsapp";
+import { getImportedProductImages } from "../../../lib/imported-product-images";
 
 type ImportedProduct = (typeof importedProductData.products)[number];
-const importedLocalImages = importedProductImageManifest as Record<string, { images: string[] }>;
 
 export function generateStaticParams() {
   return importedProductData.products.map((product) => ({ slug: product.slug }));
@@ -37,7 +36,7 @@ export async function generateMetadata({
   const isWhatsAppPreview = query.wa_preview === "2" || query.wa_preview === "3";
   const previewQuery = isWhatsAppPreview ? `?wa_preview=${query.wa_preview}` : "";
   const url = new URL(`/products/${slug}${previewQuery}`, getSiteOrigin()).href;
-  const previewImage = importedLocalImages[String(imported.id)]?.images[0] || "/og/whatsapp-products.jpg";
+  const previewImage = getImportedProductImages(imported.id)[0] || "/og/whatsapp-products.jpg";
 
   return {
     ...canonicalFor(`/products/${slug}`),
@@ -61,7 +60,7 @@ export default async function ProductPage({ params }: { params: Promise<{ slug: 
 }
 
 function ImportedProductPage({ product }: { product: ImportedProduct }) {
-  const images = importedLocalImages[String(product.id)]?.images || [];
+  const images = getImportedProductImages(product.id);
   const specifications = Object.entries(product.specifications || {});
   const category = product.category || product.categories?.[0] || "Steel Doors";
   const description = product.short_description || product.description;

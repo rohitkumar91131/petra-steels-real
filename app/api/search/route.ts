@@ -1,8 +1,6 @@
 import { NextRequest, NextResponse } from "next/server";
 import importedProductData from "../../../data/new-products.json";
-import importedProductImageManifest from "../../../data/imported-product-images.json";
-
-const importedLocalImages = importedProductImageManifest as Record<string, { images: string[] }>;
+import { getImportedProductImages } from "../../../lib/imported-product-images";
 
 function normalize(value: string) {
   return value.toLocaleLowerCase("en-IN").replace(/[^\p{L}\p{N}]+/gu, " ").trim();
@@ -37,7 +35,7 @@ export function GET(request: NextRequest) {
       name: product.name,
       detail: product.category || product.categories?.[0] || "PTR Steel Door",
       context: product.model || product.sku,
-      image: importedLocalImages[String(product.id)]?.images[0] || "",
+      image: getImportedProductImages(product.id)[0] || "",
       href: `/products/${product.slug}`,
       score,
     }] : [];
