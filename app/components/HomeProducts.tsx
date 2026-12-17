@@ -1,4 +1,5 @@
 import ProductCard from "../../components/product-card";
+import Link from "next/link";
 import { productApprovalCatalog } from "../../lib/product-approval-catalog";
 import { getEnquiryButtonSvg } from "../../lib/enquiry-button-svg";
 
@@ -35,10 +36,10 @@ export default function HomeProducts() {
             />
           ))}
         </ul>
-        <a className="home-products__view-all" href="/products">
+        <Link className="home-products__view-all" href="/products">
           View all products
           <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.5 12h14m-6-6 6 6-6 6" /></svg>
-        </a>
+        </Link>
       </div>
     </section>
   );

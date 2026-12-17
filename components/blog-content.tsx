@@ -52,6 +52,7 @@ function renderNode(node: BlogHtmlNode | string, key: number): ReactNode {
   if (node.tag === "blog-image") {
     return <Image key={key} className="blog-detail__image" src={node.attributes.src} alt={node.attributes.alt || ""} width={1200} height={800} sizes="(max-width: 760px) 100vw, 760px" />;
   }
+  if (node.tag === "br") return createElement("br", { key });
 
   const props = node.tag === "a" && node.attributes.href ? { href: node.attributes.href } : {};
   return createElement(node.tag, { ...props, key }, node.children.map((child, index) => renderNode(child, index)));

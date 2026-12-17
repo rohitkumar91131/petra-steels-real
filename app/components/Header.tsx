@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
+import Link from "next/link";
 import Image from "../../components/loading-image";
 import content from "../../data/lib.json";
 import { newProductCollections, productsForNewCollection } from "../../lib/new-product-collections";
@@ -131,6 +132,7 @@ export default function Header() {
 
     const modal = searchModalRef.current;
     const panel = modal?.querySelector(".search-modal__dialog");
+    const searchTrigger = isMobile ? searchTriggerMobileRef.current : searchTriggerDesktopRef.current;
     const previousOverflow = document.body.style.overflow;
     document.body.style.overflow = "hidden";
 
@@ -150,7 +152,7 @@ export default function Header() {
       timeline.kill();
       window.removeEventListener("keydown", closeOnEscape);
       document.body.style.overflow = previousOverflow;
-      (isMobile ? searchTriggerMobileRef.current : searchTriggerDesktopRef.current)?.focus();
+      searchTrigger?.focus();
     };
   }, [isSearchOpen, isMobile]);
 
@@ -222,7 +224,7 @@ export default function Header() {
                     <span><strong>{collection.name}</strong><small>Explore collection</small></span>
                   </a>
                 ))}
-                <a className="site-header__mega-all" href="/collections" onClick={() => navigateTo("/collections")}>View all collections <span aria-hidden="true">→</span></a>
+                <Link className="site-header__mega-all" href="/collections" onClick={() => navigateTo("/collections")}>View all collections <span aria-hidden="true">→</span></Link>
               </div>
             </div>
           ) : (
@@ -269,7 +271,7 @@ export default function Header() {
                     <span className="site-header__mobile-collection-image">{collection.image && <Image src={collection.image} alt="" width={48} height={56} />}</span>{collection.name}
                   </a>
                 ))}
-                <a className="site-header__mobile-all" href="/collections" onClick={() => navigateTo("/collections")}>View all collections <span aria-hidden="true">→</span></a>
+                <Link className="site-header__mobile-all" href="/collections" onClick={() => navigateTo("/collections")}>View all collections <span aria-hidden="true">→</span></Link>
               </div>
             </> : <a className="site-header__nav-link" href={item.href} aria-current={activeHref === item.href ? "page" : undefined} onClick={() => navigateTo(item.href)}>{item.label}</a>}
           </div>
