@@ -17,6 +17,7 @@ type SearchResult = { kind: "product"; name: string; detail: string; context: st
 
 export default function Header() {
   const [isMenuOpen, setIsMenuOpen] = useState(false);
+  const [isProductsOpen, setIsProductsOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [activeHref, setActiveHref] = useState("");
   const [isSearchOpen, setIsSearchOpen] = useState(false);
@@ -25,6 +26,7 @@ export default function Header() {
   const [isSearchLoading, setIsSearchLoading] = useState(false);
   const [searchFailed, setSearchFailed] = useState(false);
   const navRef = useRef<HTMLElement>(null);
+  const mobileCollectionsRef = useRef<HTMLDivElement>(null);
   const toggleIconRef = useRef<SVGSVGElement>(null);
   const searchTriggerDesktopRef = useRef<HTMLButtonElement>(null);
   const searchTriggerMobileRef = useRef<HTMLButtonElement>(null);
@@ -70,7 +72,7 @@ export default function Header() {
     const nav = navRef.current;
     if (!nav || !isMobile) return;
 
-    const links = nav.querySelectorAll("a");
+    const links = nav.querySelectorAll(".site-header__nav-link");
     const timeline = gsap.timeline();
 
     if (isMenuOpen) {
@@ -82,6 +84,41 @@ export default function Header() {
     }
 
     return () => { timeline.kill(); };
+  }, [isMenuOpen, isMobile]);
+
+  useEffect(() => {
+    const panel = mobileCollectionsRef.current;
+    if (!panel || !isMobile) return;
+
+    const links = panel.querySelectorAll("a");
+    const timeline = gsap.timeline();
+    if (isProductsOpen) {
+      timeline
+        .set(panel, { visibility: "visible" })
+        .fromTo(panel, { height: 0, autoAlpha: 0 }, { height: "auto", autoAlpha: 1, duration: 0.38, ease: "power3.out" })
+        .fromTo(links, { y: -6, autoAlpha: 0 }, { y: 0, autoAlpha: 1, duration: 0.22, stagger: 0.055, ease: "power2.out" }, "-=0.2");
+    } else {
+      timeline.to(panel, { height: 0, autoAlpha: 0, duration: 0.26, ease: "power2.inOut" });
+    }
+
+    return () => { timeline.kill(); };
+  }, [isProductsOpen, isMobile]);
+
+  useEffect(() => {
+    if (!isMenuOpen || !isMobile) return;
+    const previousOverflow = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key === "Escape") {
+        setIsMenuOpen(false);
+        setIsProductsOpen(false);
+      }
+    };
+    window.addEventListener("keydown", closeOnEscape);
+    return () => {
+      document.body.style.overflow = previousOverflow;
+      window.removeEventListener("keydown", closeOnEscape);
+    };
   }, [isMenuOpen, isMobile]);
 
   useEffect(() => {
@@ -150,7 +187,11 @@ export default function Header() {
     };
   }, [isSearchOpen, searchQuery]);
 
-  const closeMenu = () => setIsMenuOpen(false);
+  const closeMenu = () => {
+    setIsMenuOpen(false);
+    setIsProductsOpen(false);
+  };
+  const toggleProducts = () => setIsProductsOpen((open) => !open);
   const navigateTo = (href: string) => {
     setActiveHref(href);
     closeMenu();
@@ -212,21 +253,29 @@ export default function Header() {
         </div>
       </div>
 
+      {isMobile && isMenuOpen && <button className="site-header__backdrop" type="button" aria-label="Close navigation" onClick={closeMenu} />}
       <nav ref={navRef} className="site-header__nav d-lg-none" aria-label="Main navigation" aria-hidden={isMobile && !isMenuOpen} inert={isMobile && !isMenuOpen}>
         {headerNavigation.map((item) => (
           <div className="site-header__mobile-nav-item" key={item.label}>
-            <a href={item.href} aria-current={activeHref === item.href ? "page" : undefined} onClick={() => navigateTo(item.href)}>{item.label}</a>
-            {item.label === "Products" && <div className="site-header__mobile-collections" aria-label="Product collections">
-              {collectionNavigation.map((collection) => (
-                <a href={`/collections/${collection.slug}`} key={collection.slug} onClick={() => navigateTo(`/collections/${collection.slug}`)}>
-                  <span className="site-header__mobile-collection-image">{collection.image && <Image src={collection.image} alt="" width={48} height={56} />}</span>{collection.name}
-                </a>
-              ))}
-              <a className="site-header__mobile-all" href="/collections" onClick={() => navigateTo("/collections")}>View all collections</a>
-            </div>}
+            {item.label === "Products" ? <>
+              <div className="site-header__mobile-products-row">
+                <a className="site-header__nav-link" href={item.href} aria-current={activeHref === item.href ? "page" : undefined} onClick={(event) => { event.preventDefault(); toggleProducts(); }}>{item.label}</a>
+                <button className="site-header__products-toggle" type="button" aria-label={isProductsOpen ? "Hide product collections" : "Show product collections"} aria-expanded={isProductsOpen} aria-controls="mobile-product-collections" onClick={toggleProducts}>
+                  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+                </button>
+              </div>
+              <div id="mobile-product-collections" ref={mobileCollectionsRef} className="site-header__mobile-collections" aria-label="Product collections" aria-hidden={!isProductsOpen} inert={!isProductsOpen}>
+                {collectionNavigation.map((collection) => (
+                  <a href={`/collections/${collection.slug}`} key={collection.slug} onClick={() => navigateTo(`/collections/${collection.slug}`)}>
+                    <span className="site-header__mobile-collection-image">{collection.image && <Image src={collection.image} alt="" width={48} height={56} />}</span>{collection.name}
+                  </a>
+                ))}
+                <a className="site-header__mobile-all" href="/collections" onClick={() => navigateTo("/collections")}>View all collections <span aria-hidden="true">→</span></a>
+              </div>
+            </> : <a className="site-header__nav-link" href={item.href} aria-current={activeHref === item.href ? "page" : undefined} onClick={() => navigateTo(item.href)}>{item.label}</a>}
           </div>
         ))}
-        <a className="site-header__contact" href={header.contactHref} aria-current={activeHref === header.contactHref ? "page" : undefined} onClick={() => navigateTo(header.contactHref)}>{header.contactLabel}</a>
+        <a className="site-header__contact site-header__nav-link" href={header.contactHref} aria-current={activeHref === header.contactHref ? "page" : undefined} onClick={() => navigateTo(header.contactHref)}>{header.contactLabel}</a>
       </nav>
 
       {isSearchOpen && (
