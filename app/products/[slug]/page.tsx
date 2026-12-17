@@ -7,6 +7,7 @@ import importedProductImageManifest from "../../../data/imported-product-images.
 import { ProductEnquiry } from "../../../components/product-enquiry";
 import { getEnquiryButtonSvg } from "../../../lib/enquiry-button-svg";
 import ProductImageGallery from "../../../components/product-image-gallery";
+import { whatsappPhone } from "../../../lib/whatsapp";
 
 type ImportedProduct = (typeof importedProductData.products)[number];
 const importedLocalImages = importedProductImageManifest as Record<string, { images: string[] }>;
@@ -87,7 +88,19 @@ function ImportedProductPage({ product }: { product: ImportedProduct }) {
             <h1 id="product-title">{product.name}</h1>
             {product.model && <p className="product-detail__model">Model: {product.model}</p>}
             {product.sku && product.sku !== product.model && <p className="product-detail__model">SKU: {product.sku}</p>}
-            <ProductEnquiry product={{ id: String(product.id), name: product.name, image: images[0] || "" }} buttonSvg={buttonSvg} />
+            <div className="product-detail__actions">
+              <ProductEnquiry product={{ id: String(product.id), name: product.name, image: images[0] || "" }} buttonSvg={buttonSvg} />
+              <a
+                className="product-detail__whatsapp"
+                href={`https://wa.me/${whatsappPhone}?text=${encodeURIComponent(`Hi, I'm interested in ${product.name}: https://www.petrasteeldoors.com/products/${product.slug}`)}`}
+                target="_blank"
+                rel="noopener noreferrer"
+                aria-label={`Ask about ${product.name} on WhatsApp`}
+              >
+                <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 11.7a8.7 8.7 0 0 1-12.9 7.6L3 20.5l1.2-4.5a8.7 8.7 0 1 1 16.3-4.3Z" /><path d="M8.2 7.8c.3-.3.7-.3.9.1l1.1 2.1c.1.3.1.5-.2.8l-.7.8c.7 1.5 1.8 2.6 3.4 3.3l.8-.9c.2-.2.5-.3.8-.1l2.1 1c.4.2.5.5.3.9-.4.9-1.2 1.3-2.1 1.1-3.5-.7-6.2-3.3-7.3-6.6-.3-1 .1-1.9.9-2.5Z" /></svg>
+                WhatsApp inquiry
+              </a>
+            </div>
 
             {(product.description || description) && (
               <section className="product-detail__info" aria-labelledby="product-description-title">

@@ -3,7 +3,6 @@ import Script from "next/script";
 import Header from "./components/Header";
 import Footer from "./components/Footer";
 import PublicOnly from "./components/PublicOnly";
-import WhatsAppFloat from "./components/WhatsAppFloat";
 import "bootstrap/dist/css/bootstrap.min.css";
 import "./globals.css";
 
@@ -48,7 +47,6 @@ export default function RootLayout({ children }: Readonly<{ children: React.Reac
         </noscript>
         <PublicOnly><Header /></PublicOnly>
         {children}
-        <PublicOnly><WhatsAppFloat /></PublicOnly>
         <PublicOnly><Footer /></PublicOnly>
       </body>
     </html>
