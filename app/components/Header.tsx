@@ -5,8 +5,14 @@ import { gsap } from "gsap";
 import LogoImage from "next/image";
 import Image from "../../components/loading-image";
 import content from "../../data/lib.json";
+import { newProductCollections, productsForNewCollection } from "../../lib/new-product-collections";
 
 const { header } = content;
+const headerNavigation = header.navigation.filter((item) => item.label !== "Collections");
+const collectionNavigation = newProductCollections.map((collection) => ({
+  ...collection,
+  image: productsForNewCollection(collection.category)[0]?.localImages[0],
+}));
 type SearchResult = { kind: "product"; name: string; detail: string; context: string; href: string; image: string };
 
 export default function Header() {
@@ -164,7 +170,22 @@ export default function Header() {
         </a>
 
         <nav className="site-header__desktop-nav d-none d-lg-flex align-items-center" aria-label="Main navigation">
-          {header.navigation.map((item) => (
+          {headerNavigation.map((item) => item.label === "Products" ? (
+            <div className="site-header__products-menu" key={item.label}>
+              <a href={item.href} aria-current={activeHref === item.href ? "page" : undefined} onClick={() => navigateTo(item.href)}>{item.label}</a>
+              <div className="site-header__mega-menu" aria-label="Shop product collections">
+                {collectionNavigation.map((collection) => (
+                  <a className="site-header__mega-card" href={`/collections/${collection.slug}`} key={collection.slug} onClick={() => navigateTo(`/collections/${collection.slug}`)}>
+                    <span className="site-header__mega-image">
+                      {collection.image && <Image src={collection.image} alt="" width={68} height={78} sizes="68px" />}
+                    </span>
+                    <span><strong>{collection.name}</strong><small>Explore collection</small></span>
+                  </a>
+                ))}
+                <a className="site-header__mega-all" href="/collections" onClick={() => navigateTo("/collections")}>View all collections <span aria-hidden="true">→</span></a>
+              </div>
+            </div>
+          ) : (
             <a key={item.label} href={item.href} aria-current={activeHref === item.href ? "page" : undefined} onClick={() => navigateTo(item.href)}>{item.label}</a>
           ))}
           <a className="site-header__desktop-contact btn btn-sm" href={header.contactHref} aria-current={activeHref === header.contactHref ? "page" : undefined} onClick={() => navigateTo(header.contactHref)}>{header.contactLabel}</a>
@@ -192,8 +213,18 @@ export default function Header() {
       </div>
 
       <nav ref={navRef} className="site-header__nav d-lg-none" aria-label="Main navigation" aria-hidden={isMobile && !isMenuOpen} inert={isMobile && !isMenuOpen}>
-        {header.navigation.map((item) => (
-          <a key={item.label} href={item.href} aria-current={activeHref === item.href ? "page" : undefined} onClick={() => navigateTo(item.href)}>{item.label}</a>
+        {headerNavigation.map((item) => (
+          <div className="site-header__mobile-nav-item" key={item.label}>
+            <a href={item.href} aria-current={activeHref === item.href ? "page" : undefined} onClick={() => navigateTo(item.href)}>{item.label}</a>
+            {item.label === "Products" && <div className="site-header__mobile-collections" aria-label="Product collections">
+              {collectionNavigation.map((collection) => (
+                <a href={`/collections/${collection.slug}`} key={collection.slug} onClick={() => navigateTo(`/collections/${collection.slug}`)}>
+                  <span className="site-header__mobile-collection-image">{collection.image && <Image src={collection.image} alt="" width={48} height={56} />}</span>{collection.name}
+                </a>
+              ))}
+              <a className="site-header__mobile-all" href="/collections" onClick={() => navigateTo("/collections")}>View all collections</a>
+            </div>}
+          </div>
         ))}
         <a className="site-header__contact" href={header.contactHref} aria-current={activeHref === header.contactHref ? "page" : undefined} onClick={() => navigateTo(header.contactHref)}>{header.contactLabel}</a>
       </nav>
