@@ -207,7 +207,7 @@ export default function Header() {
     <header className={`site-header navbar${isMenuOpen ? " site-header--menu-open" : ""}`}>
       <div className="site-header__inner container-fluid d-flex align-items-center justify-content-between">
         <a className="site-header__brand" href={header.brandHref} onClick={closeMenu} aria-label={`${header.brand} home`}>
-          <LogoImage className="site-header__logo" src="/logo/header%20.png" alt={header.brand} width={2057} height={764} priority />
+          <LogoImage className="site-header__logo" src="/logo/header%20logo.png" alt={header.brand} width={2170} height={725} priority />
         </a>
 
         <nav className="site-header__desktop-nav d-none d-lg-flex align-items-center" aria-label="Main navigation">
