@@ -66,7 +66,7 @@ export function sanitizeBlogHtml(html: string) {
         const src = tag.match(/\bsrc=["'](\/[^"']*)["']/i)?.[1];
         if (!src || !/^\/blogs\/[a-z0-9/_-]+\.(?:png|jpe?g|webp|gif)$/i.test(src)) return "";
         const alt = (tag.match(/\balt=["']([^"']*)["']/i)?.[1] || "").replace(/"/g, "&quot;");
-        return `<img src="${src}" alt="${alt}" loading="lazy">`;
+        return `<blog-image src="${src}" alt="${alt}"></blog-image>`;
       }
       return `<${closing ? "/" : ""}${normalizedName}>`;
     });

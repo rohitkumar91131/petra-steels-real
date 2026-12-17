@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
-import Image from "next/image";
+import Image from "./loading-image";
 import type adminCopy from "../data/admin.json";
 import { AdminEnquiries, type EnquiryUpdate } from "./admin-enquiries";
 import type { AdminEnquiry, EnquiryStatus } from "../lib/enquiry-types";

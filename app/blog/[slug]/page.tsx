@@ -1,10 +1,11 @@
 import { canonicalFor } from "../../../lib/site-seo";
 import type { Metadata } from "next";
 import Image from "../../../components/loading-image";
+import BlogContent from "../../../components/blog-content";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { productApprovalCatalog } from "../../../lib/product-approval-catalog";
-import { blogs, getBlogBySlug, getBlogImage, getBlogImageSize, getReadingTime, sanitizeBlogHtml } from "../../lib/blogs";
+import { blogs, getBlogBySlug, getBlogImage, getBlogImageSize, getReadingTime } from "../../lib/blogs";
 
 type BlogPageProps = { params: Promise<{ slug: string }> };
 
@@ -55,7 +56,7 @@ export default async function BlogDetailPage({ params }: BlogPageProps) {
             <Image src={getBlogImage(blog)} alt={blog.title} width={imageSize.width} height={imageSize.height} priority sizes="(max-width: 900px) 100vw, 1200px" />
           </div>
 
-          <div className="blog-detail__content" dangerouslySetInnerHTML={{ __html: sanitizeBlogHtml(blog.content_html) }} />
+          <BlogContent html={blog.content_html} />
         </article>
 
         <section className="blog-related" aria-labelledby="blog-related-heading">

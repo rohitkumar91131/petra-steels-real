@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "../../components/loading-image";
 
 const principles = [
   { name: "Strength", icon: "/petra%20story%20/icons/petra-strength.png" },

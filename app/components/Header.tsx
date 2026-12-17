@@ -2,7 +2,6 @@
 
 import { useEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
-import LogoImage from "next/image";
 import Image from "../../components/loading-image";
 import content from "../../data/lib.json";
 import { newProductCollections, productsForNewCollection } from "../../lib/new-product-collections";
@@ -207,7 +206,7 @@ export default function Header() {
     <header className={`site-header navbar${isMenuOpen ? " site-header--menu-open" : ""}`}>
       <div className="site-header__inner container-fluid d-flex align-items-center justify-content-between">
         <a className="site-header__brand" href={header.brandHref} onClick={closeMenu} aria-label={`${header.brand} home`}>
-          <LogoImage className="site-header__logo" src="/logo/header%20logo.png" alt={header.brand} width={2170} height={725} priority />
+          <Image className="site-header__logo" src="/logo/header%20logo.png" alt={header.brand} width={2170} height={725} priority />
         </a>
 
         <nav className="site-header__desktop-nav d-none d-lg-flex align-items-center" aria-label="Main navigation">

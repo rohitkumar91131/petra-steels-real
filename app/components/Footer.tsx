@@ -1,5 +1,5 @@
-import Image from "next/image";
 import Link from "next/link";
+import Image from "../../components/loading-image";
 import content from "../../data/footer.json";
 import ContactDetails from "./ContactDetails";
 import { newProductCollections } from "../../lib/new-product-collections";

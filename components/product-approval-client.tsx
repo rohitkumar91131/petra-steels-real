@@ -1,7 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useMemo, useState } from "react";
-import Image from "next/image";
+import Image from "./loading-image";
 import type { ProductApprovalProduct } from "../lib/product-approval-catalog";
 
 type Status = "pending" | "approved" | "removed";
