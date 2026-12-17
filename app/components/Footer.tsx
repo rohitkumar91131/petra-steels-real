@@ -43,7 +43,7 @@ export default function Footer() {
 
       <div className="site-footer__bottom">
         <Link className="site-footer__brand" href="/" aria-label={`${content.brandLogoAlt} home`}>
-          <Image src="/logo/bottom.png" width={2048} height={768} alt={content.brandLogoAlt} />
+          <Image src="/logo/bottom.png" width={2048} height={768} alt={content.brandLogoAlt} showLoader={false} />
         </Link>
         <div className="site-footer__legal">
           <nav aria-label="Policies">
