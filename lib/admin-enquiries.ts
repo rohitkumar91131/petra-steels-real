@@ -29,7 +29,9 @@ export type EnquiryDocument = {
 
 export function serializeEnquiry(document: EnquiryDocument): AdminEnquiry {
   const product = productData.products.find((item) => item.id === document.productId);
-  const importedProduct = importedProductData.products.find((item) => item.id === document.productId);
+  const importedProduct = importedProductData.products.find((item) =>
+    item.id === document.productId || `imported:${item.id}` === document.productId,
+  );
   const collection = collectionData.collections.find((item) => item.id === document.collectionId);
   const isoDate = (value: Date | string) => {
     const date = new Date(value);
@@ -54,7 +56,7 @@ export function serializeEnquiry(document: EnquiryDocument): AdminEnquiry {
       productSlug: product.slug,
       productImage: product.image,
     } : document.productId ? {
-      productId: document.productId,
+      productId: importedProduct?.id || document.productId,
       productName: importedProduct?.name || document.productName,
       productSlug: importedProduct?.slug || document.productSlug,
       productImage: importedProduct ? getImportedProductImages(importedProduct.id)[0] : undefined,

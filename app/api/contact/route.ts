@@ -44,7 +44,7 @@ export async function POST(request: Request) {
   }
   const product = isProductEnquiry ? productData.products.find((item) => item.id === field("productId")) : undefined;
   const importedProduct = isProductEnquiry
-    ? importedProductData.products.find((item) => item.id === field("productId"))
+    ? importedProductData.products.find((item) => item.id === field("productId") || `imported:${item.id}` === field("productId"))
     : undefined;
   const collection = isCollectionEnquiry
     ? collectionData.collections.find((item) => item.id === field("collectionId"))
