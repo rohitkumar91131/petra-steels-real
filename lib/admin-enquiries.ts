@@ -1,6 +1,8 @@
 import type { ObjectId } from "mongodb";
 import productData from "../data/product.json";
+import importedProductData from "../data/new-products.json";
 import collectionData from "../data/collection.json";
+import { getImportedProductImages } from "./imported-product-images";
 import { isEnquiryStatus, type AdminEnquiry, type EnquiryStatus } from "./enquiry-types";
 import { isGoogleMapsUrl } from "./maps-url";
 
@@ -27,6 +29,7 @@ export type EnquiryDocument = {
 
 export function serializeEnquiry(document: EnquiryDocument): AdminEnquiry {
   const product = productData.products.find((item) => item.id === document.productId);
+  const importedProduct = importedProductData.products.find((item) => item.id === document.productId);
   const collection = collectionData.collections.find((item) => item.id === document.collectionId);
   const isoDate = (value: Date | string) => {
     const date = new Date(value);
@@ -52,7 +55,9 @@ export function serializeEnquiry(document: EnquiryDocument): AdminEnquiry {
       productImage: product.image,
     } : document.productId ? {
       productId: document.productId,
-      productName: document.productName,
+      productName: importedProduct?.name || document.productName,
+      productSlug: importedProduct?.slug || document.productSlug,
+      productImage: importedProduct ? getImportedProductImages(importedProduct.id)[0] : undefined,
     } : {}),
     ...(collection ? {
       collectionId: collection.id, collectionName: collection.name, collectionImage: collection.coverImage,
